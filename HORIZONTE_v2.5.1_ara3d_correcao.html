@@ -1,0 +1,2172 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#0b1020">
+<title>HORIZONTE — Life Simulator</title>
+<style>
+:root{--bg:#090f1d;--panel:#111b2d;--panel2:#17243a;--line:#263955;--txt:#edf4ff;--muted:#91a3bf;--blue:#79aaff;--cyan:#63d6d0;--green:#55d6a0;--gold:#f1c66e;--red:#ff7d8a;--shadow:0 18px 50px #0003}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 14% -12%,#203b65 0,transparent 38%),radial-gradient(ellipse at 100% 15%,#182b48 0,transparent 35%),var(--bg);color:var(--txt);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer;color:var(--txt);background:#1c2a42;border:1px solid #304563;border-radius:11px;padding:10px 13px;transition:.16s}button:hover{border-color:#82afff;transform:translateY(-1px);background:#243957}button:disabled{opacity:.4;cursor:not-allowed;transform:none}.primary{background:linear-gradient(135deg,#477fe2,#719fff);border:0;color:#fff;font-weight:750}.soft{background:#17243a}.danger{border-color:#70414c;background:#38232c}.good{color:var(--green)}.bad{color:var(--red)}.gold{color:var(--gold)}.muted{color:var(--muted)}.tiny{font-size:11px}.hidden{display:none!important}
+header{height:66px;display:flex;align-items:center;justify-content:space-between;padding:0 max(18px,calc((100vw - 1320px)/2));border-bottom:1px solid #263650;background:#0b1425eF;backdrop-filter:blur(18px);position:sticky;top:0;z-index:10}
+.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.13em}.logo{width:36px;height:36px;border-radius:12px;background:linear-gradient(145deg,#a2c5ff,#4c78dc);color:#10203a;display:grid;place-items:center;font-size:20px}.brand small{font-size:9px;letter-spacing:.2em;color:#9eb1ce;display:block;font-weight:600}.headright{display:flex;align-items:center;gap:12px}.datebox{text-align:right}.datebox b{display:block}.datebox span{font-size:10px;color:var(--muted)}
+.wrap{max-width:1320px;margin:22px auto;padding:0 18px}.shell{display:grid;grid-template-columns:220px minmax(0,1fr);gap:17px}.sidebar{height:max-content;position:sticky;top:82px;padding:12px;border:1px solid var(--line);border-radius:17px;background:#111b2deF;box-shadow:var(--shadow)}.navlabel{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#7185a5;padding:13px 10px 6px}.nav{display:grid;gap:4px}.nav button{border-color:transparent;background:transparent;text-align:left;color:#a9b8ce;padding:10px 11px;font-size:13px}.nav button.active{background:linear-gradient(90deg,#29436a,#1b2b45);border-color:#3a5680;color:#fff}.nav button .ico{display:inline-block;width:23px;color:#91b7fa}.sidebottom{border-top:1px solid #263650;margin-top:13px;padding:12px 8px 4px;color:#7185a5;font-size:10px}
+main{min-width:0}.screen{display:none}.screen.active{display:block}.pagehead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:3px 0 15px}.pagehead h1{font-size:23px;margin:0}.pagehead p{margin:3px 0 0;color:var(--muted);font-size:12px}
+.panel,.card,.stat{background:linear-gradient(155deg,#17243a,#101a2b);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.panel{padding:17px}.card{padding:15px}.card h3,.panel h3{font-size:14px;margin:0 0 10px}.grid{display:grid;gap:13px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.hero{display:grid;grid-template-columns:1.08fr .92fr;gap:14px;margin-bottom:14px}.intro{padding:20px;min-height:205px;display:flex;flex-direction:column;justify-content:space-between}.eyebrow{font-size:10px;color:#91b8ff;font-weight:850;letter-spacing:.17em;text-transform:uppercase}.hello{font-size:27px;line-height:1.12;font-weight:850;margin:7px 0}.sub{color:var(--muted)}.pills{display:flex;gap:7px;flex-wrap:wrap;margin-top:15px}.pill{font-size:10px;border:1px solid #3a5276;border-radius:30px;padding:4px 8px;color:#b7cbea;background:#192a44}.avatarPanel{position:relative;min-height:225px;overflow:hidden;padding:0;background:radial-gradient(ellipse at 50% 85%,#375888 0,transparent 52%),linear-gradient(140deg,#1c3557,#10192a)}#avatar3d{width:100%;height:225px;display:block;touch-action:pan-y}.avatarhint{position:absolute;right:12px;bottom:9px;color:#9bb0ce;font-size:9px;background:#0b142a88;padding:4px 7px;border-radius:7px}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin-bottom:14px}.stat{padding:12px}.stat label{font-size:9px;letter-spacing:.13em;color:#91a4c1}.stat strong{font-size:20px;display:block;margin:4px 0 0}.stat small{color:var(--muted);font-size:10px}
+.bar{height:6px;border-radius:20px;background:#293a55;overflow:hidden;margin:6px 0 9px}.bar i{height:100%;display:block;border-radius:20px;background:linear-gradient(90deg,#6c9ff4,#5dd9ad)}
+.two{display:grid;grid-template-columns:1.08fr .92fr;gap:14px}.feed{display:grid;gap:0}.feeditem{display:flex;gap:10px;padding:11px 0;border-bottom:1px solid #273750}.feeditem:last-child{border:0}.feedico{width:34px;height:34px;border-radius:11px;background:#253b5c;display:grid;place-items:center;flex:0 0 34px;font-size:16px}.feeditem b{font-size:12px}.feeditem p{font-size:11px;color:var(--muted);margin:3px 0 0}.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.quick button{text-align:left;min-height:66px}.quick b{display:block;font-size:12px}.quick span{font-size:10px;color:#a3b5d0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:5px 0}.row b{font-size:12px}.row span{font-size:12px;color:var(--muted)}.field{display:grid;gap:5px;margin:10px 0}.field label{font-size:11px;color:var(--muted)}input,select{width:100%;padding:10px 11px;border-radius:10px;border:1px solid #30435f;background:#0c1628;color:var(--txt);outline:none}input:focus,select:focus{border-color:#79aaff}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.listrow{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid #273750;padding:11px 0}.listrow:first-child{border-top:0}.listrow b{font-size:12px}.listrow p{font-size:10px;color:var(--muted);margin:3px 0 0}.listrow button{font-size:11px;padding:7px 9px;white-space:nowrap}
+.notice{background:#1a2c48;border:1px solid #3a557b;color:#c6d8f3;padding:11px 13px;border-radius:12px;font-size:11px;margin-bottom:12px}.metric{padding:12px;border-radius:12px;background:#0d1728;border:1px solid #263852}.metric span{font-size:10px;color:var(--muted)}.metric b{display:block;font-size:17px;margin-top:4px}.log{max-height:520px;overflow:auto}.logline{padding:10px 0;border-bottom:1px solid #263750;font-size:11px;color:#c1cee1}.logline:last-child{border:0}
+.modalback{position:fixed;inset:0;background:#030814c9;display:grid;place-items:center;padding:18px;z-index:30}.modal{max-width:480px;width:100%;background:#142139;border:1px solid #3c5578;border-radius:18px;padding:21px;box-shadow:0 30px 90px #0009}.modal h2{margin:5px 0 8px;font-size:20px}.modal p{color:#b3c2d8;font-size:13px}.modal .actions button{flex:1}
+footer{text-align:center;color:#647895;font-size:10px;padding:22px}
+@media(max-width:900px){.shell{grid-template-columns:1fr}.sidebar{position:static;padding:7px}.nav{display:flex;overflow-x:auto}.nav button{white-space:nowrap;padding:9px}.navlabel,.sidebottom{display:none}.hero{grid-template-columns:1fr}.avatarPanel{min-height:205px}#avatar3d{height:205px}.two{grid-template-columns:1fr}}
+@media(max-width:600px){header{height:58px;padding:0 12px}.brand{font-size:12px}.headright{gap:7px}.datebox{display:none}.wrap{padding:0 10px;margin:13px auto}.stats{grid-template-columns:repeat(2,1fr)}.stats .stat:last-child{grid-column:span 2}.g2,.g3,.g4{grid-template-columns:1fr}.pagehead h1{font-size:20px}.hello{font-size:23px}.panel{padding:14px}}
+
+/* Correção robusta de rolagem em celulares e visualizadores móveis */
+html, body{min-height:100%;height:auto}
+body{overflow-y:auto;overflow-x:hidden}
+@media (max-width:900px), (pointer:coarse){
+  html, body{height:auto!important;min-height:100dvh;overflow-y:auto!important;overflow-x:hidden!important}
+  body{position:relative;touch-action:pan-y;overscroll-behavior-y:auto;-webkit-overflow-scrolling:touch}
+  .wrap,.shell,main,.screen,.screen.active{height:auto!important;max-height:none!important;overflow:visible!important;touch-action:pan-y}
+  .sidebar{position:relative!important;top:auto!important}
+  #avatar3d{touch-action:pan-y!important}
+}
+/* Detecção de dispositivo móvel: funciona também quando o navegador solicita versão para computador. */
+html.mobile-device, html.mobile-device body{width:100%;min-width:0;overflow-x:hidden}
+html.mobile-device body{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-y:auto!important;min-height:100dvh;height:auto!important;overscroll-behavior-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+html.mobile-device .wrap,html.mobile-device .shell,html.mobile-device main,html.mobile-device .screen,html.mobile-device .screen.active{height:auto!important;max-height:none!important;overflow:visible!important;touch-action:pan-y}
+html.mobile-device .sidebar{position:relative!important;top:auto!important}
+html.mobile-device button,html.mobile-device select,html.mobile-device input{touch-action:manipulation}
+html.mobile-device .wrap{width:100%;max-width:100%;padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}
+html.mobile-device .shell{grid-template-columns:minmax(0,1fr)}
+html.mobile-device .sidebar{position:sticky;top:58px;z-index:8;overflow:hidden;padding:6px;border-radius:12px}
+html.mobile-device .nav{display:flex;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+html.mobile-device .nav::-webkit-scrollbar{display:none}
+html.mobile-device .nav button{flex:0 0 auto;white-space:nowrap;font-size:12px;padding:9px 11px}
+html.mobile-device .navlabel,html.mobile-device .sidebottom{display:none}
+html.mobile-device .hero{grid-template-columns:minmax(0,1fr)}
+html.mobile-device .two{grid-template-columns:minmax(0,1fr)}
+html.mobile-device .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+html.mobile-device .stats .stat:last-child{grid-column:span 2}
+html.mobile-device .g2,html.mobile-device .g3,html.mobile-device .g4{grid-template-columns:minmax(0,1fr)}
+html.mobile-device .pagehead{align-items:flex-start}
+html.mobile-device .panel,html.mobile-device .card{min-width:0}
+html.mobile-device .avatarPanel{min-height:190px}
+html.mobile-device #avatar3d{height:190px;max-width:100%}
+html.mobile-device .headright .datebox{display:none}
+html.mobile-device .quick button{min-height:74px}
+@media(max-width:420px){
+ html.mobile-device .brand{letter-spacing:.07em;font-size:11px}
+ html.mobile-device .brand small{font-size:8px}
+ html.mobile-device header{padding-left:10px;padding-right:10px}
+ html.mobile-device .hello{font-size:22px}
+ html.mobile-device .stat{padding:10px}
+ html.mobile-device .stat strong{font-size:18px}
+ html.mobile-device .quick{grid-template-columns:repeat(2,minmax(0,1fr))}
+ html.mobile-device .listrow{align-items:flex-start}
+ html.mobile-device .listrow button{max-width:105px;white-space:normal}
+}
+@media(orientation:landscape) and (max-height:500px) and (pointer:coarse){
+ html.mobile-device .hero{grid-template-columns:1fr 1fr}
+ html.mobile-device .avatarPanel{min-height:175px}
+ html.mobile-device #avatar3d{height:175px}
+}
+
+
+/* HORIZONTE — identidade visual do menu principal */
+body.menu-open>header,body.menu-open>.wrap,body.menu-open>footer,body.menu-open>#eventModal{display:none!important}
+.main-menu{position:fixed;inset:0;z-index:1000;min-height:100vh;min-height:100dvh;overflow-x:hidden;overflow-y:auto;display:flex;flex-direction:column;justify-content:center;padding:46px clamp(18px,5vw,72px) 28px;background:#080f1b;color:#edf4ff;isolation:isolate}
+.menu-atmosphere{position:absolute;inset:0;overflow:hidden;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 18% 22%,#1c3d683e 0,transparent 38%),radial-gradient(ellipse at 76% 48%,#1a4e6040 0,transparent 34%),linear-gradient(145deg,#0c1728 0%,#08101d 56%,#0b1624 100%)}
+.menu-stars{position:absolute;inset:0;opacity:.5;background-image:radial-gradient(1px 1px at 12% 23%,#d7e7ff 98%,transparent),radial-gradient(1px 1px at 37% 16%,#a7caff 98%,transparent),radial-gradient(1.5px 1.5px at 68% 28%,#d7e7ff 98%,transparent),radial-gradient(1px 1px at 86% 13%,#a7caff 98%,transparent),radial-gradient(1px 1px at 55% 8%,#fff 98%,transparent),radial-gradient(1px 1px at 92% 56%,#d7e7ff 98%,transparent),radial-gradient(1px 1px at 19% 68%,#a7caff 98%,transparent);background-size:100% 100%}
+.menu-horizon{position:absolute;left:-8%;right:-8%;bottom:-230px;height:430px;border-radius:50% 50% 0 0;background:radial-gradient(ellipse at 50% 0%,#315b7b55 0%,#152d4650 33%,transparent 70%);border-top:1px solid #9cc9f32c;box-shadow:0 -25px 100px #4a9ac51a}
+.menu-orbit{position:absolute;border:1px solid #8eb9e20d;border-radius:50%;transform:rotate(-18deg)}
+.orbit-one{width:780px;height:250px;left:-250px;top:13%}
+.orbit-two{width:620px;height:190px;right:-240px;bottom:4%;transform:rotate(22deg)}
+.menu-shell{width:min(1180px,100%);margin:auto;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(350px,.78fr);align-items:center;gap:clamp(30px,7vw,110px);position:relative}
+.menu-brand-area{padding:30px 0 24px 1vw}
+.menu-topline{display:flex;align-items:center;gap:10px;color:#89a8ca;font-size:9px;letter-spacing:.22em;font-weight:700}
+.live-dot{width:6px;height:6px;border-radius:50%;background:#71d7c1;box-shadow:0 0 12px #71d7c1aa}
+.brand-lockup{display:flex;align-items:center;gap:22px;margin-top:40px}
+.menu-emblem{width:76px;height:76px;flex:none;display:grid;place-items:center;border:1px solid #8cb7f455;border-radius:22px;background:linear-gradient(145deg,#294a7866,#14243c99);box-shadow:0 15px 55px #4b8be322;color:#c7e0ff}
+.menu-emblem svg{width:52px;height:52px}
+.brand-overline{font-size:9px;letter-spacing:.27em;color:#8ba5c6;margin-bottom:5px}
+.game-title{font-size:clamp(42px,6.5vw,76px);line-height:.98;letter-spacing:.095em;font-weight:850;margin:0;padding:0;background:linear-gradient(105deg,#fff 8%,#b6d4fb 55%,#7ea9d4 100%);color:transparent;background-clip:text;-webkit-background-clip:text}
+.title-period{color:#73d7cc}
+.game-subtitle{font-size:9px;letter-spacing:.43em;color:#829cbd;margin-top:10px}
+.menu-copy{margin:62px 0 0 4px;max-width:520px}
+.menu-copy-line{width:45px;height:2px;background:linear-gradient(90deg,#7fd8d0,#86aef0);margin-bottom:23px}
+.menu-copy h2{font-size:clamp(27px,3.1vw,39px);line-height:1.18;letter-spacing:-.035em;margin:0;font-weight:650}
+.menu-copy h2 em{font-style:normal;color:#8fb8e8}
+.menu-copy p{max-width:420px;margin:17px 0 0;color:#92a7c3;font-size:14px;line-height:1.85}
+.menu-pillars{display:flex;align-items:center;gap:18px;margin:48px 0 0 4px;color:#839ab6;font-size:8px;letter-spacing:.17em}
+.menu-pillars div{white-space:nowrap}.menu-pillars span{color:#7bcfc7;margin-right:7px}.menu-pillars i{height:1px;width:28px;background:#40536d}
+.menu-world-note{display:flex;align-items:center;gap:10px;margin:44px 0 0 4px;color:#647d9c;font-size:8px;letter-spacing:.16em}
+.world-note-icon{font-size:17px;color:#7ab8ce}
+.menu-side{width:100%;max-width:440px;justify-self:end}
+.menu-card{padding:28px;border:1px solid #8da9cc30;border-radius:20px;background:linear-gradient(145deg,#172940eF,#101c2ceF);box-shadow:0 28px 90px #0007, inset 0 1px #ffffff0a;backdrop-filter:blur(18px)}
+.menu-card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.menu-card-eyebrow{font-size:8px;letter-spacing:.2em;color:#85a3c7;font-weight:700}
+.menu-card-head h2{font-size:22px;letter-spacing:-.025em;margin:5px 0 0;color:#edf4ff}
+.version-mark{width:36px;height:36px;display:grid;place-items:center;border:1px solid #6f8db633;border-radius:11px;color:#8eafd8;font-size:10px;font-weight:750}
+.menu-save-card{display:flex;align-items:center;gap:11px;padding:12px 13px;margin-bottom:17px;background:#0b1726a8;border:1px solid #324964;border-radius:12px}
+.save-indicator{width:8px;height:8px;flex:none;border-radius:50%;background:#687b91}
+.save-indicator.has-save{background:#6dd5b0;box-shadow:0 0 12px #6dd5b088}
+.save-copy{display:grid;gap:4px;min-width:0;flex:1}
+.save-copy b{font-size:8px;letter-spacing:.12em;color:#a8bad2}
+.save-copy span{font-size:11px;color:#d5e0ed;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.save-device{font-size:7px;letter-spacing:.12em;color:#7189a7;border:1px solid #405570;border-radius:5px;padding:4px 5px}
+.menu-actions{display:grid;gap:10px}
+.menu-button{display:flex;align-items:center;gap:13px;width:100%;min-height:67px;padding:12px 15px;border:1px solid #405777;background:#14243a;color:#e5efff;border-radius:12px;text-align:left;transition:transform .18s,border-color .18s,background .18s,box-shadow .18s}
+.menu-button:hover{transform:translateY(-2px);border-color:#91baff;background:#1b304b;box-shadow:0 9px 24px #0002}
+.menu-button:focus-visible,.menu-secondary:focus-visible,.panel-close:focus-visible{outline:2px solid #8ab9ff;outline-offset:3px}
+.menu-button-icon{width:34px;height:34px;display:grid;place-items:center;border:1px solid #57769b70;border-radius:10px;color:#9fc4f4;font-size:17px;flex:none}
+.menu-button-copy{display:grid;gap:4px;flex:1}
+.menu-button-copy b{font-size:12px;letter-spacing:.04em}
+.menu-button-copy small{font-size:10px;color:#91a7c2}
+.menu-arrow{font-size:17px;color:#9fc1ee;padding:0 4px}
+.menu-primary{background:linear-gradient(110deg,#376dc0,#5688d0 58%,#568eaa);border-color:#82adf188;color:white;box-shadow:0 9px 28px #3978d533}
+.menu-primary .menu-button-icon{color:white;border-color:#ffffff55;background:#ffffff12}
+.menu-primary .menu-button-copy small,.menu-primary .menu-arrow{color:#e1edff}
+.menu-button:disabled{opacity:.38;filter:saturate(.55);cursor:not-allowed;transform:none;box-shadow:none}
+.menu-secondary-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:15px}
+.menu-secondary{min-height:61px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;padding:8px 4px;border:1px solid transparent;border-radius:10px;background:transparent;color:#9fb2ca;font-size:9px;transition:.18s}
+.menu-secondary span{font-size:16px;color:#8fb4e4}
+.menu-secondary:hover{background:#ffffff08;border-color:#45607f55;color:#e9f2ff}
+.menu-info-panel{margin-top:16px;padding:17px;border:1px solid #3b5572;border-radius:13px;background:#0c1929f5;text-align:left;animation:panel-in .2s ease both}
+.menu-info-panel[hidden]{display:none}
+@keyframes panel-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.info-panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.panel-title{font-size:8px;letter-spacing:.2em;color:#9fc2f5;font-weight:800}
+.info-panel-head h3{font-size:17px;margin:4px 0 0}
+.panel-close{width:28px;height:28px;padding:0;border:1px solid #405675;border-radius:8px;background:#17263a;color:#a9bdd7;font-size:19px;line-height:1}
+.setting-group{padding:0 0 14px;border-bottom:1px solid #ffffff12}
+.setting-heading{display:grid;gap:3px;margin-bottom:9px}.setting-heading b,.setting-row b{font-size:11px}.setting-heading span,.setting-row small{font-size:9px;color:#91a7c2}
+.theme-choices{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.theme-choices button{display:grid;grid-template-columns:25px 1fr;grid-template-rows:1fr 1fr;column-gap:8px;align-items:center;text-align:left;padding:9px 10px;border:1px solid #405675;border-radius:10px;background:#14243a;color:#e3edf9}
+.theme-choices button b{font-size:10px}.theme-choices button small{font-size:8px;color:#91a7c2;grid-column:2}
+.theme-choices button.primary{border-color:#79aaff;background:#233e60;box-shadow:0 0 0 1px #79aaff33}
+.theme-swatch{grid-row:1/3;width:24px;height:24px;border-radius:7px;border:1px solid #7189a755}
+.theme-swatch-dark{background:linear-gradient(135deg,#101a2b 50%,#426a9e 50%)}
+.theme-swatch-light{background:linear-gradient(135deg,#f4f7fc 50%,#8eb3e4 50%)}
+.setting-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #ffffff12}
+.setting-row>div{display:grid;gap:3px}
+.switch-control{width:40px;height:23px;flex:none;padding:2px;border:1px solid #526782;border-radius:20px;background:#25364c;transition:.18s}
+.switch-control span{display:block;width:17px;height:17px;border-radius:50%;background:#e8f0fa;transition:transform .18s}
+.switch-control[aria-checked="true"]{background:#3474bd;border-color:#78aaf0}
+.switch-control[aria-checked="true"] span{transform:translateX(16px)}
+.setting-footnote{font-size:9px;color:#8298b4;line-height:1.6;margin:12px 0}
+.danger-text-button{border:0;background:transparent;color:#e99b9f;font-size:9px;padding:5px 0;text-align:left}
+.danger-text-button:hover{color:#ffc0c3;text-decoration:underline}
+.credit-feature{display:flex;align-items:center;gap:11px;padding:10px 0;border-bottom:1px solid #ffffff12}
+.credit-monogram{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:#28486d;color:#d5e8ff;font-size:11px;font-weight:800}
+.credit-monogram.ai{background:#28534f;color:#bdf0df}
+.credit-feature div:last-child{display:grid;gap:4px}.credit-feature b{font-size:11px}.credit-feature small{font-size:9px;color:#91a7c2}
+.credits-note,.about-copy{font-size:10px;line-height:1.7;color:#a6b7cb;margin:13px 0}
+.credits-version{font-size:8px;letter-spacing:.13em;color:#7189a6;margin-top:13px}
+.about-facts{display:grid;gap:9px;padding:12px;border:1px solid #ffffff12;border-radius:9px;background:#ffffff05}
+.about-facts div{display:flex;justify-content:space-between;gap:10px}.about-facts span{font-size:8px;letter-spacing:.1em;color:#8198b5}.about-facts b{font-size:9px;color:#d5e1ef}
+.menu-side-footer{display:flex;justify-content:space-between;gap:10px;margin:15px 3px 0;color:#6f86a4;font-size:7px;letter-spacing:.13em}
+.menu-bottomline{position:relative;display:flex;justify-content:space-between;gap:12px;width:min(1180px,100%);margin:35px auto 0;padding-top:13px;border-top:1px solid #a8c4e21a;color:#647d9b;font-size:7px;letter-spacing:.16em}
+.menu-bottomline b{color:#83cfc8}
+body.theme-light{--bg:#edf2f8;--panel:#fff;--panel2:#e8eef7;--line:#d2dce9;--txt:#18263a;--muted:#63748c;--blue:#356fca;--cyan:#168d8a;--green:#16845e;--gold:#9b6b12;--red:#c44c5b;--shadow:0 12px 35px #233b5a12;background:#edf2f8;color:#18263a}
+body.theme-light header,body.theme-light .sidebar,body.theme-light .panel,body.theme-light .card,body.theme-light .stat,body.theme-light .metric,body.theme-light .log{background:#fff;color:#18263a;border-color:#d2dce9}
+body.theme-light .nav button{color:#42536b}
+body.theme-light .nav button.active{background:#e5efff;color:#245da9}
+body.theme-light button{background:#edf2f8;color:#23354d;border-color:#cbd7e6}
+body.theme-light .primary{background:#477fe2;color:#fff}
+body.theme-light .bar{background:#dce5f0}
+body.theme-light .pill{background:#edf4ff;color:#315b91;border-color:#d1e0f5}
+body.theme-light .notice{background:#edf4ff;color:#315b91}
+body.theme-light footer{color:#718096}
+body.theme-light .main-menu{background:#edf2f8;color:#18263a}
+body.theme-light .menu-atmosphere{background:radial-gradient(ellipse at 18% 22%,#b4d0f755 0,transparent 40%),radial-gradient(ellipse at 76% 48%,#afd6d044 0,transparent 35%),linear-gradient(145deg,#edf4fc 0%,#e6eef7 56%,#f6f8fc 100%)}
+body.theme-light .menu-stars{opacity:.22}
+body.theme-light .menu-horizon{background:radial-gradient(ellipse at 50% 0%,#87aeca55 0%,#c4d9e450 38%,transparent 70%);border-top-color:#7699b82c}
+body.theme-light .menu-topline,body.theme-light .brand-overline{color:#647d9a}
+body.theme-light .menu-emblem{background:linear-gradient(145deg,#fff,#d8e6f6);border-color:#91aac655;color:#35669b}
+body.theme-light .game-title{background:linear-gradient(105deg,#1d3555 8%,#356fbd 55%,#507eae 100%);color:transparent;background-clip:text;-webkit-background-clip:text}
+body.theme-light .game-subtitle{color:#607d9d}
+body.theme-light .menu-copy h2{color:#203653}
+body.theme-light .menu-copy h2 em{color:#477bb5}
+body.theme-light .menu-copy p,body.theme-light .menu-world-note{color:#617b99}
+body.theme-light .menu-pillars{color:#627a96}
+body.theme-light .menu-card{background:#ffffffd9;border-color:#b3c6dc88;box-shadow:0 25px 70px #24446616,inset 0 1px #fff}
+body.theme-light .menu-card-head h2{color:#20334c}
+body.theme-light .menu-card-eyebrow{color:#617d9c}
+body.theme-light .version-mark{color:#446a98;border-color:#b9cbe0}
+body.theme-light .menu-save-card{background:#f0f5fb;border-color:#cfdae7}
+body.theme-light .save-copy b{color:#647d9a}
+body.theme-light .save-copy span{color:#304761}
+body.theme-light .save-device{color:#6a809b;border-color:#c5d3e2}
+body.theme-light .menu-button{background:#f7f9fc;color:#263d58;border-color:#d0dbe8}
+body.theme-light .menu-button:hover{background:#edf4fc;border-color:#8aaed7}
+body.theme-light .menu-primary{background:linear-gradient(110deg,#376dc0,#5688d0 58%,#568eaa);color:#fff;border-color:#82adf188}
+body.theme-light .menu-primary .menu-button-copy small,body.theme-light .menu-primary .menu-arrow{color:#e1edff}
+body.theme-light .menu-secondary{color:#5f7590}
+body.theme-light .menu-secondary:hover{background:#dae7f466;color:#294d76}
+body.theme-light .menu-info-panel{background:#fff;border-color:#cbd8e8;box-shadow:0 12px 35px #233b5a12}
+body.theme-light .panel-title{color:#5279a5}
+body.theme-light .panel-close{background:#edf2f8;color:#526b87;border-color:#cfdae7}
+body.theme-light .setting-heading b,body.theme-light .setting-row b{color:#263d58}
+body.theme-light .setting-heading span,body.theme-light .setting-row small{color:#71859d}
+body.theme-light .theme-choices button{background:#f5f8fc;color:#314b68;border-color:#d0dce9}
+body.theme-light .theme-choices button.primary{background:#e4effc;border-color:#77a2d7}
+body.theme-light .setting-footnote,body.theme-light .credits-note,body.theme-light .about-copy{color:#687f99}
+body.theme-light .credit-feature{border-color:#e1e8f0}
+body.theme-light .credit-feature b{color:#263d58}
+body.theme-light .credit-feature small{color:#71859d}
+body.theme-light .credits-version,body.theme-light .about-facts span{color:#71859d}
+body.theme-light .about-facts{background:#f7f9fc;border-color:#e0e7ef}
+body.theme-light .about-facts b{color:#304761}
+body.theme-light .menu-side-footer,body.theme-light .menu-bottomline{color:#7187a0;border-color:#b5c7d988}
+body.theme-light .menu-orbit{border-color:#6288ad16}
+@media(max-width:860px){
+ .main-menu{padding:30px 22px 20px}
+ .menu-shell{grid-template-columns:minmax(0,1fr);gap:26px;max-width:560px}
+ .menu-brand-area{padding:10px 0 0}
+ .brand-lockup{margin-top:24px}
+ .menu-copy{margin-top:30px}
+ .menu-copy h2{font-size:29px}
+ .menu-copy p{font-size:12px;margin-top:10px}
+ .menu-pillars{margin-top:22px}
+ .menu-world-note{display:none}
+ .menu-side{max-width:none}
+ .menu-card{padding:23px}
+ .menu-bottomline{margin-top:24px}
+}
+@media(max-width:480px){
+ .main-menu{padding:22px 15px 18px;justify-content:flex-start}
+ .menu-shell{gap:18px;margin:auto}
+ .menu-topline{font-size:7px;letter-spacing:.16em}
+ .brand-lockup{gap:13px;margin-top:20px}
+ .menu-emblem{width:55px;height:55px;border-radius:16px}
+ .menu-emblem svg{width:40px;height:40px}
+ .brand-overline{font-size:7px}
+ .game-title{font-size:clamp(32px,10vw,46px);letter-spacing:.07em}
+ .game-subtitle{font-size:7px;letter-spacing:.29em;margin-top:7px}
+ .menu-copy{margin-top:22px}
+ .menu-copy-line{margin-bottom:14px}
+ .menu-copy h2{font-size:24px}
+ .menu-copy p{font-size:11px;line-height:1.55}
+ .menu-pillars{gap:9px;margin-top:18px;font-size:7px}
+ .menu-pillars i{width:13px}
+ .menu-card{padding:17px;border-radius:16px}
+ .menu-card-head{margin-bottom:15px}
+ .menu-card-head h2{font-size:19px}
+ .menu-button{min-height:61px;padding:10px 11px}
+ .menu-secondary-actions{gap:4px;margin-top:10px}
+ .menu-secondary{min-height:53px;font-size:8px}
+ .menu-side-footer{font-size:6px}
+ .menu-bottomline{font-size:6px;margin-top:18px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+body.reduce-motion .main-menu *,body.reduce-motion .main-menu *::before,body.reduce-motion .main-menu *::after{animation:none!important;transition:none!important}
+@media(min-width:861px) and (max-height:760px){
+ .main-menu{justify-content:flex-start;padding-top:24px}
+ .menu-copy{margin-top:35px}
+ .menu-pillars{margin-top:28px}
+ .menu-world-note{margin-top:25px}
+ .menu-bottomline{margin-top:20px}
+}
+
+
+.menu-return{font-size:11px;padding:9px 12px}
+body.theme-light .menu-return{background:#edf2f8;color:#23354d;border-color:#cbd7e6}
+
+
+/* Character creation flow */
+.creation-panel{margin-top:22px;padding:22px;border:1px solid #7898be33;border-radius:17px;background:linear-gradient(145deg,#0e1b2cfa,#101d2cf7);text-align:left;box-shadow:0 18px 55px #0004;animation:panel-in .25s ease both}
+.creation-panel[hidden]{display:none}
+.creation-header{position:relative;padding-bottom:17px;border-bottom:1px solid #ffffff13}
+.creation-back{padding:7px 10px;border:1px solid #3b5572;border-radius:8px;background:#14253b;color:#a8bfdc;font-size:8px;letter-spacing:.12em}
+.creation-step-label{margin-top:18px;color:#79cfc8;font-size:8px;letter-spacing:.2em;font-weight:800}
+.creation-step-label span{padding:0 5px;color:#637e9e}
+.creation-header h2{font-size:25px;letter-spacing:-.035em;margin:7px 0 4px;color:#f0f5fc}
+.creation-header p{font-size:10px;line-height:1.6;color:#91a7c2;margin:0;max-width:500px}
+.creation-progress{display:flex;align-items:center;gap:12px;margin:16px 0 19px}
+.progress-track{height:4px;background:#263b55;border-radius:5px;flex:1;overflow:hidden}
+.progress-track i{display:block;width:25%;height:100%;border-radius:5px;background:linear-gradient(90deg,#66cfc4,#7daeff);transition:width .25s}
+.creation-progress>span{font-size:7px;letter-spacing:.14em;color:#91a9c7;white-space:nowrap}
+.creation-layout{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:18px;align-items:start}
+.creation-form{min-width:0}
+.creation-step{display:none}
+.creation-step.active{display:block;animation:panel-in .2s ease both}
+.creation-section-title{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.creation-section-title>span{width:30px;height:30px;display:grid;place-items:center;border:1px solid #6da5d366;border-radius:9px;background:#23426355;color:#8fc4ee;font-size:10px;font-weight:800}
+.creation-section-title div{display:grid;gap:3px}
+.creation-section-title b{font-size:12px;color:#e7eff9}
+.creation-section-title small{font-size:9px;color:#8199b6}
+.creator-label{display:block;margin:13px 0 6px;color:#a8bdd5;font-size:9px;font-weight:700;letter-spacing:.06em}
+.creator-input{display:block;width:100%;min-height:39px;padding:9px 11px;border:1px solid #354d69;border-radius:9px;background:#0b1726;color:#edf4ff;font:inherit;font-size:11px;outline:none}
+.creator-input:focus{border-color:#78a9e8;box-shadow:0 0 0 2px #78a9e822}
+.creator-input option{background:#102037;color:#edf4ff}
+.creator-grid{display:grid;gap:10px}
+.creator-grid.two-col{grid-template-columns:repeat(2,minmax(0,1fr))}
+.creator-note{margin-top:9px;padding:9px 10px;border-left:2px solid #6a9bd0;background:#182b4055;color:#8da6c3;font-size:9px;line-height:1.55}
+.family-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.family-option{position:relative;display:flex;align-items:center;gap:9px;min-height:65px;padding:9px;border:1px solid #344c67;border-radius:10px;background:#122239;cursor:pointer;transition:.16s}
+.family-option:has(input:checked){border-color:#7caee8;background:#203b5a;box-shadow:0 0 0 1px #7caee833}
+.family-option input{position:absolute;opacity:0;pointer-events:none}
+.family-symbol{width:28px;height:28px;display:grid;place-items:center;flex:none;border-radius:8px;background:#233d5c;color:#a9c9f1;font-size:16px}
+.family-option>span:last-child{display:grid;gap:4px;min-width:0}
+.family-option b{font-size:9px;color:#e1eaf5}
+.family-option small{font-size:8px;line-height:1.35;color:#8da4c0}
+.noble-option{grid-column:1/-1;border-style:dashed}
+.noble-option.disabled{opacity:.36;filter:grayscale(1);pointer-events:none}
+.random-family-button{margin-top:12px;padding:9px 12px;border:1px solid #56779c;border-radius:8px;background:#172c45;color:#a9c9ee;font-size:9px}
+.option-count{float:right;color:#78cfc7;font-size:8px}
+.creation-controls{display:flex;gap:9px;margin-top:19px;padding-top:14px;border-top:1px solid #ffffff13}
+.creation-controls button{min-height:40px;padding:10px 14px;border-radius:9px;font-size:9px;font-weight:800;letter-spacing:.1em}
+.creation-prev{border:1px solid #405a77;background:#17283e;color:#a9bdd4}
+.creation-next{flex:1;border:1px solid #83b0eb;background:linear-gradient(110deg,#376dc0,#5a91d5);color:white;box-shadow:0 8px 20px #3978d522}
+.creation-next span{margin-left:10px}
+.creator-preview{position:sticky;top:15px;overflow:hidden;border:1px solid #49698b77;border-radius:13px;background:radial-gradient(ellipse at 50% 45%,#294b6e,#101e30 70%);text-align:center}
+.preview-top{display:flex;justify-content:space-between;gap:4px;padding:11px 10px;border-bottom:1px solid #ffffff12;color:#91a9c5;font-size:7px;letter-spacing:.12em}
+.preview-live{color:#75d6b3}.preview-live i{display:inline-block;width:5px;height:5px;margin-right:4px;border-radius:50%;background:#75d6b3}
+.preview-avatar-wrap{position:relative;height:205px;overflow:hidden}
+#creatorAvatarSlot{position:relative;z-index:2;width:100%;height:205px;display:block;touch-action:pan-y}
+#creatorAvatarSlot #avatar3d{width:100%;height:100%;display:block;touch-action:pan-y}
+.preview-halo{position:absolute;left:15%;right:15%;bottom:8px;height:130px;border-radius:50%;background:#7ca9d42c;filter:blur(25px)}
+.preview-avatar-fallback{position:absolute;inset:0;display:grid;place-items:center;color:#9ec6ee;font-size:70px;font-weight:900;opacity:.2}
+.preview-name{padding:0 10px;color:#eff5fc;font-size:12px;font-weight:800;letter-spacing:.08em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.preview-origin{margin-top:5px;color:#8ba5c4;font-size:8px;letter-spacing:.12em}
+.preview-traits{display:flex;justify-content:center;flex-wrap:wrap;gap:5px;margin:12px 8px}
+.preview-traits span{padding:5px 7px;border:1px solid #5d7da055;border-radius:20px;color:#a9c5e4;font-size:7px;letter-spacing:.06em}
+.preview-foot{padding:10px 9px;border-top:1px solid #ffffff12;color:#7891ad;font-size:8px;line-height:1.5}
+body.theme-light .creation-panel{background:linear-gradient(145deg,#fff,#f1f5fb);border-color:#cad8e8;box-shadow:0 18px 45px #233b5a12}
+body.theme-light .creation-header{border-color:#e0e7ef}
+body.theme-light .creation-back,body.theme-light .creation-prev{background:#edf3fa;color:#45627f;border-color:#cfdae7}
+body.theme-light .creation-header h2,body.theme-light .creation-section-title b{color:#253c59}
+body.theme-light .creation-header p,body.theme-light .creation-section-title small{color:#71869f}
+body.theme-light .progress-track{background:#dce5ef}
+body.theme-light .creation-progress>span,body.theme-light .creator-label{color:#627c99}
+body.theme-light .creator-input{background:#f8fafd;color:#263e5b;border-color:#cfdae7}
+body.theme-light .creator-input option{background:#fff;color:#263e5b}
+body.theme-light .creator-note{background:#edf4fb;color:#607a98}
+body.theme-light .family-option{background:#f7f9fc;border-color:#d2deea}
+body.theme-light .family-option:has(input:checked){background:#e7f0fb;border-color:#7da6d5}
+body.theme-light .family-option b{color:#304965}
+body.theme-light .family-option small{color:#71869f}
+body.theme-light .family-symbol{background:#e5eef8;color:#4776a8}
+body.theme-light .random-family-button{background:#edf4fb;color:#416991;border-color:#c8d8e8}
+body.theme-light .creation-controls{border-color:#e0e7ef}
+body.theme-light .creator-preview{background:radial-gradient(ellipse at 50% 45%,#d4e5f5,#edf3fa 70%);border-color:#c5d5e7}
+body.theme-light .preview-name{color:#253c59}
+body.theme-light .preview-top,body.theme-light .preview-foot{border-color:#dce5ef;color:#6b829e}
+body.theme-light .preview-origin{color:#637f9e}
+body.theme-light .preview-traits span{color:#476b91;border-color:#b9cde2}
+@media(max-width:860px){.creation-layout{grid-template-columns:minmax(0,1fr)}.creator-preview{position:relative;top:auto;grid-row:1}.preview-avatar-wrap,#creatorAvatarSlot{height:165px}.creator-preview{max-width:none}.creation-panel{padding:16px}}
+@media(max-width:480px){.creation-panel{padding:13px;margin-top:14px}.creation-header h2{font-size:21px}.creation-header p{font-size:9px}.creator-grid.two-col{grid-template-columns:1fr 1fr;gap:8px}.family-options{grid-template-columns:1fr}.family-option{min-height:57px}.noble-option{grid-column:auto}.creator-input{min-height:38px;padding:8px;font-size:10px}.creator-label{font-size:8px}.creator-preview{max-width:100%}.preview-avatar-wrap,#creatorAvatarSlot{height:140px}.creation-controls button{font-size:8px;padding:9px}}
+
+
+body.creator-open .menu-shell{grid-template-columns:minmax(0,1fr);width:min(1120px,100%);max-width:1120px}
+body.creator-open .menu-brand-area,body.creator-open .menu-card-head,body.creator-open .menu-save-card,body.creator-open .menu-actions,body.creator-open .menu-secondary-actions,body.creator-open .menu-side-footer,body.creator-open .menu-bottomline{display:none!important}
+body.creator-open .menu-side{max-width:none;width:100%}
+body.creator-open .menu-card{padding:0;border:0;background:transparent;box-shadow:none;backdrop-filter:none}
+body.creator-open .creation-panel{margin:0;padding:clamp(16px,3vw,30px);border-radius:18px}
+body.creator-open .creation-layout{grid-template-columns:minmax(0,1fr) 280px;gap:26px}
+body.creator-open .creator-preview{position:sticky;top:20px}
+body.creator-open .preview-avatar-wrap,body.creator-open #creatorAvatarSlot{height:290px}
+body.creator-open #creatorAvatarSlot #avatar3d{height:290px}
+body.creator-open .creation-header h2{font-size:30px}
+@media(max-width:860px){
+ body.creator-open .creation-layout{grid-template-columns:minmax(0,1fr)}
+ body.creator-open .creator-preview{position:relative;top:auto;grid-row:1}
+ body.creator-open .preview-avatar-wrap,body.creator-open #creatorAvatarSlot{height:210px}
+ body.creator-open #creatorAvatarSlot #avatar3d{height:210px}
+}
+@media(max-width:480px){
+ body.creator-open .main-menu{padding:12px 10px}
+ body.creator-open .creation-panel{padding:12px}
+ body.creator-open .creation-header h2{font-size:23px}
+ body.creator-open .preview-avatar-wrap,body.creator-open #creatorAvatarSlot{height:165px}
+ body.creator-open #creatorAvatarSlot #avatar3d{height:165px}
+}
+
+
+/* Avatar creator refresh */
+.creator-label{font-size:11px}
+.creator-input{font-size:13px;min-height:44px}
+.creation-header p{font-size:12px}
+.creation-section-title b{font-size:14px}
+.creation-section-title small{font-size:11px}
+.creation-step-label{font-size:10px}
+.creation-progress>span{font-size:9px}
+.family-option b{font-size:11px}.family-option small{font-size:10px}
+.creation-controls button{font-size:11px}
+.preview-name{font-size:14px}.preview-origin{font-size:10px}
+.preview-traits span{font-size:9px}.preview-foot{font-size:10px}
+.avatar-camera-controls{display:flex;justify-content:center;gap:6px;padding:7px 6px;border-top:1px solid #ffffff12}
+.avatar-camera-controls button{padding:7px 9px;border:1px solid #55769b88;border-radius:7px;background:#152942;color:#c3d8f0;font-size:10px}
+body.theme-light .avatar-camera-controls button{background:#edf4fb;color:#47698d;border-color:#c5d6e8}
+@media(max-width:480px){
+ .creator-label{font-size:10px}.creator-input{font-size:12px;min-height:42px}
+ .creation-header p{font-size:11px}.creation-section-title b{font-size:13px}
+ .family-option b{font-size:10px}.family-option small{font-size:9px}
+ .avatar-camera-controls button{font-size:9px;padding:7px 8px}
+}
+\n
+.avatar-model-import{padding:9px 12px 12px;border-top:1px solid #ffffff12;text-align:center}
+.avatar-model-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.avatar-import-button.secondary{background:#233349;border-color:#526b86;color:#dbe8f6}
+body.theme-light .avatar-import-button.secondary{background:#f0f3f7;color:#53687e;border-color:#c6d2df}
+.avatar-import-button{width:100%;padding:10px 12px;border:1px solid #6ca9df;border-radius:8px;background:linear-gradient(135deg,#173d63,#1b2d48);color:#e5f2ff;font-size:11px;font-weight:650;letter-spacing:.01em}
+.avatar-model-import small{display:block;margin-top:7px;color:var(--muted,#91a4bc);font-size:10px;line-height:1.45}
+body.theme-light .avatar-import-button{background:#e7f1fb;color:#315778;border-color:#8db5dc}
+@media(max-width:480px){.avatar-import-button{font-size:10px;padding:9px}.avatar-model-import small{font-size:9px}}
+
+
+.human-avatar-source{margin:14px 0 18px;padding:13px;border:1px solid #587ba455;border-radius:13px;background:linear-gradient(145deg,#18314d88,#101f3288)}
+.human-source-title{font-size:12px;font-weight:800;color:var(--text,#eaf2fc);margin-bottom:10px}
+.human-source-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.human-source-card{display:flex;flex-direction:column;align-items:flex-start;gap:5px;text-align:left;padding:12px;border:1px solid #6685a766;border-radius:10px;background:#162943;color:#eaf2fc;cursor:pointer;min-height:105px}
+.human-source-card b{font-size:11px}.human-source-card small{font-size:10px;line-height:1.4;color:#9fb4cc}
+.human-source-icon{font-size:21px}
+.selfie-tools{display:grid;grid-template-columns:82px 1fr;gap:10px;margin-top:10px;align-items:center}
+#selfiePreview{width:82px;height:96px;object-fit:cover;border-radius:9px;border:1px solid #7194bb66}
+.selfie-controls{display:grid;gap:6px}
+.apply-selfie-button{border:1px solid #65b9a1;background:#174b4a;color:#e7fff8;padding:10px;border-radius:8px;font-size:11px;font-weight:700}
+.apply-selfie-button:disabled{opacity:.5}
+.selfie-status{font-size:10px;line-height:1.45;color:#9bb1c9;margin-top:9px}
+body.theme-light .human-avatar-source{background:#f4f8fd;border-color:#c6d8eb}
+body.theme-light .human-source-title{color:#233c58}
+body.theme-light .human-source-card{background:#fff;color:#294663;border-color:#c6d8eb}
+body.theme-light .human-source-card small,body.theme-light .selfie-status{color:#647d98}
+@media(max-width:480px){.human-source-card{padding:10px;min-height:100px}.human-source-card b{font-size:10px}.human-source-card small{font-size:9px}.selfie-tools{grid-template-columns:70px 1fr}#selfiePreview{width:70px;height:84px}}
+
+
+#creatorGender,#creatorHairCategory{min-width:0}
+#creatorHairCount{white-space:nowrap}
+#creatorBeard:disabled,#creatorBeardColor:disabled{opacity:1;filter:none}
+
+
+#creatorGender,#creatorHairCategory,#creatorHair{width:100%;min-width:0}
+#creatorHairCount{font-size:10px;color:var(--muted,#9aadc3);margin-left:5px}
+
+
+.basic-outfit-note{display:flex;flex-direction:column;justify-content:center;gap:6px;padding:12px;border:1px solid var(--line,#30445d);border-radius:12px;background:rgba(255,255,255,.025);font-size:12px;line-height:1.45}
+.basic-outfit-note b{color:var(--text,#e8eef7);font-size:13px}
+.basic-outfit-note span{color:var(--muted,#9aadc3)}
+
+.basic-outfit-note{background:rgba(255,255,255,.035);border:1px solid var(--line,#30445d);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.basic-outfit-note b{font-size:13px;color:var(--text,#eef4fb)}
+.basic-outfit-note span{font-size:12px;line-height:1.5;color:var(--muted,#9aadc3)}
+
+/* HORIZONTE v2.4: acessórios capilares e barba ancorados ao rig humano. */
+.human-avatar-source[hidden]{display:none!important}
+</style>
+
+<style id="ara-avatar-bridge-style">
+.ara-avatar-panel{display:flex;flex-direction:column;gap:10px;padding:15px;margin:14px 0;border:1px solid #5b91b877;border-radius:15px;background:linear-gradient(145deg,#142d49,#0d1b2d);color:#e9f2fc}
+.ara-avatar-head{display:flex;align-items:center;gap:9px;font-size:15px}
+.ara-avatar-mark{font-size:10px;font-weight:900;letter-spacing:.12em;color:#8ce2cf;border:1px solid #65cbb688;border-radius:7px;padding:5px 7px}
+.ara-avatar-panel p,.ara-avatar-status{margin:0;color:#a9bdd3;font-size:12px;line-height:1.5}
+.ara-avatar-panel .creator-input{width:100%;box-sizing:border-box}
+.ara-age-note{font-size:11px;line-height:1.5;padding:10px;border-left:3px solid #d5aa63;background:#ffffff08;color:#d6c5a6}
+.ara-age-note b{color:#f1d9a8}
+ara-character.horizonte-ara-preview{display:block;width:100%;height:100%;min-height:205px;aspect-ratio:auto;background:#172b48}
+#creatorAvatarSlot ara-character{position:absolute;inset:0;width:100%;height:100%;min-height:205px}
+@media(max-width:480px){.ara-avatar-panel{padding:12px}.ara-avatar-head{font-size:14px}}
+</style>
+<style id="ara-native-style">
+.ara-avatar-panel{display:flex;flex-direction:column;gap:11px;padding:15px;margin:14px 0;border:1px solid #5b91b877;border-radius:15px;background:linear-gradient(145deg,#142d49,#0d1b2d);color:#e9f2fc}
+.ara-avatar-head{display:flex;align-items:center;gap:9px;font-size:15px}
+.ara-avatar-mark{font-size:10px;font-weight:900;letter-spacing:.12em;color:#8ce2cf;border:1px solid #65cbb688;border-radius:7px;padding:5px 7px}
+.ara-avatar-panel p,.ara-native-note{margin:0;color:#a9bdd3;font-size:12px;line-height:1.5}
+.ara-native-status{border:1px solid #34536e;border-radius:9px;padding:10px;background:#0a1728;color:#8de2c7;font-size:12px}
+.ara-native-status.error{color:#ff9b9b;border-color:#8c4b55}
+.ara-native-sliders{display:grid;grid-template-columns:1fr;gap:9px}
+.ara-native-sliders label{display:grid;grid-template-columns:1fr auto;gap:5px;color:#dce9f7;font-size:12px}
+.ara-native-sliders output{color:#8de2c7;font-variant-numeric:tabular-nums}
+.ara-native-sliders input{grid-column:1/-1;width:100%;accent-color:#63d6d0}
+.ara-native-note{font-size:11px;color:#b4c3d6;padding:9px;border-left:3px solid #d5aa63;background:#ffffff08}
+.human-avatar-source[hidden]{display:none!important}
+</style>
+</head>
+<body class="menu-open">
+
+<div id="mainMenu" class="main-menu" role="dialog" aria-label="Menu principal do HORIZONTE">
+ <div class="menu-atmosphere" aria-hidden="true">
+  <div class="menu-stars"></div><div class="menu-horizon"></div>
+  <div class="menu-orbit orbit-one"></div><div class="menu-orbit orbit-two"></div>
+ </div>
+ <div class="menu-shell">
+  <section class="menu-brand-area">
+   <div class="menu-topline"><span class="live-dot"></span> EXPERIÊNCIA DE SIMULAÇÃO DE VIDA</div>
+   <div class="brand-lockup">
+    <div class="menu-emblem" aria-hidden="true">
+     <svg viewBox="0 0 64 64" role="presentation"><path d="M10 48 30 12l9 16 6-10 9 30H10Z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M18 48h37M25 48l9-16 8 11" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".72"/><circle cx="46" cy="13" r="3" fill="currentColor"/></svg>
+    </div>
+    <div class="brand-wordmark">
+     <div class="brand-overline">O SIMULADOR DE VIDA</div>
+     <div class="game-title">HORIZONTE<span class="title-period">.</span></div>
+     <div class="game-subtitle">GLOBAL LIFE SIMULATOR</div>
+    </div>
+   </div>
+   <div class="menu-copy">
+    <div class="menu-copy-line"></div>
+    <h2>Uma vida inteira.<br><em>Infinitas possibilidades.</em></h2>
+    <p>Escolhas constroem caminhos. Caminhos criam histórias. Descubra até onde a sua pode chegar.</p>
+   </div>
+   <div class="menu-pillars">
+    <div><span>01</span> ESCOLHAS</div><i></i><div><span>02</span> CONQUISTAS</div><i></i><div><span>03</span> LEGADO</div>
+   </div>
+   <div class="menu-world-note"><span class="world-note-icon">◎</span><span>UM MUNDO ABERTO À SUA PRÓXIMA HISTÓRIA</span></div>
+  </section>
+
+  <section class="menu-side">
+   <div class="menu-card">
+    <div class="menu-card-head">
+     <div><div class="menu-card-eyebrow">BEM-VINDO AO</div><h2>Menu principal</h2></div>
+     <div class="version-mark">2.2</div>
+    </div>
+    <div class="menu-save-card" id="menuSaveCard">
+     <div class="save-indicator" id="saveIndicator"></div>
+     <div class="save-copy"><b id="saveStatus">NENHUMA JORNADA SALVA</b><span id="saveSummary">Crie uma nova vida para começar.</span></div>
+     <span class="save-device">LOCAL</span>
+    </div>
+    <div class="menu-actions">
+     <button class="menu-button menu-primary" onclick="startNewGame()"><span class="menu-button-icon">＋</span><span class="menu-button-copy"><b>Novo jogo</b><small>Comece uma nova história</small></span><span class="menu-arrow">↗</span></button>
+     <button class="menu-button" id="continueButton" onclick="continueGame()"><span class="menu-button-icon">▶</span><span class="menu-button-copy"><b>Continuar</b><small>Retome de onde parou</small></span><span class="menu-arrow">→</span></button>
+    </div>
+    <div class="menu-secondary-actions">
+     <button class="menu-secondary" onclick="toggleMenuPanel('settingsPanel')" aria-controls="settingsPanel"><span>⚙</span> Configurações</button>
+     <button class="menu-secondary" onclick="toggleMenuPanel('creditsPanel')" aria-controls="creditsPanel"><span>✦</span> Créditos</button>
+     <button class="menu-secondary" onclick="toggleMenuPanel('aboutPanel')" aria-controls="aboutPanel"><span>ⓘ</span> Sobre</button>
+    </div>
+
+    <div id="settingsPanel" class="menu-info-panel" hidden>
+     <div class="info-panel-head"><div><div class="panel-title">PREFERÊNCIAS</div><h3>Configurações</h3></div><button class="panel-close" onclick="toggleMenuPanel('settingsPanel')" aria-label="Fechar configurações">×</button></div>
+     <div class="setting-group">
+      <div class="setting-heading"><b>Aparência</b><span>Escolha o seu tema</span></div>
+      <div class="theme-choices">
+       <button id="darkThemeButton" onclick="setGameTheme('dark')"><span class="theme-swatch theme-swatch-dark"></span><b>Escuro</b><small>Noturno</small></button>
+       <button id="lightThemeButton" onclick="setGameTheme('light')"><span class="theme-swatch theme-swatch-light"></span><b>Claro</b><small>Diurno</small></button>
+      </div>
+     </div>
+     <div class="setting-row"><div><b>Reduzir animações</b><small>Menos movimento na interface</small></div><button class="switch-control" id="motionToggle" role="switch" aria-checked="false" onclick="setReducedMotion(!reducedMotion)"> <span></span></button></div>
+     <div class="setting-footnote">Suas preferências ficam salvas neste dispositivo.</div>
+     <button class="danger-text-button" onclick="clearLocalSave()">Apagar jogo salvo neste dispositivo</button>
+    </div>
+
+    <div id="creditsPanel" class="menu-info-panel" hidden>
+     <div class="info-panel-head"><div><div class="panel-title">QUEM FAZ ACONTECER</div><h3>Créditos</h3></div><button class="panel-close" onclick="toggleMenuPanel('creditsPanel')" aria-label="Fechar créditos">×</button></div>
+     <div class="credit-feature"><div class="credit-monogram">IR</div><div><b>Ian Reis</b><small>Idealização e direção do projeto</small></div></div>
+     <div class="credit-feature"><div class="credit-monogram ai">AI</div><div><b>ChatGPT</b><small>Colaboração em planejamento e desenvolvimento</small></div></div>
+     <p class="credits-note">HORIZONTE é um projeto independente. Um simulador sobre escolhas, possibilidades e histórias de vida.</p>
+     <div class="credits-version">HORIZONTE · GLOBAL LIFE SIMULATOR · V0.5</div>
+    </div>
+
+    <div id="aboutPanel" class="menu-info-panel" hidden>
+     <div class="info-panel-head"><div><div class="panel-title">ANTES DE COMEÇAR</div><h3>Sobre o jogo</h3></div><button class="panel-close" onclick="toggleMenuPanel('aboutPanel')" aria-label="Fechar sobre">×</button></div>
+     <p class="about-copy">Crie um personagem, explore oportunidades, construa relações, administre seu dinheiro e acompanhe sua trajetória ao longo dos anos.</p>
+     <div class="about-facts"><div><span>GÊNERO</span><b>Simulação de vida</b></div><div><span>IDIOMA</span><b>Português (Brasil)</b></div><div><span>SALVAMENTO</span><b>Neste dispositivo</b></div></div>
+     <p class="setting-footnote">O mundo e seus acontecimentos são simulados e não representam dados em tempo real.</p>
+    </div>
+   </div>
+
+   <section id="creationPanel" class="creation-panel" hidden>
+    <div class="creation-header">
+     <button class="creation-back" onclick="cancelCharacterCreation()">← VOLTAR AO MENU</button>
+     <div class="creation-step-label">NOVA JORNADA <span>·</span> CRIAÇÃO DE PERSONAGEM</div>
+     <h2>Quem será sua história?</h2>
+     <p>Defina suas origens, sua família e a aparência de quem vai viver essa jornada.</p>
+    </div>
+    <div class="creation-progress"><div class="progress-track"><i id="creationProgressBar"></i></div><span id="creationProgressText">ETAPA 1 DE 4</span></div>
+    <div class="creation-layout">
+     <div class="creation-form">
+      <section class="creation-step active" data-creation-step="1">
+       <div class="creation-section-title"><span>01</span><div><b>Identidade e nascimento</b><small>O começo de tudo</small></div></div>
+       <label class="creator-label" for="creatorName">Nome completo</label>
+       <input id="creatorName" class="creator-input" maxlength="42" placeholder="Digite o nome do personagem" autocomplete="off">
+       <div class="creator-grid two-col">
+        <div><label class="creator-label" for="creatorBirthDay">Dia de nascimento</label><select id="creatorBirthDay" class="creator-input"></select></div>
+        <div><label class="creator-label" for="creatorBirthMonth">Mês de nascimento</label><select id="creatorBirthMonth" class="creator-input"></select></div>
+       </div>
+       <div class="creator-note">A jornada começa no nascimento: o personagem terá 0 anos. A aparência e as características escolhidas serão preservadas enquanto ele cresce pelo sistema de envelhecimento.</div>
+       <label class="creator-label" for="creatorCountry">País de nascimento</label>
+       <select id="creatorCountry" class="creator-input" onchange="onCreatorCountryChange()"></select>
+       <div class="creator-grid two-col">
+        <div style="grid-column:1/-1"><label class="creator-label" for="creatorCity">Cidade de nascimento</label><input id="creatorCity" class="creator-input" maxlength="42" placeholder="Ex.: São Paulo"></div>
+       </div>
+      </section>
+      <section class="creation-step" data-creation-step="2">
+       <div class="creation-section-title"><span>02</span><div><b>Origem familiar</b><small>O ambiente em que você cresceu</small></div></div>
+       <label class="creator-label" for="creatorFamily">Condição financeira da família</label>
+       <div class="family-options" id="familyOptions">
+        <label class="family-option"><input type="radio" name="family" value="pobreza"><span class="family-symbol">⌂</span><span><b>Baixa renda</b><small>Recursos limitados e poucas oportunidades</small></span></label>
+        <label class="family-option"><input type="radio" name="family" value="trabalhadora"><span class="family-symbol">⌂</span><span><b>Classe trabalhadora</b><small>Uma vida simples, baseada no trabalho</small></span></label>
+        <label class="family-option"><input type="radio" name="family" value="media"><span class="family-symbol">⌂</span><span><b>Classe média</b><small>Estabilidade e acesso a oportunidades</small></span></label>
+        <label class="family-option"><input type="radio" name="family" value="alta"><span class="family-symbol">⌂</span><span><b>Classe alta</b><small>Conforto, patrimônio e boas conexões</small></span></label>
+        <label class="family-option"><input type="radio" name="family" value="milionaria"><span class="family-symbol">◇</span><span><b>Família milionária</b><small>Grande patrimônio e influência</small></span></label>
+        <label class="family-option noble-option" id="nobleFamilyOption"><input type="radio" name="family" value="nobreza"><span class="family-symbol">♛</span><span><b>Família nobre</b><small>Linhagem aristocrática — disponível em países com nobreza histórica</small></span></label>
+       </div>
+       <div class="creator-note" id="nobleCountryNote">A opção de linhagem nobre depende do país de nascimento selecionado.</div>
+       <button class="random-family-button" type="button" onclick="randomizeFamily()">✧ Sortear minha origem familiar</button>
+      </section>
+      <section class="creation-step" data-creation-step="3">
+       <div class="creation-section-title"><span>03</span><div><b>Aparência do personagem</b><small>Personalize os detalhes do seu avatar</small></div></div>
+       <div class="ara-avatar-panel" id="araNativePanel">
+        <div class="ara-avatar-head"><span class="ara-avatar-mark">HORIZONTE 3D</span><b>Editor de personagem integrado</b></div>
+        <p>Personalize o personagem aqui mesmo. Cada alteração reconstrói o modelo 3D com cabelo, barba, rosto e roupas nativos.</p>
+        <div class="ara-native-status" id="araNativeStatus" role="status" aria-live="polite">Preparando o motor 3D…</div>
+        <div class="ara-native-sliders">
+          <label>Musculatura <output id="araMuscleValue">50%</output><input id="araMuscle" type="range" min="0" max="100" value="50"></label>
+          <label>Peso corporal <output id="araWeightValue">50%</output><input id="araWeight" type="range" min="0" max="100" value="50"></label>
+          <label>Altura <output id="araHeightValue">50%</output><input id="araHeight" type="range" min="0" max="100" value="50"></label>
+        </div>
+        <small class="ara-native-note">A prévia de criação usa aparência adulta de 22 anos. A idade da partida continua começando em zero. O motor Ara aceita idade visual de 12 a 90 anos; bebês e crianças menores exigem modelos próprios.</small>
+       </div>
+       <div class="human-avatar-source" id="legacyAvatarControls" hidden>
+        <div class="human-source-title">Controles antigos (desativados durante a migração)</div>
+        <div class="human-source-actions">
+         <label class="human-source-card" for="selfieFile"><span class="human-source-icon">📷</span><b>Usar foto selfie</b><small>Aplicar os traços do seu rosto ao avatar 3D</small></label>
+         <button type="button" class="human-source-card" id="createOriginalHuman"><span class="human-source-icon">✦</span><b>Criar personagem original</b><small>Gerar uma aparência única sem precisar de foto</small></button>
+        </div>
+        <input id="selfieFile" type="file" accept="image/*" capture="user" hidden>
+        <div class="selfie-tools">
+         <img id="selfiePreview" alt="Prévia da selfie selecionada" hidden>
+         <div class="selfie-controls">
+          <label class="creator-label" for="creatorSelfieGender">Estrutura facial</label>
+          <select id="creatorSelfieGender" class="creator-input"><option value="0.5">Neutra</option><option value="1">Masculina</option><option value="0">Feminina</option></select>
+          <button type="button" id="applySelfieButton" class="apply-selfie-button">Analisar selfie e aplicar</button>
+         </div>
+        </div>
+        <div id="selfieStatus" class="selfie-status">Carregando a base humana… a selfie é processada no próprio navegador; a foto não é enviada para um servidor.</div>
+       </div>
+       <div class="creator-grid two-col">
+        <div><label class="creator-label" for="creatorGender">Personagem</label><select id="creatorGender" class="creator-input" onchange="onCreatorGenderChange()"><option value="male">Masculino</option><option value="female">Feminino</option></select></div>
+        <div><label class="creator-label" for="creatorSkin">Tom de pele</label><select id="creatorSkin" class="creator-input" onchange="updateCreatorLook()"></select></div>
+       </div>
+       <div class="creator-grid two-col">
+        <div><label class="creator-label" for="creatorHairCategory">Categoria de cabelo</label><select id="creatorHairCategory" class="creator-input" onchange="filterHairOptions()"><option value="male">Masculino</option><option value="female">Feminino</option><option value="unisex" selected>Unissex</option></select></div>
+        <div><label class="creator-label" for="creatorHair">Penteado <span class="option-count" id="creatorHairCount">Carregando opções</span></label><select id="creatorHair" class="creator-input" onchange="updateCreatorLook()"></select></div>
+       </div>
+       <div class="creator-grid two-col">
+        <div><label class="creator-label" for="creatorFace">Formato do rosto</label><select id="creatorFace" class="creator-input" onchange="updateCreatorLook()"></select></div>
+        <div><label class="creator-label" for="creatorBrows">Sobrancelhas</label><select id="creatorBrows" class="creator-input" onchange="updateCreatorLook()"></select></div>
+       </div>
+       <div class="creator-grid two-col">
+        <div><label class="creator-label" for="creatorHairColor">Cor do cabelo</label><select id="creatorHairColor" class="creator-input" onchange="updateCreatorLook()"></select></div>
+        <div><label class="creator-label" for="creatorEyes">Cor dos olhos</label><select id="creatorEyes" class="creator-input" onchange="updateCreatorLook()"></select></div>
+       </div>
+       <div class="creator-grid two-col">
+        <div><label class="creator-label" for="creatorEyeShape">Formato dos olhos</label><select id="creatorEyeShape" class="creator-input" onchange="updateCreatorLook()"></select></div>
+        <div><label class="creator-label" for="creatorNose">Formato do nariz</label><select id="creatorNose" class="creator-input" onchange="updateCreatorLook()"></select></div>
+       </div>
+       <div class="creator-grid two-col">
+        <div><label class="creator-label" for="creatorLips">Formato dos lábios</label><select id="creatorLips" class="creator-input" onchange="updateCreatorLook()"></select></div>
+        <div><label class="creator-label" for="creatorJaw">Formato do maxilar</label><select id="creatorJaw" class="creator-input" onchange="updateCreatorLook()"></select></div>
+       </div>
+       <div class="creator-grid two-col">
+        <div><label class="creator-label" for="creatorBeard">Barba</label><select id="creatorBeard" class="creator-input" onchange="updateCreatorLook()"></select></div>
+        <div><label class="creator-label" for="creatorBeardColor">Cor da barba</label><select id="creatorBeardColor" class="creator-input" onchange="updateCreatorLook()"></select></div>
+       </div>
+       <div class="creator-grid two-col">
+        <div><label class="creator-label" for="creatorBody">Biótipo corporal</label><select id="creatorBody" class="creator-input" onchange="updateCreatorLook()"></select></div>
+        <div class="creator-note basic-outfit-note"><b>Roupa inicial automática</b><span>Camisa branca, calça preta e tênis. Outras peças serão adquiridas nas lojas durante o jogo.</span></div>
+       </div>
+       <button class="random-family-button" type="button" onclick="randomizeAppearance()">✧ Aparência aleatória</button>
+      </section>
+      <section class="creation-step" data-creation-step="4">
+       <div class="creation-section-title"><span>04</span><div><b>Talentos especiais</b><small>Dons que podem influenciar sua trajetória</small></div></div>
+       <div class="creator-note">Escolha até dois talentos. Eles terão efeitos reais nos atributos iniciais e acompanharão o personagem durante a vida.</div>
+       <div class="creator-grid two-col">
+        <div><label class="creator-label" for="creatorTalentA">Talento principal</label><select id="creatorTalentA" class="creator-input">
+         <option value="memoria">Memória excepcional</option><option value="criatividade">Criatividade natural</option><option value="atletismo">Coordenação atlética</option><option value="carisma">Carisma nato</option><option value="disciplina">Disciplina extraordinária</option><option value="empatia">Empatia elevada</option><option value="raciocinio">Raciocínio lógico</option><option value="musica">Ouvido musical</option><option value="nenhum">Nenhum talento especial</option>
+        </select></div>
+        <div><label class="creator-label" for="creatorTalentB">Segundo talento (opcional)</label><select id="creatorTalentB" class="creator-input">
+         <option value="nenhum">Nenhum</option><option value="memoria">Memória excepcional</option><option value="criatividade">Criatividade natural</option><option value="atletismo">Coordenação atlética</option><option value="carisma">Carisma nato</option><option value="disciplina">Disciplina extraordinária</option><option value="empatia">Empatia elevada</option><option value="raciocinio">Raciocínio lógico</option><option value="musica">Ouvido musical</option>
+        </select></div>
+       </div>
+       <div class="creator-note" id="talentDescription">Memória excepcional: facilidade para aprender e reter conhecimento.</div>
+       <div class="creator-note">Os talentos não determinam seu destino. Suas escolhas, experiências e dedicação continuarão sendo decisivas.</div>
+      </section>
+      <div class="creation-controls">
+       <button id="creationPrevious" class="creation-prev" onclick="moveCreationStep(-1)" hidden>← Anterior</button>
+       <button id="creationNext" class="creation-next" onclick="moveCreationStep(1)">PRÓXIMA ETAPA <span>→</span></button>
+       <button id="creationFinish" class="creation-next" onclick="finishCharacterCreation()" hidden>COMEÇAR MINHA VIDA <span>↗</span></button>
+      </div>
+     </div>
+     <aside class="creator-preview">
+      <div class="preview-top"><span>PRÉVIA DO PERSONAGEM</span><span class="preview-live"><i></i> AO VIVO</span></div>
+      <div class="preview-avatar-wrap"><div class="preview-halo"></div><div id="creatorAvatarSlot"></div><div class="preview-avatar-fallback" id="creatorAvatarFallback">H</div></div>
+      <div class="avatar-camera-controls"><button type="button" onclick="setAvatarView('face')">Ver rosto</button><button type="button" onclick="setAvatarView('body')">Ver corpo</button><button type="button" onclick="setAvatarView('back')">Ver costas</button></div>
+<div class="preview-name" id="creatorPreviewName">SEU PERSONAGEM</div>
+      <div class="preview-origin" id="creatorPreviewOrigin">NOVA HISTÓRIA · 18 ANOS</div>
+      <div class="preview-traits"><span id="previewBodyType">BIÓTIPO NORMAL</span><span id="previewHairType">ESTILO CLÁSSICO</span></div>
+      <div class="preview-foot">A aparência poderá ser alterada durante a vida.</div>
+     </aside>
+    </div>
+   </section>
+
+   <div class="menu-side-footer"><span>FEITO PARA HISTÓRIAS QUE NÃO TÊM ROTEIRO</span><span>© HORIZONTE</span></div>
+  </section>
+ </div>
+ <div class="menu-bottomline"><span>HORIZONTE <b>·</b> VERSÃO 0.5</span><span>SUA HISTÓRIA COMEÇA AQUI</span></div>
+</div>
+
+<header>
+ <div class="brand"><div class="logo">H</div><div>HORIZONTE<small>GLOBAL LIFE SIMULATOR</small></div></div>
+ <div class="headright"><div class="datebox"><b id="topDate">Janeiro · 2026</b><span id="topPlace">São Paulo, Brasil</span></div><button onclick="save(true)">Salvar</button><button class="menu-return" onclick="showMainMenu()">☰ Menu</button></div>
+</header>
+<div class="wrap"><div class="shell">
+<aside class="sidebar">
+ <div class="navlabel">Minha jornada</div><div class="nav">
+  <button class="active" data-tab="home"><span class="ico">◈</span>Visão geral</button>
+  <button data-tab="character"><span class="ico">♙</span>Personagem</button>
+  <button data-tab="career"><span class="ico">▣</span>Carreira & educação</button>
+  <button data-tab="finance"><span class="ico">＄</span>Finanças</button>
+  <button data-tab="relationships"><span class="ico">♡</span>Relacionamentos</button>
+  <button data-tab="world"><span class="ico">◎</span>Mundo</button>
+  <button data-tab="journal"><span class="ico">≡</span>Diário de vida</button>
+ </div>
+ <div class="navlabel">Tempo</div><button class="primary" style="width:100%" onclick="advance()">Avançar 1 mês →</button>
+ <div class="sidebottom">HORIZONTE · VERSÃO 0.5<br>Salvamento local neste navegador</div>
+</aside>
+<main>
+<section class="screen active" id="home">
+ <div class="hero">
+  <div class="panel intro"><div><div class="eyebrow">Uma vida. Infinitas possibilidades.</div><div class="hello" id="hello">Olá, Alex.</div><div class="sub" id="bioLine">18 anos · São Paulo, Brasil</div><div class="pills"><span class="pill" id="stagePill">JOVEM ADULTO</span><span class="pill" id="jobPill">Em busca de oportunidades</span><span class="pill" id="eduPill">Ensino médio</span></div></div><div class="sub" style="font-size:12px;margin-top:17px" id="lifeQuote">O mundo não vai decidir quem você será. Suas escolhas vão.</div></div>
+  <div class="panel avatarPanel"><canvas id="avatar3d"></canvas><div class="avatarhint">ARRASTE PARA GIRAR · 3D</div></div>
+ </div>
+ <div class="stats">
+  <div class="stat"><label>DINHEIRO DISPONÍVEL</label><strong id="cash">$ 2.500</strong><small id="cashHint">Reserva separada: $ 0</small></div>
+  <div class="stat"><label>SAÚDE</label><strong id="health">92</strong><div class="bar"><i id="healthBar" style="width:92%"></i></div></div>
+  <div class="stat"><label>FELICIDADE</label><strong id="happiness">78</strong><div class="bar"><i id="happyBar" style="width:78%"></i></div></div>
+  <div class="stat"><label>ENERGIA</label><strong id="energy">82</strong><div class="bar"><i id="energyBar" style="width:82%"></i></div></div>
+  <div class="stat"><label>REPUTAÇÃO</label><strong id="reputation">50</strong><div class="bar"><i id="repBar" style="width:50%"></i></div></div>
+ </div>
+ <div class="two">
+  <div class="panel"><div class="row"><h3>Últimos acontecimentos</h3><span class="muted tiny">SUA HISTÓRIA</span></div><div id="feed" class="feed"></div></div>
+  <div class="panel"><h3>Ações do dia a dia</h3><div class="quick">
+   <button onclick="action('work')">💼 <b>Buscar trabalho</b><span>Construa sua carreira</span></button>
+   <button onclick="action('study')">📚 <b>Estudar</b><span>Desenvolva habilidades</span></button>
+   <button onclick="action('exercise')">✚ <b>Exercitar-se</b><span>Cuide do corpo</span></button>
+   <button onclick="action('social')">♡ <b>Socializar</b><span>Fortaleça vínculos</span></button>
+   <button onclick="action('rest')">☾ <b>Descansar</b><span>Recupere energia</span></button>
+   <button onclick="action('volunteer')">✦ <b>Voluntariado</b><span>Construa reputação</span></button>
+  </div><div class="notice" style="margin:12px 0 0">Ações consomem energia. O tempo avança mensalmente, processando salário, despesas, cursos e acontecimentos.</div></div>
+ </div>
+</section>
+
+<section class="screen" id="character">
+ <div class="pagehead"><div><h1>Seu personagem</h1><p>Identidade, aparência e atributos pessoais.</p></div><span class="pill">PERSONALIZAÇÃO</span></div>
+ <div class="grid g2">
+  <div class="panel"><h3>Identidade</h3><div class="field"><label>Nome completo</label><input id="nameField" maxlength="34"></div><div class="field"><label>País de origem</label><select id="originField"><option>Brasil</option><option>Estados Unidos</option><option>Reino Unido</option><option>Japão</option><option>França</option><option>Alemanha</option><option>Canadá</option><option>Portugal</option><option>Argentina</option><option>Austrália</option></select></div><div class="field"><label>Personalidade dominante</label><select id="traitField"><option>Ambicioso</option><option>Carismático</option><option>Disciplinado</option><option>Criativo</option><option>Analítico</option><option>Aventureiro</option></select></div><button class="primary" onclick="updateIdentity()">Salvar identidade</button></div>
+  <div class="panel"><h3>Aparência 3D</h3><div class="field"><label>Tom de pele</label><select id="skinField" onchange="updateAvatar()"><option value="#e6b995">Claro</option><option value="#c98e69">Médio</option><option value="#985f43">Moreno</option><option value="#603d30">Escuro</option></select></div><div class="field"><label>Cabelo</label><select id="hairField" onchange="updateAvatar()"><option value="#30241f">Castanho escuro</option><option value="#151515">Preto</option><option value="#a87842">Loiro escuro</option><option value="#bd8b55">Loiro</option><option value="#743e31">Ruivo</option><option value="#777b86">Grisalho</option></select></div><div class="field"><label>Roupa</label><select id="shirtField" onchange="updateAvatar()"><option value="#416da9">Azul</option><option value="#263b54">Social escura</option><option value="#4d806c">Verde</option><option value="#a65e50">Terracota</option><option value="#7b659f">Violeta</option><option value="#d1d7df">Branca</option></select></div><div class="field"><label>Tipo físico</label><select id="bodyField" onchange="updateAvatar()"><option value="1">Normal</option><option value="0.82">Magro</option><option value="1.2">Robusto</option><option value="1.12">Atlético</option></select></div><div class="actions"><button onclick="randomLook()">Aparência aleatória</button><button onclick="updateAvatar()">Aplicar aparência</button></div></div>
+  <div class="panel"><h3>Indicadores pessoais</h3><div id="attributeList"></div></div>
+  <div class="panel"><h3>Etapa da vida</h3><div id="lifeStageInfo"></div></div>
+ </div>
+</section>
+
+<section class="screen" id="career">
+ <div class="pagehead"><div><h1>Carreira & educação</h1><p>Construa experiência, aprenda e conquiste novas oportunidades.</p></div><span class="pill">PROGRESSÃO</span></div>
+ <div class="notice">Requisitos de vagas consideram conhecimento, formação e reputação. O salário entra no início de cada mês simulado. Promoções dependem de desempenho e experiência.</div>
+ <div class="grid g2"><div class="panel"><h3>Carreira atual</h3><div id="careerCurrent"></div></div><div class="panel"><h3>Formação acadêmica</h3><div id="educationCurrent"></div></div><div class="panel"><h3>Vagas disponíveis</h3><div id="jobList"></div></div><div class="panel"><h3>Cursos e formação</h3><div id="courseList"></div></div></div>
+</section>
+
+<section class="screen" id="finance">
+ <div class="pagehead"><div><h1>Finanças & patrimônio</h1><p>Organize seu dinheiro e construa estabilidade.</p></div><span class="pill">GESTÃO FINANCEIRA</span></div>
+ <div class="grid g3" id="financeMetrics"></div><div class="grid g2" style="margin-top:13px">
+  <div class="panel"><h3>Fluxo mensal</h3><div id="cashflow"></div></div>
+  <div class="panel"><h3>Decisões financeiras</h3><p class="muted tiny">A reserva rende mensalmente. Investimentos têm risco e retorno variável.</p><div class="actions"><button onclick="moneyAction('save')">Guardar 500</button><button onclick="moneyAction('withdraw')">Resgatar 300</button><button onclick="moneyAction('invest')">Investir 300</button></div><div id="investmentInfo" style="margin-top:12px"></div></div>
+  <div class="panel"><h3>Moradia</h3><div id="housingInfo"></div><div class="actions"><button onclick="housing('upgrade')">Mudar para moradia melhor</button><button onclick="housing('down')">Reduzir custo</button></div></div>
+  <div class="panel"><h3>Bens & patrimônio</h3><div id="assetList"></div><div class="actions"><button onclick="buyAsset('laptop')">Comprar notebook</button><button onclick="buyAsset('car')">Comprar veículo</button></div></div>
+ </div>
+</section>
+
+<section class="screen" id="relationships">
+ <div class="pagehead"><div><h1>Relacionamentos</h1><p>Relações se desenvolvem com tempo, presença e escolhas.</p></div><span class="pill">VIDA SOCIAL</span></div>
+ <div class="grid g2"><div class="panel"><h3>Seu círculo social</h3><div id="peopleList"></div><button class="primary" onclick="action('social')">Conhecer pessoas</button></div><div class="panel"><h3>Interações</h3><p class="muted tiny">Escolha uma pessoa para conversar, passar tempo ou convidar para sair.</p><div class="field"><label>Contato</label><select id="personChoice"></select></div><div class="actions"><button onclick="interact('talk')">Conversar</button><button onclick="interact('hang')">Passar tempo</button><button onclick="interact('gift')">Dar presente</button></div><div id="relationshipSummary" style="margin-top:14px"></div></div></div>
+</section>
+
+<section class="screen" id="world">
+ <div class="pagehead"><div><h1>O mundo</h1><p>Explore oportunidades e escolha onde construir sua vida.</p></div><span class="pill">SIMULAÇÃO GLOBAL</span></div>
+ <div class="notice">Cada cidade tem custo de vida, moeda e mercado de trabalho próprios. A conversão cambial é simplificada nesta versão; os salários locais são simulados em moeda local.</div>
+ <div class="grid g2"><div class="panel"><h3>Residência atual</h3><div id="currentCity"></div></div><div class="panel"><h3>Planejar mudança</h3><div class="field"><label>Destino</label><select id="cityChoice"></select></div><button class="primary" onclick="relocate()">Mudar de cidade / país</button><p class="muted tiny">A mudança exige dinheiro para viagem e adaptação. Você poderá perder parte da sua rede social.</p></div><div class="panel" style="grid-column:1/-1"><h3>Indicadores do cenário global</h3><div class="grid g3" id="worldIndicators"></div></div></div>
+</section>
+
+<section class="screen" id="journal">
+ <div class="pagehead"><div><h1>Diário de vida</h1><p>Uma memória cronológica das decisões e acontecimentos.</p></div><button onclick="exportSave()">Exportar dados</button></div>
+ <div class="panel log" id="journalList"></div>
+</section>
+</main></div><footer>HORIZONTE · LIFE SIMULATOR · VERSÃO 0.5 · Jogo de simulação fictício. Progresso salvo localmente.</footer></div>
+<div class="modalback hidden" id="eventModal"><div class="modal"><div class="eyebrow" id="modalTag">ACONTECIMENTO</div><h2 id="modalTitle">Uma escolha</h2><p id="modalText"></p><div class="actions" id="modalChoices"></div></div></div>
+<div id="toast" style="display:none;position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#243957;border:1px solid #6685b2;padding:11px 16px;border-radius:12px;z-index:50;box-shadow:0 12px 40px #0008;font-size:12px"></div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "@mediapipe/tasks-vision": "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.1.1/+esm",
+    "ara3d": "https://cdn.jsdelivr.net/npm/ara3d@0.9.0/dist/index.js",
+    "three/examples/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+<script>
+(function detectDeviceMode(){
+ const ua=navigator.userAgent||"";
+ const touchDevice=("ontouchstart" in window)||navigator.maxTouchPoints>0;
+ const mobileUA=/Android|iPhone|iPad|iPod|Mobile|Tablet/i.test(ua);
+ const narrow=window.matchMedia("(max-width: 900px)").matches;
+ const mobile=touchDevice||mobileUA||narrow;
+ document.documentElement.classList.toggle("mobile-device",mobile);
+ document.documentElement.classList.toggle("touch-device",touchDevice);
+ // Keep the layout viewport tied to the physical screen when possible.
+ let vp=document.querySelector('meta[name="viewport"]');
+ if(vp) vp.setAttribute("content","width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content");
+ window.addEventListener("resize",()=>document.documentElement.classList.toggle("mobile-device",
+   touchDevice||mobileUA||window.matchMedia("(max-width: 900px)").matches),{passive:true});
+})();
+const $=id=>document.getElementById(id);
+const MONTHS=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+const CITIES=[
+ {city:"São Paulo",country:"Brasil",currency:"BRL",symbol:"R$",fx:1,cost:1,expense:1450,salary:1,move:1200,climate:"Subtropical",jobs:"Serviços, comércio, tecnologia e finanças"},
+ {city:"Nova York",country:"Estados Unidos",currency:"USD",symbol:"$",fx:5,cost:2.45,expense:2450,salary:2.8,move:2600,climate:"Quatro estações",jobs:"Finanças, tecnologia, mídia e serviços"},
+ {city:"Londres",country:"Reino Unido",currency:"GBP",symbol:"£",fx:6.4,cost:2.15,expense:2250,salary:2.45,move:2400,climate:"Temperado",jobs:"Finanças, saúde, tecnologia e serviços"},
+ {city:"Tóquio",country:"Japão",currency:"JPY",symbol:"¥",fx:.034,cost:1.55,expense:175000,salary:1.8,move:190000,climate:"Quatro estações",jobs:"Tecnologia, indústria, serviços e pesquisa"},
+ {city:"Paris",country:"França",currency:"EUR",symbol:"€",fx:5.5,cost:1.9,expense:2050,salary:2.15,move:2200,climate:"Temperado",jobs:"Turismo, luxo, cultura e tecnologia"},
+ {city:"Berlim",country:"Alemanha",currency:"EUR",symbol:"€",fx:5.5,cost:1.65,expense:1750,salary:1.95,move:1950,climate:"Temperado",jobs:"Engenharia, tecnologia, indústria e pesquisa"},
+ {city:"Toronto",country:"Canadá",currency:"CAD",symbol:"C$",fx:3.7,cost:1.85,expense:1950,salary:2.1,move:2200,climate:"Continental",jobs:"Tecnologia, saúde, finanças e serviços"},
+ {city:"Lisboa",country:"Portugal",currency:"EUR",symbol:"€",fx:5.5,cost:1.45,expense:1550,salary:1.55,move:1650,climate:"Mediterrâneo",jobs:"Turismo, serviços, tecnologia e comércio"},
+ {city:"Sydney",country:"Austrália",currency:"AUD",symbol:"A$",fx:3.3,cost:2.05,expense:2150,salary:2.4,move:2450,climate:"Oceânico",jobs:"Serviços, tecnologia, educação e saúde"},
+ {city:"Buenos Aires",country:"Argentina",currency:"ARS",symbol:"$",fx:.004,cost:.95,expense:1200000,salary:1.35,move:1100000,climate:"Temperado",jobs:"Serviços, tecnologia, comércio e cultura"}
+];
+const JOBS=[
+ {name:"Atendente",sector:"Comércio",pay:1650,skill:0,edu:0,rep:0,exp:0,rank:1},
+ {name:"Auxiliar administrativo",sector:"Escritório",pay:2250,skill:12,edu:1,rep:0,exp:0,rank:1},
+ {name:"Vendedor",sector:"Comercial",pay:2450,skill:10,edu:1,rep:5,exp:0,rank:1},
+ {name:"Assistente financeiro",sector:"Finanças",pay:3150,skill:25,edu:1,rep:10,exp:3,rank:2},
+ {name:"Desenvolvedor júnior",sector:"Tecnologia",pay:4200,skill:38,edu:1,rep:8,exp:0,rank:2},
+ {name:"Analista de negócios",sector:"Corporativo",pay:4900,skill:48,edu:2,rep:15,exp:8,rank:3},
+ {name:"Gerente de operações",sector:"Gestão",pay:7200,skill:60,edu:2,rep:30,exp:24,rank:4},
+ {name:"Diretor",sector:"Executivo",pay:12500,skill:78,edu:3,rep:55,exp:60,rank:5}
+];
+const COURSES=[
+ {name:"Certificação profissional",cost:650,months:4,skill:9,edu:0},
+ {name:"Curso técnico",cost:2400,months:10,skill:18,edu:1},
+ {name:"Graduação",cost:7800,months:30,skill:30,edu:2},
+ {name:"Pós-graduação",cost:6200,months:18,skill:24,edu:3}
+];
+function fresh(){return {version:2,name:"Alex Morgan",origin:"Brasil",trait:"Ambicioso",age:0,month:1,year:new Date().getFullYear(),city:CITIES[0].city,country:CITIES[0].country,currency:"BRL",symbol:"R$",fx:1,cost:1,expense:1450,moveCost:1200,fx:1,climate:"Subtropical",jobsInfo:CITIES[0].jobs,cash:8500,savings:0,investment:0,health:91,happy:78,energy:86,rep:48,skill:22,education:"Ensino médio",eduLevel:1,job:null,salary:0,experience:0,performance:50,housing:"Apartamento compartilhado",housingCost:1450,assets:[],people:[{id:1,name:"Marina Costa",relation:"Amiga",bond:64,kind:"friend",last:0},{id:2,name:"Lucas Almeida",relation:"Amigo",bond:51,kind:"friend",last:0}],nextPerson:3,course:null,events:[{icon:"👶",title:"Uma nova jornada",desc:"Uma vida começa, com um mundo inteiro pela frente."}],history:["0 anos — Sua jornada começou em São Paulo, Brasil."],monthCount:0,look:{skin:"#c98e69",hair:"#30241f",shirt:"#416da9",body:1},stats:{actions:0,moves:0,monthsWorked:0}}}
+function normalizeSave(raw){
+ const base=fresh();
+ if(!raw||typeof raw!=="object"||Number(raw.version)!==2)return null;
+ const s={...base,...raw};
+ s.look={...base.look,...(raw.look&&typeof raw.look==="object"?raw.look:{})};
+ s.stats={...base.stats,...(raw.stats&&typeof raw.stats==="object"?raw.stats:{})};
+ s.people=Array.isArray(raw.people)?raw.people.filter(p=>p&&typeof p==="object").map((p,i)=>({...p,id:Number.isFinite(Number(p.id))?Number(p.id):i+1,bond:Math.max(0,Math.min(100,Math.round(Number(p.bond)||0)))})):base.people;
+ s.assets=Array.isArray(raw.assets)?raw.assets.filter(a=>a&&typeof a==="object"&&Number.isFinite(Number(a.value))).map(a=>({...a,value:Math.max(0,Number(a.value))})):base.assets;
+ s.events=Array.isArray(raw.events)?raw.events.filter(e=>e&&typeof e==="object").slice(0,6):base.events;
+ s.history=Array.isArray(raw.history)?raw.history.filter(x=>typeof x==="string").slice(0,180):base.history;
+ s.talents=Array.isArray(raw.talents)?raw.talents.filter(x=>typeof x==="string"):[];
+ s.month=Math.min(12,Math.max(1,Math.floor(Number(s.month)||1)));
+ s.year=Math.max(1,Math.floor(Number(s.year)||base.year));
+ s.age=Math.max(0,Math.floor(Number(s.age)||0));
+ s.monthCount=Math.max(0,Math.floor(Number(s.monthCount)||0));
+ ["cash","savings","investment","salary","experience","performance","health","happy","energy","rep","skill","eduLevel","housingCost","expense","cost","fx","moveCost","nextPerson"].forEach(k=>{
+  if(!Number.isFinite(Number(s[k])))s[k]=base[k];
+ });
+ s.name=String(s.name||base.name);s.city=String(s.city||base.city);s.country=String(s.country||base.country);
+ s.symbol=String(s.symbol||base.symbol);s.currency=String(s.currency||base.currency);
+ s.job=s.job&&typeof s.job==="object"?s.job:null;
+ s.course=s.course&&typeof s.course==="object"?s.course:null;
+ if(!s.stats||typeof s.stats!=="object")s.stats={...base.stats};
+ return s;
+}
+function load(){
+ try{
+  const raw=JSON.parse(localStorage.getItem("horizonte_v2"));
+  return normalizeSave(raw);
+ }catch(e){console.warn("Salvamento inválido ou inacessível:",e);return null}
+}
+let S=load()||fresh();let pendingEvent=null;
+const clamp=n=>Math.max(0,Math.min(100,Math.round(n)));
+function fmt(n){return new Intl.NumberFormat("pt-BR",{maximumFractionDigits:0}).format(Math.round(Number(n)||0))}
+function cash(n){return S.symbol+" "+fmt(n)}
+function addLog(t){S.history.unshift(`${S.age} anos · ${MONTHS[S.month-1]} ${S.year} — ${t}`);S.history=S.history.slice(0,180)}
+function addEvent(icon,title,desc){S.events.unshift({icon,title,desc});S.events=S.events.slice(0,6)}
+function toast(t){$("toast").textContent=t;$("toast").style.display="block";clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>$("toast").style.display="none",2300)}
+function save(show=false){
+ try{
+  localStorage.setItem("horizonte_v2",JSON.stringify(S));
+  if(show)toast("Jogo salvo com sucesso.");
+  return true;
+ }catch(err){
+  console.error("Não foi possível salvar a partida neste navegador:",err);
+  if(show)toast("Não foi possível salvar. Exporte seu progresso para não perdê-lo.");
+  return false;
+ }
+}
+
+let reducedMotion=localStorage.getItem("horizonte_reduce_motion")==="true";
+function setGameTheme(theme){
+ const light=theme==="light";
+ document.body.classList.toggle("theme-light",light);
+ localStorage.setItem("horizonte_theme",light?"light":"dark");
+ $("darkThemeButton")?.classList.toggle("primary",!light);
+ $("lightThemeButton")?.classList.toggle("primary",light);
+ $("darkThemeButton")?.setAttribute("aria-pressed",String(!light));
+ $("lightThemeButton")?.setAttribute("aria-pressed",String(light));
+}
+function setReducedMotion(enabled){
+ reducedMotion=!!enabled;
+ document.body.classList.toggle("reduce-motion",reducedMotion);
+ localStorage.setItem("horizonte_reduce_motion",String(reducedMotion));
+ const toggle=$("motionToggle");
+ if(toggle)toggle.setAttribute("aria-checked",String(reducedMotion));
+}
+function toggleMenuPanel(id){
+ const panels=["settingsPanel","creditsPanel","aboutPanel"];
+ const panel=$(id);
+ const shouldOpen=panel.hidden;
+ panels.forEach(key=>$(key).hidden=true);
+ panel.hidden=!shouldOpen;
+ if(shouldOpen)panel.scrollIntoView({behavior:reducedMotion?"auto":"smooth",block:"nearest"});
+}
+function refreshMenuState(){
+ const saved=load(),btn=$("continueButton");
+ const hasSave=!!saved;
+ btn.disabled=!hasSave;
+ btn.title=hasSave?"Continuar sua história salva":"Nenhum jogo salvo encontrado";
+ const indicator=$("saveIndicator");
+ indicator.classList.toggle("has-save",hasSave);
+ $("saveStatus").textContent=hasSave?"JORNADA DISPONÍVEL":"NENHUMA JORNADA SALVA";
+ let summary="Crie uma nova vida para começar.";
+ if(hasSave){
+  let meta=null;
+  try{meta=JSON.parse(localStorage.getItem("horizonte_save_meta")||"null")}catch(e){}
+  if(meta){
+   const monthNames=MONTHS||[];
+   const month=monthNames[(meta.month||1)-1]||"";
+   summary=`${meta.name||saved.name||"Sua história"} · ${meta.age||saved.age||"—"} anos · ${meta.city||saved.city||""}${meta.country?", "+meta.country:""} · ${month} ${meta.year||saved.year||""}`;
+  }else summary=`${saved.name||"Sua história"} · ${saved.age||"—"} anos · ${saved.city||""}`;
+ }
+ $("saveSummary").textContent=summary;
+ $("menuSaveCard").classList.toggle("has-save",hasSave);
+}
+function enterGame(){
+ document.body.classList.remove("menu-open");
+ $("mainMenu").setAttribute("aria-hidden","true");
+ render();syncCharacter();
+ requestAnimationFrame(()=>resize3D());
+}
+function showMainMenu(){
+ save(false);
+ document.body.classList.add("menu-open");
+ $("mainMenu").setAttribute("aria-hidden","false");
+ ["settingsPanel","creditsPanel","aboutPanel"].forEach(id=>$(id).hidden=true);
+ refreshMenuState();
+}
+
+let creationStep=1;
+const COUNTRY_CODES=("AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS XK YE YT ZA ZM ZW").split(" ");
+const COUNTRY_NAMES=new Intl.DisplayNames(["pt-BR"],{type:"region"});
+const NOBLE_COUNTRIES=new Set("AD AE BE BH BN BT DK ES GB JO JP KH KW LI LS LU MA MC ME MY NL NO OM QA SA SE SZ TH TO VA".split(" "));
+const COUNTRY_CAPITALS={BR:"Brasília",US:"Washington, D.C.",GB:"Londres",PT:"Lisboa",ES:"Madri",FR:"Paris",DE:"Berlim",IT:"Roma",JP:"Tóquio",CA:"Ottawa",AU:"Canberra",AR:"Buenos Aires",MX:"Cidade do México",IN:"Nova Délhi",CN:"Pequim",RU:"Moscou",ZA:"Pretória",CH:"Berna",NL:"Amsterdã",BE:"Bruxelas",SE:"Estocolmo",NO:"Oslo",DK:"Copenhague",FI:"Helsinque",IE:"Dublin",NZ:"Wellington",KR:"Seul",SG:"Singapura",AE:"Abu Dhabi",SA:"Riad",EG:"Cairo",TR:"Ancara",GR:"Atenas",PL:"Varsóvia",UA:"Kiev",CL:"Santiago",CO:"Bogotá",PE:"Lima",UY:"Montevidéu",VE:"Caracas",TH:"Bangkok",ID:"Jacarta",MY:"Kuala Lumpur",PH:"Manila",PK:"Islamabad",BD:"Daca",NG:"Abuja",KE:"Nairóbi",MA:"Rabat",IL:"Jerusalém",IS:"Reykjavik",LU:"Luxemburgo",MC:"Mônaco",LI:"Vaduz",AD:"Andorra-a-Velha",VA:"Cidade do Vaticano",QA:"Doha",KW:"Cidade do Kuwait",BH:"Manama",OM:"Mascate",JO:"Amã",BN:"Bandar Seri Begawan",KH:"Phnom Penh",BT:"Thimphu",TO:"Nuku'alofa"};
+const COUNTRY_ECONOMY={
+ BR:["BRL","R$",1,1,1450,1200,"Subtropical"],US:["USD","$",5,2.45,2450,2600,"Quatro estações"],GB:["GBP","£",6.4,2.15,2250,2400,"Temperado"],JP:["JPY","¥",.034,1.55,175000,190000,"Quatro estações"],FR:["EUR","€",5.5,1.9,2050,2200,"Temperado"],DE:["EUR","€",5.5,1.65,1750,1950,"Temperado"],CA:["CAD","C$",3.7,1.85,1950,2200,"Continental"],PT:["EUR","€",5.5,1.45,1550,1650,"Mediterrâneo"],AU:["AUD","A$",3.3,2.05,2150,2450,"Oceânico"],AR:["ARS","$",.004, .95,1200000,1100000,"Temperado"],
+ ES:["EUR","€",5.5,1.6,1700,1800,"Mediterrâneo"],IT:["EUR","€",5.5,1.7,1800,1950,"Mediterrâneo"],NL:["EUR","€",5.5,1.9,2050,2200,"Temperado"],BE:["EUR","€",5.5,1.75,1850,2000,"Temperado"],CH:["CHF","CHF",6.2,2.5,2900,3000,"Alpino"],SE:["SEK","kr",.49,1.8,19000,22000,"Frio"],NO:["NOK","kr",.48,2.2,23000,26000,"Frio"],DK:["DKK","kr",.74,1.95,20500,23000,"Temperado"],FI:["EUR","€",5.5,1.7,1800,1950,"Frio"],IE:["EUR","€",5.5,2.0,2100,2300,"Oceânico"],NZ:["NZD","NZ$",3.0,1.9,2050,2250,"Oceânico"],
+ MX:["MXN","$",.29,1.0,14500,15000,"Tropical"],CL:["CLP","$",.0055,1.15,750000,850000,"Mediterrâneo"],CO:["COP","$",.00125,.9,1900000,1800000,"Tropical"],PE:["PEN","S/",1.35,.95,1800,1900,"Variado"],UY:["UYU","$U",.13,1.35,35000,39000,"Temperado"],IN:["INR","₹",.06,.65,30000,35000,"Variado"],CN:["CNY","¥",.69,1.25,5500,6000,"Variado"],KR:["KRW","₩",.0037,1.55,1800000,2000000,"Temperado"],SG:["SGD","S$",3.8,2.25,2600,2800,"Tropical"],HK:["HKD","HK$",.64,2.4,16000,18000,"Subtropical"],TH:["THB","฿",.14,.9,18000,20000,"Tropical"],ID:["IDR","Rp",.00032,.7,4500000,5000000,"Tropical"],MY:["MYR","RM",1.1,.9,1800,2000,"Tropical"],PH:["PHP","₱",.088,.8,22000,24000,"Tropical"],VN:["VND","₫",.0002,.7,8500000,9000000,"Tropical"],
+ RU:["RUB","₽",.055,1.0,65000,70000,"Continental"],PL:["PLN","zł",1.28,1.15,3500,3800,"Continental"],CZ:["CZK","Kč",.22,1.2,26000,28000,"Continental"],HU:["HUF","Ft",.014,1.0,300000,330000,"Continental"],TR:["TRY","₺",.14,1.05,22000,25000,"Mediterrâneo"],UA:["UAH","₴",.12,.75,12000,13000,"Continental"],IL:["ILS","₪",1.35,2.1,7500,8000,"Mediterrâneo"],AE:["AED","د.إ",1.36,2.0,6500,7000,"Desértico"],SA:["SAR","﷼",1.33,1.5,5000,5500,"Desértico"],QA:["QAR","ر.ق",1.37,2.0,6500,7000,"Desértico"],EG:["EGP","E£",.1,.7,8000,9000,"Desértico"],ZA:["ZAR","R",.27,1.0,15000,17000,"Variado"],NG:["NGN","₦",.0033,.8,650000,700000,"Tropical"],KE:["KES","KSh",.038,.85,35000,38000,"Tropical"],MA:["MAD","د.م.",.5,.9,3000,3300,"Mediterrâneo"]
+};
+const HAIR_STYLES=[["Cabelo longo liso", "long01"], ["Rabo de cavalo", "ponytail01"], ["Bob clássico", "bob02"], ["Bob lateral", "bob01"], ["Trança", "braid01"], ["Afro", "afro01"], ["Curto texturizado", "short01"], ["Curto desalinhado", "short02"], ["Franja lateral", "short03"], ["Penteado para trás", "short04"], ["Bob reto", "toigo_blunt_bob"], ["Bob com franja", "toigo_blunt_bob_with_bangs"], ["Bob com pontas viradas", "toigo_curled_under_bob"], ["Bob invertido com franja", "toigo_inverted_bob_with_bangs"], ["Liso com franja reta", "cortu_straight_bangs"], ["Longo alinhado", "culturalibre_hair_01"], ["Camadas nos ombros", "sonntag78_junglebook_hair"], ["Coque", "rehmanpolanski_hair_bun_brown"], ["Curto repartido de lado", "culturalibre_hair_02"]];
+const SKIN_TONES=[["Muito claro","#f3d7c1"],["Claro","#e8bd9d"],["Bege","#d9a783"],["Médio claro","#c98e69"],["Médio","#a96e4d"],["Oliva","#9c704f"],["Marrom","#805238"],["Marrom escuro","#603d30"],["Escuro","#40291f"]];
+const HAIR_COLORS=[["Preto","#171513"],["Castanho muito escuro","#30241f"],["Castanho","#583a2b"],["Castanho claro","#805637"],["Loiro escuro","#9b7545"],["Loiro","#c5a56d"],["Loiro platinado","#e3d9bd"],["Ruivo","#a94f2e"],["Acobreado","#bf7449"],["Grisalho","#999a98"],["Branco","#e4e2dc"],["Azul fantasia","#456ca8"],["Rosa fantasia","#b76b91"],["Roxo fantasia","#795a9e"]];
+const EYE_COLORS=[["Castanho escuro","#332018"],["Castanho","#68452b"],["Mel","#a87936"],["Verde","#4b795a"],["Azul","#527fae"],["Azul claro","#8bb9d8"],["Cinza","#87949e"],["Âmbar","#b78335"],["Avelã","#8b7951"]];
+const BODY_TYPES=[["Magro",.82],["Esguio",.9],["Normal",1],["Atlético",1.07],["Definido",1.1],["Musculoso",1.23],["Robusto",1.17],["Gordo",1.32],["Curvilíneo",1.2]];
+const BEARD_STYLES=["Nenhuma","Por fazer","Bigode","Cavanhaque","Barba curta","Barba cheia","Lenhador"];
+
+const TALENTS={
+ memoria:{name:"Memória excepcional",desc:"Facilidade para aprender e reter conhecimento.",bonus:{skill:8}},
+ criatividade:{name:"Criatividade natural",desc:"Imaginação fértil e facilidade para criar soluções.",bonus:{happy:4,skill:4}},
+ atletismo:{name:"Coordenação atlética",desc:"Boa coordenação motora e potencial físico.",bonus:{health:7,energy:5}},
+ carisma:{name:"Carisma nato",desc:"Facilidade para criar vínculos e causar boa impressão.",bonus:{rep:8,happy:3}},
+ disciplina:{name:"Disciplina extraordinária",desc:"Constância e foco para desenvolver habilidades.",bonus:{skill:5,energy:5}},
+ empatia:{name:"Empatia elevada",desc:"Sensibilidade para compreender e apoiar outras pessoas.",bonus:{happy:7,rep:3}},
+ raciocinio:{name:"Raciocínio lógico",desc:"Facilidade para identificar padrões e resolver problemas.",bonus:{skill:7}},
+ musica:{name:"Ouvido musical",desc:"Percepção apurada de ritmo, melodia e sons.",bonus:{skill:4,happy:4}}
+};
+function updateTalentDescription(){
+ const a=$("creatorTalentA")?.value||"memoria",b=$("creatorTalentB")?.value||"nenhum";
+ if(b===a&&b!=="nenhum")$("creatorTalentB").value="nenhum";
+ const chosen=$("creatorTalentA").value;
+ $("talentDescription").textContent=TALENTS[chosen]?.name+": "+(TALENTS[chosen]?.desc||"Uma trajetória sem talento especial definido.");
+}
+const FAMILY_PROFILES={pobreza:{label:"Baixa renda",cash:450,expense:.78,housing:"Moradia simples",housingCost:.48,education:"Ensino fundamental",eduLevel:0,health:82,happy:65,rep:25,skill:12},trabalhadora:{label:"Classe trabalhadora",cash:1800,expense:.9,housing:"Casa familiar",housingCost:.68,education:"Ensino médio",eduLevel:1,health:88,happy:70,rep:35,skill:17},media:{label:"Classe média",cash:6500,expense:1,housing:"Casa ou apartamento familiar",housingCost:1,education:"Ensino médio",eduLevel:1,health:91,happy:76,rep:45,skill:22},alta:{label:"Classe alta",cash:28000,expense:1.35,housing:"Residência confortável",housingCost:1.5,education:"Ensino médio particular",eduLevel:1,health:94,happy:80,rep:57,skill:30},milionaria:{label:"Família milionária",cash:220000,expense:2.2,housing:"Residência de alto padrão",housingCost:2.5,education:"Ensino médio de elite",eduLevel:1,health:96,happy:84,rep:70,skill:38},nobreza:{label:"Família nobre",cash:85000,expense:1.8,housing:"Residência histórica da família",housingCost:2.1,education:"Educação privada tradicional",eduLevel:1,health:94,happy:78,rep:82,skill:32}};
+let creatorLook=null,creatorCanvasContext=null,creatorOriginalLook=null,creatorCanvasHome=null,creatorOriginalAge=null,creatorOriginalAvatarConfig=null;
+function updateBirthDayOptions(){
+ const month=Number($("creatorBirthMonth")?.value)||1;
+ const dayEl=$("creatorBirthDay");if(!dayEl)return;
+ const maxDays=month===2?29:[4,6,9,11].includes(month)?30:31;
+ const previous=Number(dayEl.value)||1;
+ dayEl.innerHTML="";
+ for(let d=1;d<=maxDays;d++){
+  const option=document.createElement("option");
+  option.value=String(d);option.textContent=String(d).padStart(2,"0");
+  dayEl.appendChild(option);
+ }
+ dayEl.value=String(Math.min(previous,maxDays));
+}
+function populateCreator(){
+ const fill=(id,items,placeholder)=>{const el=$(id);el.innerHTML="";if(placeholder){let o=document.createElement("option");o.value="";o.textContent=placeholder;el.appendChild(o)}items.forEach(item=>{let o=document.createElement("option");o.value=item[1]??item[0];o.textContent=item[0];el.appendChild(o)})};
+ const countries=COUNTRY_CODES.map(code=>[COUNTRY_NAMES.of(code),code]).filter(x=>x[0]&&x[0]!==x[1]).sort((a,b)=>a[0].localeCompare(b[0],"pt-BR"));
+ fill("creatorCountry",countries);$("creatorCountry").value="BR";
+ fill("creatorBirthDay",Array.from({length:31},(_,i)=>[String(i+1).padStart(2,"0"),String(i+1)]));
+ fill("creatorBirthMonth",MONTHS.map((m,i)=>[m,String(i+1)]));
+ updateBirthDayOptions();
+ $("creatorBirthMonth").onchange=updateBirthDayOptions;
+ fill("creatorSkin",SKIN_TONES.map(x=>[x[0],x[1]]));
+ fill("creatorFace",[["Oval","oval"],["Redondo","redondo"],["Quadrado","quadrado"],["Alongado","alongado"],["Coração","coração"],["Diamante","diamante"],["Triangular","triangular"],["Triângulo invertido","invertido"],["Retangular","retangular"],["Pera","pera"],["Angular","angular"],["Suave","suave"]]);
+ fill("creatorEyeShape",[["Amendoado","amendoado"],["Arredondado","arredondado"],["Estreito","estreito"],["Grande","grande"]]);
+ fill("creatorNose",[["Pequeno","pequeno"],["Reto","reto"],["Largo","largo"],["Arredondado","arredondado"],["Alongado","alongado"]]);
+ fill("creatorLips",[["Finos","finos"],["Médios","medios"],["Volumosos","volumosos"]]);
+ fill("creatorJaw",[["Suave","suave"],["Definido","definido"],["Quadrado","quadrado"]]);
+ fill("creatorHair",ARA_HAIR.map(x=>[x[0],x[1]]));populateHairForGender();
+ fill("creatorHairColor",HAIR_COLORS);fill("creatorEyes",EYE_COLORS.map(x=>[x[0],x[1]]));
+ fill("creatorBrows",[["Natural","natural"],["Fina","fina"],["Grossa","grossa"]]);
+ fill("creatorBeard",ARA_BEARDS);
+ fill("creatorBeardColor",HAIR_COLORS);fill("creatorBody",BODY_TYPES.map(x=>[x[0],String(x[1])]));
+ const today=new Date();$("creatorBirthMonth").value=String(today.getMonth()+1);updateBirthDayOptions();$("creatorBirthDay").value=String(Math.min(today.getDate(),Number($("creatorBirthDay").options.length)));/* A partida sempre começa aos zero anos. */
+  $("creatorName").value="";
+ $("creatorCity").value="";
+ $("creatorGender").value="male";$("creatorHairCategory").value="male";$("creatorBeard").disabled=false;$("creatorBeardColor").disabled=false;$("creatorSkin").value="#c98e69";$("creatorFace").value="oval";$("creatorHair").value="short01";$("creatorHairColor").value="#30241f";$("creatorEyes").value="#493326";$("creatorBrows").value="natural";$("creatorEyeShape").value="amendoado";$("creatorNose").value="reto";$("creatorLips").value="medios";$("creatorJaw").value="suave";$("creatorBeard").value="none";$("creatorBeardColor").value="#30241f";$("creatorBody").value="1";/* Roupa básica fixa: camisa branca, calça preta e tênis. */
+ const medium=document.querySelector('input[name="family"][value="media"]');if(medium)medium.checked=true;
+ $("creatorTalentA").value="memoria";$("creatorTalentB").value="nenhum";/* A partida sempre começa aos zero anos. */
+ onCreatorCountryChange();if(humanForgeReady)refreshHumanCatalogControls();updateCreatorLook();updateTalentDescription();setAvatarView("body");creationStep=1;updateCreationStepUI();
+}
+function updateCreatorBirthDays(){
+ const month=Number($("creatorBirthMonth").value)||1;
+ const max=[31,29,31,30,31,30,31,31,30,31,30,31][month-1];
+ const day=$("creatorBirthDay"),old=Number(day.value)||1;
+ day.innerHTML=Array.from({length:max},(_,i)=>`<option value="${i+1}">${String(i+1).padStart(2,"0")}</option>`).join("");
+ day.value=String(Math.min(old,max));
+}
+function onCreatorCountryChange(){
+ const code=$("creatorCountry").value;
+ const eligible=NOBLE_COUNTRIES.has(code);
+ const noble=$("nobleFamilyOption");
+ noble.classList.toggle("disabled",!eligible);
+ noble.querySelector("input").disabled=!eligible;
+ if(!eligible&&noble.querySelector("input").checked)document.querySelector('input[name="family"][value="media"]').checked=true;
+ $("nobleCountryNote").textContent=eligible?"Este país possui tradição monárquica ou aristocrática. A linhagem nobre é uma origem rara e opcional.":"A origem nobre não está disponível para este país na simulação. Escolha um país com tradição monárquica para habilitá-la.";
+ if(!$("creatorCity").value.trim())$("creatorCity").placeholder="Ex.: "+(COUNTRY_CAPITALS[code]||"sua cidade de nascimento");
+ updateCreatorPreview();
+}
+function updateCreatorPreview(){
+ const name=$("creatorName").value.trim()||"SEU PERSONAGEM";
+ $("creatorPreviewName").textContent=name.toLocaleUpperCase("pt-BR");
+ const country=COUNTRY_NAMES.of($("creatorCountry").value)||"Brasil";
+ $("creatorPreviewOrigin").textContent=country.toLocaleUpperCase("pt-BR")+" · RECÉM-NASCIDO";
+ const type=BODY_TYPES.find(x=>String(x[1])===$("creatorBody").value);
+ $("previewBodyType").textContent="BIÓTIPO "+(type?type[0].toUpperCase():"NORMAL");
+ $("previewHairType").textContent=($("creatorHair").selectedOptions[0]?.textContent||"CLÁSSICO").toUpperCase();
+ drawCreatorPortrait();
+}
+function drawCreatorPortrait(){resize3D()} 
+
+
+
+const HUMAN_LABELS={
+ "skin.tone":{porcelain:"Porcelana",fair:"Muito claro",light:"Claro",beige:"Bege",warm:"Médio claro",olive:"Oliva",tan:"Bronzeado",caramel:"Caramelo",chestnut:"Castanho",mocha:"Marrom",brown:"Marrom escuro",deep:"Escuro",ebony:"Ébano"},
+ "eyes.color":{brown:"Castanho escuro",brownlight:"Castanho",green:"Verde",blue:"Azul",deepblue:"Azul profundo",lightblue:"Azul claro",bluegreen:"Azul esverdeado",grey:"Cinza",ice:"Gelo"},
+ "hair.color":{black:"Preto",darkbrown:"Castanho muito escuro",brown:"Castanho",lightbrown:"Castanho claro",auburn:"Ruivo escuro",copper:"Acobreado",darkblonde:"Loiro escuro",blonde:"Loiro",platinum:"Loiro platinado",grey:"Grisalho",white:"Branco"},
+ "brows.style":{natural:"Natural",thin:"Fina",thick:"Grossa"}
+};
+const HAIR_LABELS={
+ long01:"Cabelo longo liso",ponytail01:"Rabo de cavalo",bob02:"Bob clássico",bob01:"Bob lateral",braid01:"Trança",afro01:"Afro",short01:"Curto texturizado",short02:"Curto desalinhado",short03:"Franja lateral",short04:"Penteado para trás",toigo_blunt_bob:"Bob reto",toigo_blunt_bob_with_bangs:"Bob com franja",toigo_curled_under_bob:"Bob com pontas viradas",toigo_inverted_bob_with_bangs:"Bob invertido com franja",cortu_straight_bangs:"Liso com franja reta",culturalibre_hair_01:"Longo alinhado",sonntag78_junglebook_hair:"Camadas nos ombros",rehmanpolanski_hair_bun_brown:"Coque",culturalibre_hair_02:"Curto repartido de lado"
+};
+function refreshCatalogSelect(id,key,defaultId){
+ const el=$(id),attr=humanCatalogAttrs[key];
+ if(!el||!attr?.options?.length)return;
+ const old=el.value;
+ el.innerHTML="";
+ attr.options.forEach(option=>{
+  const opt=document.createElement("option");
+  opt.value=option.id??"";
+  opt.textContent=(key==="hair.style"?HAIR_LABELS[option.id]:HUMAN_LABELS[key]?.[option.id])||option.label||option.id||"Padrão";
+  el.appendChild(opt);
+ });
+ const desired=attr.options.some(o=>o.id===old)?old:defaultId;
+ if(desired&&attr.options.some(o=>o.id===desired))el.value=desired;
+}
+
+function currentCreatorGender(){return $("creatorGender")?.value==="female"?"female":"male"}
+function activeHumanCatalog(){return humanCatalogByGender[currentCreatorGender()]||humanCatalogAttrs}
+const HUMAN_HAIR_FIT={
+ long01:"female",ponytail01:"female",bob02:"female",bob01:"female",braid01:"female",afro01:"unisex",
+ short01:"unisex",short02:"male",short03:"unisex",short04:"male",
+ toigo_blunt_bob:"female",toigo_blunt_bob_with_bangs:"female",toigo_curled_under_bob:"female",
+ toigo_inverted_bob_with_bangs:"female",cortu_straight_bangs:"female",culturalibre_hair_01:"female",
+ sonntag78_junglebook_hair:"female",rehmanpolanski_hair_bun_brown:"female",culturalibre_hair_02:"male"
+};
+const PROCEDURAL_HAIR=[]; // Cabelos extras só entram quando houver malhas reais no pacote 3D.
+
+function labelHairOption(id,label=""){
+ const custom=PROCEDURAL_HAIR.find(x=>x.id===id);
+ return custom?.label||HAIR_LABELS[id]||label||String(id||"").replace(/[_-]/g," ");
+}
+function hairCategoryFor(id){return HUMAN_HAIR_FIT[id]||"unisex"}
+function populateHairForGender(){
+ const el=$("creatorHair");if(!el)return;
+ const category=$("creatorHairCategory")?.value||"unisex";
+ const male=new Set(["none","afro01","braid01","culturalibre_hair_01","culturalibre_hair_02","culturalibre_hair_05","short01","short02","short03","short04","buzz","mohawk","cornrows","box_braids"]);
+ const female=new Set(["none","bob01","bob02","braid01","elvs_double_mh_braid","elvs_french_braid_variation","elvs_reverse_french_braid_bun","long01","ponytail01","rehmanpolanski_hair_bun_brown","toigo_blunt_bob","toigo_blunt_bob_with_bangs","toigo_curled_under_bob","toigo_curled_under_bob_with_bangs","toigo_inverted_bob","toigo_inverted_bob_with_bangs","afro01","cornrows","box_braids"]);
+ const options=ARA_HAIR.filter(x=>category==="unisex"||(category==="male"?male:female).has(x[1]));
+ const old=el.value;el.innerHTML="";
+ options.forEach(([label,id])=>{const opt=document.createElement("option");opt.value=id;opt.textContent=label;el.appendChild(opt)});
+ if(options.some(x=>x[1]===old))el.value=old;else if(options.length)el.value=options[0][1];
+ const count=$("creatorHairCount");if(count)count.textContent=`${options.length} penteados 3D`;
+}
+function filterHairOptions(){populateHairForGender();updateCreatorLook()}
+
+function refreshHumanCatalogControls(){
+ if(!humanForgeReady)return;
+ humanCatalogAttrs=activeHumanCatalog();
+ refreshCatalogSelect("creatorSkin","skin.tone","warm");
+ refreshCatalogSelect("creatorEyes","eyes.color","brown");
+ refreshCatalogSelect("creatorHairColor","hair.color","darkbrown");
+ refreshCatalogSelect("creatorBrows","brows.style","natural");
+ populateHairForGender();
+}
+function onCreatorGenderChange(){
+ const gender=currentCreatorGender();
+ const hairCat=$("creatorHairCategory");
+ if(hairCat&&hairCat.value!=="unisex")hairCat.value=gender;
+ if($("creatorSelfieGender"))$("creatorSelfieGender").value=gender==="male"?"0.9":"0.1";
+ if($("creatorBeard"))$("creatorBeard").disabled=gender==="female";
+ if($("creatorBeardColor"))$("creatorBeardColor").disabled=gender==="female";
+ populateHairForGender();
+ refreshHumanCatalogControls();
+ updateCreatorLook();
+}
+function outfitLabel(option){
+ const id=String(option.id||"").toLowerCase(),label=String(option.label||"").toLowerCase(),s=id+" "+label;
+ if(/suit|formal|business|blazer|tailor|terno|social/.test(s))return "Social / Terno";
+ if(/dress|gown|evening|maxi|daydress/.test(s))return "Vestido";
+ if(/sport|athletic|training|gym/.test(s))return "Esportivo";
+ if(/casual|tshirt|t-shirt|jeans|shirt|basic/.test(s))return "Casual";
+ if(/abaya|jalabiya|modest/.test(s))return "Social / Tradicional";
+ return option.label||option.id||"Roupa";
+}
+function catalogApply(config,key,index){
+ const attr=(key==="hair.style"?humanCatalogAll[key]:null)||activeHumanCatalog()[key]||humanCatalogAttrs[key];
+ if(!attr||typeof attr.apply!=="function"||!Array.isArray(attr.options)||!attr.options.length)return config;
+ const byId=typeof index==="string"?attr.options.find(o=>o.id===index):null;
+ const safeIndex=((Number(index)||0)%attr.options.length+attr.options.length)%attr.options.length;
+ const option=byId||attr.options[safeIndex];
+ if(!option||option.id===undefined)return config;
+ try{return attr.apply(config,option.id)||config}catch(err){console.warn("Opção de avatar não aplicada:",key,option,err);return config}
+}
+function creatorIndex(id){const el=$(id);return el?Math.max(0,el.selectedIndex):0}
+function humanDetailIds(){
+ const source=humanForgeModule?.DETAIL_SLIDERS||humanPackage?.manifest?.detailSliders||humanPackage?.manifest?.details||[];
+ const entries=Array.isArray(source)?source.map(x=>typeof x==="string"?x:(x.id||x.key||x.name||"")):Object.keys(source);
+ return entries.filter(Boolean).map(String);
+}
+function setDetailValues(config,pattern,value){
+ const ids=humanDetailIds(),detail={...(config.detail||{})};
+ ids.filter(id=>pattern.test(id)).forEach(id=>detail[id]=Math.max(-1,Math.min(1,value)));
+ return {...config,detail};
+}
+function applyFacePreset(config){
+ const face=$("creatorFace")?.value||"oval",jaw=$("creatorJaw")?.value||"suave";
+ const profiles={
+  oval:{headWidth:0,headHeight:.12,jawWidth:-.12,chinWidth:-.08,cheekWidth:.06,cheekFull:.04,foreheadWidth:.02},
+  redondo:{headWidth:.24,headHeight:-.18,jawWidth:.12,chinWidth:-.12,cheekWidth:.22,cheekFull:.48,foreheadWidth:.04},
+  quadrado:{headWidth:.06,headHeight:-.02,jawWidth:.62,chinWidth:.34,cheekWidth:.18,cheekFull:-.08,foreheadWidth:.10},
+  alongado:{headWidth:-.08,headHeight:.62,jawWidth:-.10,chinWidth:-.02,cheekWidth:-.06,cheekFull:-.10,foreheadWidth:-.02},
+  "coração":{headWidth:.20,headHeight:.12,jawWidth:-.38,chinWidth:-.28,cheekWidth:.18,cheekFull:.02,foreheadWidth:.42},
+  diamante:{headWidth:-.08,headHeight:.10,jawWidth:-.32,chinWidth:-.20,cheekWidth:.55,cheekFull:-.06,foreheadWidth:-.20},
+  triangular:{headWidth:.04,headHeight:.08,jawWidth:.46,chinWidth:.18,cheekWidth:-.12,cheekFull:-.04,foreheadWidth:-.32},
+  invertido:{headWidth:.12,headHeight:.12,jawWidth:-.44,chinWidth:-.30,cheekWidth:.12,cheekFull:0,foreheadWidth:.42},
+  retangular:{headWidth:.04,headHeight:.42,jawWidth:.38,chinWidth:.18,cheekWidth:.10,cheekFull:-.10,foreheadWidth:.08},
+  pera:{headWidth:-.06,headHeight:.06,jawWidth:.52,chinWidth:.12,cheekWidth:-.18,cheekFull:.02,foreheadWidth:-.22},
+  angular:{headWidth:0,headHeight:.08,jawWidth:.42,chinWidth:.24,cheekWidth:.34,cheekFull:-.28,foreheadWidth:.02},
+  suave:{headWidth:.06,headHeight:.04,jawWidth:-.10,chinWidth:-.08,cheekWidth:.10,cheekFull:.28,foreheadWidth:.04}
+ };
+ const p=profiles[face]||profiles.oval;
+ // Match the SDK's real detail slider names; absent sliders are simply ignored.
+ config=setDetailValues(config,/(head|face).*(width|height)/i,p.headWidth);
+ config=setDetailValues(config,/(head|face).*(height|length)/i,p.headHeight);
+ config=setDetailValues(config,/(jaw).*(width|wide)/i,p.jawWidth);
+ config=setDetailValues(config,/(chin).*(width|wide)/i,p.chinWidth);
+ config=setDetailValues(config,/(cheek|cheekbone).*(width|wide|prominence)/i,p.cheekWidth);
+ config=setDetailValues(config,/(cheek).*(full|volume|round)/i,p.cheekFull);
+ config=setDetailValues(config,/(forehead).*(width|wide)/i,p.foreheadWidth);
+ // Jaw selector adds a secondary, independent definition on top of the face preset.
+ const jawScale=jaw==="quadrado"?.32:jaw==="definido"?.18:-.08;
+ config=setDetailValues(config,/(jaw).*(definition|sharp|prominence)/i,jawScale);
+ const eyeIndex=creatorIndex("creatorEyeShape");
+ const noseIndex=creatorIndex("creatorNose");
+ const lipIndex=creatorIndex("creatorLips");
+ config=setDetailValues(config,/(eye).*(size|scale)/i,[-.15,.05,-.28,.25][eyeIndex]??0);
+ config=setDetailValues(config,/(eye).*(width|distance|spacing)/i,[.05,0,.12,-.04][eyeIndex]??0);
+ config=setDetailValues(config,/(nose).*(width|wide)/i,[-.25,0,.35,.08,.12][noseIndex]??0);
+ config=setDetailValues(config,/(nose).*(length|height)/i,[ -.12,0,0,.02,.32][noseIndex]??0);
+ config=setDetailValues(config,/(mouth|lip).*(width|wide)/i,[-.18,0,.18][lipIndex]??0);
+ config=setDetailValues(config,/(lip).*(full|volume|thick)/i,[-.28,0,.42][lipIndex]??0);
+ return config;
+}
+function buildHumanConfigFromCreator(){
+ let base=JSON.parse(JSON.stringify(S.avatarConfig||{gender:.5,age:22,muscle:.38,weight:.38,height:.5,proportions:.5}));
+ base.age=22;
+ base.gender=currentCreatorGender()==="male"?.9:.1;
+ // These keys are the SDK's documented catalog keys. attr.apply writes the exact schema.
+ base=catalogApply(base,"skin.tone",creatorIndex("creatorSkin"));
+ const selectedHair=$("creatorHair")?.value||"short01";
+ base=catalogApply(base,"hair.style",selectedHair);
+ base=catalogApply(base,"hair.color",creatorIndex("creatorHairColor"));
+ base=catalogApply(base,"eyes.color",creatorIndex("creatorEyes"));
+ base=catalogApply(base,"brows.style",creatorIndex("creatorBrows"));
+ const outfitOptions=(activeHumanCatalog()["outfit.style"]||humanCatalogAll["outfit.style"])?.options||[];
+ const basicOutfitId=currentCreatorGender()==="female"?"female_casualsuit01":"male_casualsuit01";
+ const basicOutfit=outfitOptions.find(o=>o.id===basicOutfitId)||outfitOptions.find(o=>/casual/i.test(String(o.id)+" "+String(o.label)));
+ if(basicOutfit)base=catalogApply(base,"outfit.style",basicOutfit.id);
+ base.garmentColors={...(base.garmentColors||{}),outfit:"#f4f4f1"};
+ const shoeOptions=(activeHumanCatalog()["shoes.style"]||humanCatalogAll["shoes.style"])?.options||[];
+ const sneaker=shoeOptions.find(o=>o.id==="shoes01")||shoeOptions.find(o=>/shoe/i.test(String(o.id)+" "+String(o.label)));
+ if(sneaker)base=catalogApply(base,"shoes.style",sneaker.id);
+ // Color fields are direct HumanConfig properties, not nested made-up objects.
+ base=catalogApply(base,"hair.color",creatorIndex("creatorHairColor"));
+ base=catalogApply(base,"brows.color",creatorIndex("creatorHairColor"));
+ const eyeOption=humanCatalogAttrs["eyes.color"]?.options?.[creatorIndex("creatorEyes")];
+ if(eyeOption?.id)base.eyes=eyeOption.id;
+ const browOption=humanCatalogAttrs["brows.style"]?.options?.[creatorIndex("creatorBrows")];
+ if(browOption?.id)base.eyebrows=browOption.id;
+ /* brow color is set through the SDK catalog above */
+ // The game's nine body presets map to the SDK's actual macro morphs.
+ const bodyIndex=creatorIndex("creatorBody");
+ const bodyMacros=[
+  {muscle:.12,weight:.12,proportions:.46}, // Magro
+  {muscle:.22,weight:.22,proportions:.48}, // Esguio
+  {muscle:.38,weight:.38,proportions:.50}, // Normal
+  {muscle:.66,weight:.34,proportions:.54}, // Atlético
+  {muscle:.78,weight:.28,proportions:.54}, // Definido
+  {muscle:.94,weight:.42,proportions:.58}, // Musculoso
+  {muscle:.34,weight:.78,proportions:.55}, // Robusto
+  {muscle:.18,weight:.96,proportions:.52}, // Gordo
+  {muscle:.42,weight:.70,proportions:.58}  // Curvilíneo
+ ];
+ Object.assign(base,bodyMacros[bodyIndex]||bodyMacros[2]);
+ // Face-shape controls drive related MakeHuman detail morph families when present.
+ base=applyFacePreset(base);
+ // Optional facial-hair slot is applied only if this package exposes it.
+ /* Barba é aplicada como geometria própria sobre a cabeça, pois o SDK não oferece fitting de barba. */
+ // Garment tint is supported by the human config.
+ base.garmentColors={...(base.garmentColors||{}),outfit:"#f4f4f1"};
+ return base;
+}
+function syncHumanAvatarFromCreator(){
+ if(!humanForgeReady||!humanAvatar)return Promise.resolve();
+ const revision=++humanConfigRevision;
+ const snapshot=buildHumanConfigFromCreator();
+ humanConfigQueue=humanConfigQueue.then(async()=>{
+  await humanAvatar.setConfig(snapshot);
+  if(revision===humanConfigRevision){
+   S.avatarConfig=JSON.parse(JSON.stringify(snapshot));
+   fitHumanAvatar();
+   syncCustomHair();
+   syncCustomBeard();
+   applyBasicClothingColors();
+  }
+ }).catch(err=>{
+  console.error("Falha ao atualizar aparência:",err);
+  setAvatarModelStatus("Algumas opções não foram aplicadas pelo modelo 3D. Verifique o catálogo do avatar.");
+ });
+ return humanConfigQueue;
+}
+function updateCreatorLook(){
+ creatorLook={skin:$("creatorSkin").value,hair:$("creatorHairColor").value,shirt:"#f4f4f1",body:Number($("creatorBody").value),faceShape:$("creatorFace").value,hairStyle:Math.max(0,HAIR_STYLES.findIndex(x=>x[1]===$("creatorHair").value)),hairAssetId:$("creatorHair").value,eyeColor:$("creatorEyes").value,eyeShape:$("creatorEyeShape").value,noseShape:$("creatorNose").value,lipShape:$("creatorLips").value,jawShape:$("creatorJaw").value,browStyle:$("creatorBrows").value,browColor:$("creatorHairColor").value,beardStyle:$("creatorBeard").value,beardColor:$("creatorBeardColor").value,outfit:"basico",gender:currentCreatorGender()};
+ if(creatorOriginalLook&&S){S.look={...creatorOriginalLook,...creatorLook};if(araEditorActive){scheduleAraCharacterBuild()}else if(!humanAvatar&&!loadedAvatarRoot)buildAvatar();else if(loadedAvatarRoot)applyAvatarMorphs();resize3D()}
+ const active=document.activeElement?.id||"";
+ if(["creatorSkin","creatorFace","creatorEyes","creatorBrows","creatorEyeShape","creatorNose","creatorLips","creatorJaw","creatorHair","creatorHairColor","creatorBeard","creatorBeardColor","creatorGender"].includes(active))setAvatarView("face");
+ else if(["creatorBody"].includes(active))setAvatarView("body");
+ updateCreatorPreview();
+ if(araEditorActive)scheduleAraCharacterBuild(140);
+}
+function randomizeAppearance(){
+ const choose=id=>{const el=$(id);el.selectedIndex=Math.floor(Math.random()*el.options.length)};
+ ["creatorSkin","creatorFace","creatorHair","creatorHairColor","creatorEyes","creatorBrows","creatorEyeShape","creatorNose","creatorLips","creatorJaw","creatorBeard","creatorBeardColor","creatorBody"].forEach(choose);
+ updateCreatorLook();
+}
+function randomizeFamily(){
+ const code=$("creatorCountry").value;
+ const choices=["pobreza","trabalhadora","media","alta","milionaria"];
+ if(NOBLE_COUNTRIES.has(code))choices.push("nobreza");
+ const weights=[12,28,38,15,6,1];
+ let total=choices.reduce((n,k)=>n+(k==="nobreza"?1:weights[["pobreza","trabalhadora","media","alta","milionaria"].indexOf(k)]),0);
+ let r=Math.random()*total,chosen=choices[0];
+ for(const k of choices){r-=k==="nobreza"?1:weights[["pobreza","trabalhadora","media","alta","milionaria"].indexOf(k)];if(r<=0){chosen=k;break}}
+ const radio=document.querySelector(`input[name="family"][value="${chosen}"]`);if(radio)radio.checked=true;
+}
+function updateCreationStepUI(){
+ document.querySelectorAll(".creation-step").forEach(el=>el.classList.toggle("active",Number(el.dataset.creationStep)===creationStep));
+ $("creationProgressBar").style.width=(creationStep/4*100)+"%";
+ $("creationProgressText").textContent=`ETAPA ${creationStep} DE 4`;
+ $("creationPrevious").hidden=creationStep===1;
+ $("creationNext").hidden=creationStep===4;
+ $("creationFinish").hidden=creationStep!==4;
+ if(creationStep===3)drawCreatorPortrait();if(creationStep===4)updateTalentDescription();
+}
+function moveCreationStep(delta){
+ if(delta>0&&creationStep===1){
+  if(!$("creatorName").value.trim()){toast("Digite o nome do personagem para continuar.");$("creatorName").focus();return}
+  if(!$("creatorCity").value.trim()&&!COUNTRY_CAPITALS[$("creatorCountry").value]){$("creatorCity").focus();toast("Informe a cidade de nascimento.");return}
+ }
+ if(delta>0&&creationStep===2&&!document.querySelector('input[name="family"]:checked')){toast("Escolha a condição financeira da família.");return}
+ creationStep=Math.max(1,Math.min(4,creationStep+delta));updateCreationStepUI();
+ $("creationPanel").scrollIntoView({behavior:reducedMotion?"auto":"smooth",block:"start"});
+}
+function openCharacterCreation(){
+ ["settingsPanel","creditsPanel","aboutPanel"].forEach(id=>$(id).hidden=true);
+ $("creationPanel").hidden=false;
+ document.body.classList.add("creator-open");
+ const avatarCanvas=$("avatar3d");
+ if(avatarCanvas){
+  creatorCanvasHome=avatarCanvas.parentElement;
+  creatorOriginalLook={...S.look};creatorOriginalAge=S.age;
+  creatorOriginalAvatarConfig=S.avatarConfig?JSON.parse(JSON.stringify(S.avatarConfig)):null;
+  S.age=0;$("creatorAvatarSlot").appendChild(avatarCanvas);
+ }
+ araEditorActive=true;araLastParams=null;
+ if(araBuildTimer)clearTimeout(araBuildTimer);
+ ++araBuildRevision;
+ if(araAvatarResult?.dispose)araAvatarResult.dispose();
+ if(araAvatarGroup?.parent)araAvatarGroup.parent.remove(araAvatarGroup);
+ if(humanAvatar?.group?.parent)humanAvatar.group.parent.remove(humanAvatar.group);
+ araAvatarResult=null;araAvatarGroup=null;avatarMixer=null;humanAvatar=null;
+ if(avatarGroup)avatarGroup.visible=false;
+ // Base adulta apenas visual; a idade simulada continua sendo zero.
+ S.avatarConfig={gender:currentCreatorGender()==="female"?.1:.9,age:22,muscle:.38,weight:.38,height:.5,proportions:.5};
+ S.avatarSource="original";
+ populateCreator();
+ resize3D();setAvatarView("body");
+ scheduleAraCharacterBuild(140);
+ $("menuSaveCard").hidden=true;
+ $("mainMenu").scrollTo({top:0,behavior:reducedMotion?"auto":"smooth"});
+}
+function restoreCreatorAvatar(){
+ const canvas=$("avatar3d");
+ if(canvas&&creatorCanvasHome)creatorCanvasHome.appendChild(canvas);
+ creatorCanvasHome=null;
+ resize3D();
+}
+function cancelCharacterCreation(){
+ if(creatorOriginalLook){S.look={...creatorOriginalLook};if(humanAvatar&&creatorOriginalAvatarConfig){S.avatarConfig=JSON.parse(JSON.stringify(creatorOriginalAvatarConfig));humanAvatar.setConfig(S.avatarConfig).catch(()=>{});}}
+ if(creatorOriginalAge!==null)S.age=creatorOriginalAge;
+ if(araAvatarGroup)araAvatarGroup.visible=false;araEditorActive=false;araLastParams=S.araParams?JSON.parse(JSON.stringify(S.araParams)):null;
+ if(S.araParams&&S.age>=12)syncAraAvatarForAge();else if(!humanAvatar)buildAvatar();
+ restoreCreatorAvatar();creatorOriginalLook=null;creatorOriginalAge=null;creatorOriginalAvatarConfig=null;
+ $("creationPanel").hidden=true;document.body.classList.remove("creator-open");$("menuSaveCard").hidden=false;
+ refreshMenuState();
+}
+async function finishCharacterCreation(){
+ const name=$("creatorName").value.trim();
+ if(!name){creationStep=1;updateCreationStepUI();toast("Digite o nome do personagem.");return}
+ const countryCode=$("creatorCountry").value,country=COUNTRY_NAMES.of(countryCode)||"Brasil";
+ const city=$("creatorCity").value.trim()||COUNTRY_CAPITALS[countryCode]||country;
+ const familyKey=document.querySelector('input[name="family"]:checked')?.value||"media";
+ const profile=FAMILY_PROFILES[familyKey];
+ if(araEditorActive){
+  await buildAraCharacterFromCreator();
+  if(!araAvatarResult){toast("O avatar 3D ainda não foi gerado. Verifique a conexão e tente novamente.");return}
+  saveAraCreatorParams();
+ }
+ const chosenAraParams=araLastParams?JSON.parse(JSON.stringify(araLastParams)):null;
+ const today=new Date(),age=0;
+ const day=Number($("creatorBirthDay").value),birthMonth=Number($("creatorBirthMonth").value);
+ const birthdayNotReached=(birthMonth>today.getMonth()+1||(birthMonth===today.getMonth()+1&&day>today.getDate()));
+ const birthYear=today.getFullYear()-(birthdayNotReached?1:0);
+ if(load()&&!confirm("Começar esta nova vida e substituir o salvamento atual?"))return;
+ const chosenAvatarConfig=S.avatarConfig?JSON.parse(JSON.stringify(S.avatarConfig)):null;
+ if(chosenAvatarConfig)chosenAvatarConfig.age=22;
+ const chosenAvatarSource=S.avatarSource||"original";
+
+ const oldCity=CITIES.find(c=>c.country===country);
+ const econ=COUNTRY_ECONOMY[countryCode];
+ const base=oldCity|| (econ?{currency:econ[0],symbol:econ[1],fx:econ[2],cost:econ[3],expense:econ[4],move:econ[5],climate:econ[6],jobs:"Serviços, comércio, indústria, tecnologia e setor público",salary:1.2}:{currency:"USD",symbol:"$",fx:5,cost:1.3,expense:1700,move:1800,climate:"Variado",jobs:"Serviços, comércio, indústria e tecnologia",salary:1.2});
+ S=fresh();
+ S.name=name;S.origin=country;S.city=city;S.country=country;
+ S.currency=base.currency;S.symbol=base.symbol;S.fx=base.fx;S.cost=base.cost;S.expense=Math.round(base.expense*profile.expense);S.moveCost=base.move;S.climate=base.climate;S.jobsInfo=base.jobs;
+ S.age=0;S.month=today.getMonth()+1;S.year=today.getFullYear();S.birthDay=day;S.birthMonth=birthMonth;S.birthYear=birthYear;
+ S.familyClass=familyKey;S.familyBackground=profile.label;S.cash=Math.round(profile.cash/(base.fx||1));S.savings=0;S.investment=0;S.housing=profile.housing;S.housingCost=Math.round(base.expense*profile.housingCost);S.education=profile.education;S.eduLevel=profile.eduLevel;S.health=profile.health;S.happy=profile.happy;S.rep=profile.rep;S.skill=profile.skill;
+ S.look={...creatorLook};S.age=0;
+ if(chosenAvatarConfig){S.avatarConfig=chosenAvatarConfig;}
+ if(chosenAraParams){S.araParams=chosenAraParams;S.avatarSource="ara-native";}else{S.avatarSource=chosenAvatarSource;}
+ if(humanAvatar&&S.avatarConfig)humanAvatar.setConfig(S.avatarConfig).then(()=>{
+  fitHumanAvatar();syncCustomHair();syncCustomBeard();
+ }).catch(err=>console.warn("Falha ao aplicar avatar salvo:",err));
+ const selectedTalents=[$("creatorTalentA").value,$("creatorTalentB").value].filter((v,i,a)=>v!=="nenhum"&&a.indexOf(v)===i);
+ S.talents=selectedTalents;
+ selectedTalents.forEach(key=>{const bonus=TALENTS[key]?.bonus||{};Object.entries(bonus).forEach(([stat,value])=>{if(typeof S[stat]==="number")S[stat]=clamp(S[stat]+value)});});
+ if(araAvatarGroup)araAvatarGroup.visible=false;
+ if(THREE&&scene&&!humanAvatar)buildAvatar();
+ araEditorActive=false;
+ restoreCreatorAvatar();creatorOriginalLook=null;creatorOriginalAge=null;creatorOriginalAvatarConfig=null;S.events=[{icon:familyKey==="nobreza"?"♛":"👶",title:"O início de uma vida",desc:`${name} nasceu em ${city}, ${country}, em uma família de ${profile.label.toLowerCase()}.`}];
+ S.history=[`0 anos · ${MONTHS[S.month-1]} ${S.year} — ${name} nasceu em ${city}, ${country}.`];
+ addLog(`Origem familiar: ${profile.label}. Data de nascimento: ${String(day).padStart(2,"0")}/${String(birthMonth).padStart(2,"0")}/${birthYear}.`);
+ save(false);switchTab("home");
+ $("creationPanel").hidden=true;document.body.classList.remove("creator-open");$("menuSaveCard").hidden=false;
+ enterGame();
+}
+function startNewGame(){
+ openCharacterCreation();
+}
+function continueGame(){
+ const saved=load();
+ if(!saved){refreshMenuState();return}
+ S=saved;
+ if(S.araParams&&Number(S.age)>=12)setTimeout(()=>syncAraAvatarForAge(),120);
+ else if(S.araParams&&THREE&&scene)buildAvatar();
+ if(humanAvatar&&S.avatarConfig)humanAvatar.setConfig(S.avatarConfig).then(()=>{
+  fitHumanAvatar();syncCustomHair();syncCustomBeard();
+ }).catch(err=>console.warn("Falha ao restaurar avatar salvo:",err));
+ switchTab("home");enterGame();
+}
+function clearLocalSave(){
+ if(!confirm("Apagar definitivamente o jogo salvo neste dispositivo? Esta ação não pode ser desfeita."))return;
+ localStorage.removeItem("horizonte_v2");
+ localStorage.removeItem("horizonte_save_meta");
+ refreshMenuState();
+ toast("Salvamento apagado.");
+}
+
+function switchTab(id){document.querySelectorAll(".screen").forEach(x=>x.classList.toggle("active",x.id===id));document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x.dataset.tab===id));if(id==="character")syncCharacter()}
+document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.tab)));
+function render(){
+ $("topDate").textContent=MONTHS[S.month-1]+" · "+S.year;$("topPlace").textContent=S.city+", "+S.country;
+ $("hello").textContent="Olá, "+S.name.split(" ")[0]+".";$("bioLine").textContent=S.age+" anos · "+S.city+", "+S.country;
+ $("stagePill").textContent=S.age<13?"INFÂNCIA":S.age<18?"ADOLESCÊNCIA":S.age<30?"JOVEM ADULTO":S.age<50?"ADULTO":S.age<65?"MEIA-IDADE":"MATURIDADE";
+ $("jobPill").textContent=S.job?S.job.name:"Em busca de oportunidades";$("eduPill").textContent=S.education;
+ $("cash").textContent=cash(S.cash);$("cashHint").textContent="Reserva: "+cash(S.savings);
+ [["health",S.health],["happy",S.happy],["energy",S.energy],["rep",S.rep]].forEach(([k,v])=>{$(k==="happy"?"happiness":k==="rep"?"reputation":k).textContent=v;$((k==="happy"?"happy":k==="rep"?"rep":k)+"Bar").style.width=v+"%"});
+ $("feed").innerHTML=S.events.map(e=>`<div class="feeditem"><div class="feedico">${e.icon}</div><div><b>${esc(e.title)}</b><p>${esc(e.desc)}</p></div></div>`).join("");
+ renderCharacter();renderCareer();renderFinance();renderRelationships();renderWorld();renderJournal();save();
+}
+function esc(x){return String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderCharacter(){
+ $("attributeList").innerHTML=[["Conhecimento",S.skill],["Saúde",S.health],["Felicidade",S.happy],["Energia",S.energy],["Reputação",S.rep]].map(([n,v])=>`<div class="row"><span>${n}</span><b>${v}/100</b></div><div class="bar"><i style="width:${v}%"></i></div>`).join("");
+ $("lifeStageInfo").innerHTML=`<div class="row"><span>Idade</span><b>${S.age} anos</b></div><div class="row"><span>Tempo simulado</span><b>${S.monthCount} meses</b></div><div class="row"><span>Experiência profissional</span><b>${S.experience} meses</b></div><div class="row"><span>Personalidade</span><b>${esc(S.trait)}</b></div>${S.birthDay?`<div class="row"><span>Data de nascimento</span><b>${String(S.birthDay).padStart(2,"0")}/${String(S.birthMonth).padStart(2,"0")}/${S.birthYear}</b></div>`:""}${S.familyBackground?`<div class="row"><span>Origem familiar</span><b>${esc(S.familyBackground)}</b></div>`:""}`;
+}
+function syncCharacter(){$("nameField").value=S.name;$("originField").value=S.origin;$("traitField").value=S.trait;$("skinField").value=S.look.skin;$("hairField").value=S.look.hair;$("shirtField").value=S.look.shirt;$("bodyField").value=String(S.look.body)}
+function updateIdentity(){S.name=$("nameField").value.trim()||"Alex";S.origin=$("originField").value;S.trait=$("traitField").value;addLog("Você atualizou sua identidade e personalidade.");render();toast("Identidade atualizada.")}
+function randomLook(){let pick=a=>a[Math.floor(Math.random()*a.length)];S.look={skin:pick(["#e6b995","#c98e69","#985f43","#603d30"]),hair:pick(["#30241f","#151515","#a87842","#bd8b55","#743e31","#777b86"]),shirt:pick(["#416da9","#263b54","#4d806c","#a65e50","#7b659f","#d1d7df"]),body:pick([.82,1,1.12,1.2])};syncCharacter();updateAvatar();addLog("Você mudou seu visual.");save()}
+function updateAvatar(){S.look={skin:$("skinField").value,hair:$("hairField").value,shirt:$("shirtField").value,body:Number($("bodyField").value)};buildAvatar();save()}
+function renderCareer(){
+ $("careerCurrent").innerHTML=`<div class="row"><span>Ocupação</span><b>${S.job?esc(S.job.name):"Desempregado"}</b></div><div class="row"><span>Setor</span><b>${S.job?S.job.sector:"—"}</b></div><div class="row"><span>Salário mensal</span><b class="good">${cash(S.salary)}</b></div><div class="row"><span>Experiência</span><b>${S.experience} meses</b></div><div class="row"><span>Desempenho</span><b>${S.performance}/100</b></div>${S.job?`<div class="bar"><i style="width:${S.performance}%"></i></div><button onclick="quitJob()" class="danger">Pedir demissão</button>`:"<p class='muted tiny'>Você ainda não possui um emprego.</p>"}`;
+ $("educationCurrent").innerHTML=`<div class="row"><span>Maior formação</span><b>${esc(S.education)}</b></div><div class="row"><span>Nível acadêmico</span><b>${S.eduLevel}/3</b></div><div class="bar"><i style="width:${S.eduLevel/3*100}%"></i></div>${S.course?`<div class="notice">Em andamento: ${esc(S.course.name)} · ${S.course.remaining} meses restantes</div>`:"<p class='muted tiny'>Nenhum curso em andamento.</p>"}`;
+ $("jobList").innerHTML=JOBS.map(j=>{let req=S.skill>=j.skill&&S.eduLevel>=j.edu&&S.rep>=j.rep&&S.experience>=j.exp;let pay=Math.round(j.pay*citySalaryFactor());return `<div class="listrow"><div><b>${j.name}</b><p>${j.sector} · ${cash(pay)}/mês<br>Requisitos: conhecimento ${j.skill}, formação ${j.edu}, reputação ${j.rep}, experiência ${j.exp}m</p></div><button ${S.job||!req?"disabled":""} onclick="applyJob('${j.name}',${pay},${j.rank})">${S.job?"Ocupado":req?"Candidatar":"Indisponível"}</button></div>`}).join("");
+ $("courseList").innerHTML=COURSES.map(c=>`<div class="listrow"><div><b>${c.name}</b><p>${cash(c.cost)} · ${c.months} meses · +${c.skill} conhecimento</p></div><button ${S.course||S.cash<c.cost?"disabled":""} onclick="enroll('${c.name}',${c.cost},${c.months},${c.skill},${c.edu})">${S.course?"Em curso":"Inscrever"}</button></div>`).join("");
+}
+function citySalaryFactor(){let c=CITIES.find(x=>x.city===S.city);return c?c.salary/c.fx:1}
+function applyJob(name,pay,rank){let j=JOBS.find(x=>x.name===name);if(!j||S.job)return;S.job={name,sector:j.sector,rank};S.salary=pay;S.performance=55;S.rep=clamp(S.rep+2);addLog("Você foi contratado como "+name+". Salário mensal: "+cash(pay)+".");addEvent("💼","Uma nova carreira","Você conseguiu uma vaga como "+name+".");render();toast("Contratação realizada!")}
+function quitJob(){if(!S.job)return;let n=S.job.name;S.job=null;S.salary=0;addLog("Você deixou o cargo de "+n+".");addEvent("↗","Mudança profissional","Você encerrou seu vínculo de trabalho.");render()}
+function enroll(name,cost,months,skill,edu){if(S.course||S.cash<cost){toast("Não foi possível realizar a matrícula.");return}S.cash-=cost;S.course={name,remaining:months,total:months,skill,edu};addLog("Você iniciou "+name+".");addEvent("🎓","Novo ciclo de aprendizagem","Você iniciou "+name+".");render()}
+function renderFinance(){
+ let net=S.cash+S.savings+S.investment+S.assets.reduce((a,b)=>a+b.value,0);
+ $("financeMetrics").innerHTML=[["Dinheiro",cash(S.cash)],["Patrimônio líquido",cash(net)],["Renda mensal",cash(S.salary)]].map(([a,b])=>`<div class="metric"><span>${a}</span><b>${b}</b></div>`).join("");
+ let surplus=S.salary-S.housingCost;
+ $("cashflow").innerHTML=`<div class="row"><span>Salário / renda</span><b class="good">${cash(S.salary)}</b></div><div class="row"><span>Moradia e despesas</span><b class="bad">− ${cash(S.housingCost)}</b></div><div class="row"><span>Resultado mensal</span><b class="${surplus>=0?"good":"bad"}">${cash(surplus)}</b></div><div class="row"><span>Reserva de emergência</span><b>${cash(S.savings)}</b></div><div class="row"><span>Investimentos</span><b>${cash(S.investment)}</b></div>`;
+ $("investmentInfo").innerHTML=`<div class="row"><span>Saldo investido</span><b>${cash(S.investment)}</b></div><div class="row"><span>Reserva separada</span><b>${cash(S.savings)}</b></div><div class="row"><span>Rendimento médio da reserva</span><b class="good">0,2% / mês</b></div>`;
+ $("housingInfo").innerHTML=`<div class="row"><span>Moradia</span><b>${S.housing}</b></div><div class="row"><span>Custo mensal</span><b>${cash(S.housingCost)}</b></div>`;
+ $("assetList").innerHTML=S.assets.length?S.assets.map(a=>`<div class="listrow"><div><b>${a.name}</b><p>Valor estimado: ${cash(a.value)}</p></div></div>`).join(""):"<p class='muted tiny'>Você ainda não possui bens registrados.</p>";
+}
+function moneyAction(type){if(type==="save"){if(S.cash<500)return toast("Saldo insuficiente.");S.cash-=500;S.savings+=500;addLog("Você guardou "+cash(500)+" na reserva.");}
+ if(type==="withdraw"){if(S.savings<300)return toast("Reserva insuficiente.");S.savings-=300;S.cash+=300;addLog("Você resgatou "+cash(300)+" da reserva.");}
+ if(type==="invest"){if(S.cash<300)return toast("Saldo insuficiente.");S.cash-=300;S.investment+=300;addLog("Você aplicou "+cash(300)+" em um investimento de risco moderado.");}
+ render()}
+function housing(type){if(type==="upgrade"){let cost=S.housingCost*1.65;if(S.cash<cost)return toast("Dinheiro insuficiente para caução e mudança.");S.cash-=cost;S.housing="Apartamento individual";S.housingCost=Math.round(S.housingCost*1.38);addLog("Você melhorou sua moradia.");}
+ else{S.housing="Moradia econômica";S.housingCost=Math.max(Math.round(S.housingCost*.72),Math.round(S.expense*.65));addLog("Você reduziu seus custos de moradia.");}render()}
+function buyAsset(type){let a=type==="laptop"?{name:"Notebook",value:1800,cost:2200}:{name:"Veículo",value:14500,cost:18500};if(S.cash<a.cost)return toast("Você não tem dinheiro suficiente.");S.cash-=a.cost;S.assets.push({name:a.name,value:a.value});addLog("Você comprou: "+a.name+".");render()}
+function renderRelationships(){
+ $("peopleList").innerHTML=S.people.map(p=>`<div class="listrow"><div style="flex:1"><b>${esc(p.name)} <span class="muted">· ${p.relation}</span></b><div class="bar"><i style="width:${p.bond}%"></i></div><p>Proximidade: ${p.bond}/100</p></div><span class="pill">${p.bond>=80?"Muito próximo":p.bond>=55?"Amizade":"Conhecido"}</span></div>`).join("")||"<p class='muted'>Seu círculo social está vazio.</p>";
+ $("personChoice").innerHTML=S.people.map(p=>`<option value="${p.id}">${esc(p.name)} — ${p.relation}</option>`).join("");
+ $("relationshipSummary").innerHTML=`<div class="row"><span>Pessoas no círculo social</span><b>${S.people.length}</b></div><div class="row"><span>Laços fortes</span><b>${S.people.filter(p=>p.bond>=75).length}</b></div><div class="row"><span>Felicidade</span><b>${S.happy}/100</b></div>`;
+}
+function interact(type){let p=S.people.find(x=>x.id===Number($("personChoice").value));if(!p)return toast("Conheça alguém primeiro.");if(type==="talk"){p.bond=clamp(p.bond+5);S.energy=clamp(S.energy-3);addLog("Você conversou com "+p.name+".");}
+ if(type==="hang"){p.bond=clamp(p.bond+10);S.happy=clamp(S.happy+5);S.cash-=Math.min(S.cash,50);S.energy=clamp(S.energy-6);addLog("Você passou um tempo com "+p.name+".");}
+ if(type==="gift"){if(S.cash<120)return toast("Dinheiro insuficiente para um presente.");S.cash-=120;p.bond=clamp(p.bond+14);addLog("Você deu um presente para "+p.name+".");}
+ addEvent("♡","Relação atualizada","Seu vínculo com "+p.name+" agora é "+p.bond+"/100.");render()}
+function renderWorld(){
+ $("currentCity").innerHTML=`<div class="row"><span>Cidade</span><b>${S.city}</b></div><div class="row"><span>País</span><b>${S.country}</b></div><div class="row"><span>Moeda</span><b>${S.currency}</b></div><div class="row"><span>Referência cambial</span><b>${S.fx||1} BRL / unidade</b></div><div class="row"><span>Custo de vida</span><b>${S.cost.toFixed(2)}×</b></div><div class="row"><span>Mercado de trabalho</span><b>${S.jobsInfo}</b></div><div class="row"><span>Clima</span><b>${S.climate}</b></div>`;
+ $("cityChoice").innerHTML=CITIES.map(c=>`<option value="${c.city}" ${c.city===S.city?"selected":""}>${c.city}, ${c.country} (${c.currency})</option>`).join("");
+ $("worldIndicators").innerHTML=[["População global","8,2 bilhões"],["Economia simulada","Em expansão moderada"],["Mercado de trabalho","Competitivo"]].map(([a,b])=>`<div class="metric"><span>${a}</span><b>${b}</b></div>`).join("");
+}
+function relocate(){
+ const c=CITIES.find(x=>x.city===$("cityChoice").value);
+ if(!c||c.city===S.city)return toast("Escolha um destino diferente.");
+ // move é cotado na moeda do destino; converta para a moeda atual antes de validar/cobrar.
+ const oldFx=Math.max(.000001,Number(S.fx)||1),newFx=Math.max(.000001,Number(c.fx)||1);
+ const moveCostInCurrentCurrency=Number(c.move||0)*newFx/oldFx;
+ if(S.cash<moveCostInCurrentCurrency)return toast("Você precisa de "+cash(moveCostInCurrentCurrency)+" para a mudança.");
+ S.cash-=moveCostInCurrentCurrency;
+ // Converte saldos e valores patrimoniais pela taxa de referência (BRL por unidade local).
+ const ratio=oldFx/newFx;
+ S.cash=Math.round(S.cash*ratio);S.savings=Math.round(S.savings*ratio);S.investment=Math.round(S.investment*ratio);
+ S.assets=S.assets.map(a=>({...a,value:Math.round(a.value*ratio)}));
+ S.city=c.city;S.country=c.country;S.currency=c.currency;S.symbol=c.symbol;S.fx=c.fx;S.cost=c.cost;S.expense=c.expense;S.housingCost=c.expense;S.moveCost=c.move;S.climate=c.climate;S.jobsInfo=c.jobs;S.happy=clamp(S.happy-5);S.rep=clamp(S.rep-1);S.people=S.people.map(p=>({...p,bond:clamp(p.bond-8)}));S.salary=S.job?Math.round((JOBS.find(j=>j.name===S.job.name)?.pay||0)*c.salary/c.fx):0;addLog("Você se mudou para "+c.city+", "+c.country+".");addEvent("✈️","Um novo capítulo","Você recomeçou em "+c.city+". A adaptação exigirá tempo.");render();toast("Mudança concluída.")}
+function renderJournal(){$("journalList").innerHTML=S.history.map(x=>`<div class="logline">${esc(x)}</div>`).join("")}
+function action(type){
+ let cost=0,desc="";
+ if(type==="work"){if(S.job)return toast("Você já está empregado.");switchTab("career");return}
+ if(type==="study"){cost=12;S.skill=clamp(S.skill+5+((S.talents||[]).some(t=>["memoria","raciocinio","disciplina"].includes(t))?2:0));desc="Você dedicou algumas horas aos estudos e desenvolveu conhecimento."}
+ if(type==="exercise"){cost=15;S.health=clamp(S.health+7+((S.talents||[]).includes("atletismo")?2:0));S.happy=clamp(S.happy+2);desc="Você se exercitou e melhorou seu condicionamento."}
+ if(type==="social"){cost=10;S.happy=clamp(S.happy+5);if((S.talents||[]).includes("carisma"))S.rep=clamp(S.rep+1);if((S.talents||[]).includes("empatia"))S.happy=clamp(S.happy+1);if(Math.random()<.6){let names=["Sofia Martins","Daniel Rocha","Camila Souza","Noah Bennett","Isabella Costa","Mateo Silva","Emma Wilson","Oliver Brown"];let name=names[Math.floor(Math.random()*names.length)];S.people.push({id:S.nextPerson++,name,relation:"Conhecido",bond:35,kind:"friend",last:S.monthCount});desc="Você conheceu "+name+" e iniciou um novo contato.";}else{S.people.forEach(p=>p.bond=clamp(p.bond+3));desc="Você passou um tempo com pessoas próximas e fortaleceu seus vínculos."}}
+ if(type==="rest"){cost=0;S.energy=clamp(S.energy+22);S.health=clamp(S.health+2);desc="Você descansou e recuperou suas energias."}
+ if(type==="volunteer"){cost=10;S.rep=clamp(S.rep+5+((S.talents||[]).includes("empatia")?2:0));S.happy=clamp(S.happy+2);desc="Você participou de uma ação comunitária e contribuiu para sua comunidade."}
+ if(S.energy<cost)return toast("Energia baixa. Descanse antes de continuar.");S.energy=clamp(S.energy-cost);S.stats.actions++;addLog(desc);addEvent(({study:"📚",exercise:"✚",social:"♡",rest:"☾",volunteer:"✦"})[type],"Atividade concluída",desc);render();save()}
+function openEvent(title,text,choices){$("modalTitle").textContent=title;$("modalText").textContent=text;$("modalChoices").innerHTML=choices.map((c,i)=>`<button class="${i===0?"primary":""}" onclick="resolveEvent(${i})">${c.label}</button>`).join("");pendingEvent=choices;$("eventModal").classList.remove("hidden")}
+function resolveEvent(i){let c=pendingEvent?.[i];if(c){c.run();addLog(c.log);addEvent("✦",$("modalTitle").textContent,c.log)}pendingEvent=null;$("eventModal").classList.add("hidden");render()}
+function advance(){
+ S.month++;if(S.month>12){S.month=1;S.year++;}
+ S.monthCount=(Number(S.monthCount)||0)+1;
+ if(S.monthCount%12===0){
+  S.age=(Number(S.age)||0)+1;
+  if(S.araParams&&S.age>=12){syncAraAvatarForAge();}
+  if(humanAvatar&&S.avatarConfig&&S.age>=18&&S.age<=90){
+   S.avatarConfig={...S.avatarConfig,age:S.age};
+   humanAvatar.setConfig(S.avatarConfig).then(()=>fitHumanAvatar()).catch(err=>console.warn("Falha ao atualizar idade visual:",err));
+  }
+  addLog("Você completou "+S.age+" anos.");
+  addEvent("🎂","Aniversário","Mais um ano de vida. O tempo continua avançando.");
+ }S.energy=clamp(S.energy+16);S.health=clamp(S.health+(S.energy>45?1:-2));S.happy=clamp(S.happy-1+(S.people.length?1:0));
+ if(S.job){S.cash+=S.salary;S.experience++;S.stats.monthsWorked++;S.performance=clamp(S.performance+(S.performance<85?1:0));if(S.experience%12===0){S.salary=Math.round(S.salary*1.04);addEvent("📈","Reajuste salarial","Sua experiência foi reconhecida com um reajuste de 4%.");}
+  if(S.experience>=12&&S.job.rank<5&&S.performance>=72&&Math.random()<.14){let old=S.job.name;S.job.rank++;S.job.name=S.job.rank===2?"Analista":S.job.rank===3?"Analista sênior":S.job.rank===4?"Gerente": "Diretor";S.salary=Math.round(S.salary*1.22);S.rep=clamp(S.rep+5);addEvent("🏆","Promoção profissional","Você foi promovido de "+old+" para "+S.job.name+".");addLog("Você recebeu uma promoção para "+S.job.name+".");}}
+ S.cash-=S.housingCost;
+ if(S.cash<0){S.happy=clamp(S.happy-6);S.rep=clamp(S.rep-2);addEvent("⚠️","Dificuldade financeira","Suas despesas superaram seus recursos. Procure renda ou reduza seus custos.");}
+ S.savings=Math.round(S.savings*1.002);if(S.investment>0){let r=(Math.random()*.025-.006);S.investment=Math.max(0,Math.round(S.investment*(1+r)));}
+ if(S.course){S.course.remaining--;if(S.course.remaining<=0){S.skill=clamp(S.skill+S.course.skill);S.eduLevel=Math.max(S.eduLevel,S.course.edu);S.education=S.course.name;addEvent("🎓","Formação concluída","Você concluiu "+S.course.name+" e ampliou suas oportunidades.");addLog("Você concluiu "+S.course.name+".");S.course=null;}}
+ S.people.forEach(p=>{if(Math.random()<.18)p.bond=clamp(p.bond-1)});
+ if(S.monthCount%3===0)triggerWorldEvent();
+ addLog("Você viveu mais um mês em "+S.city+".");render();save();toast("O tempo avançou: "+MONTHS[S.month-1]+" de "+S.year+".")}
+function triggerWorldEvent(){let r=Math.random();if(r<.22){openEvent("Uma oportunidade inesperada","Uma antiga conhecida indicou um trabalho temporário. Você precisa decidir como aproveitar a oportunidade.",[{label:"Aceitar o trabalho (+$ 450)",log:"Você aceitou o trabalho extra e recebeu uma remuneração.",run:()=>{S.cash+=450;S.energy=clamp(S.energy-12);S.rep=clamp(S.rep+2)}},{label:"Recusar e descansar",log:"Você recusou a oportunidade para preservar seu tempo livre.",run:()=>{S.happy=clamp(S.happy+3);S.energy=clamp(S.energy+5)}}])}
+ else if(r<.44){openEvent("Convite para um curso","Uma instituição local oferece uma oficina curta. A inscrição tem um custo, mas pode ajudar na carreira.",[{label:"Participar (−$ 180, +4 conhecimento)",log:"Você participou da oficina e aprendeu algo novo.",run:()=>{if(S.cash>=180){S.cash-=180;S.skill=clamp(S.skill+4)}else{S.happy=clamp(S.happy-1)}}},{label:"Deixar passar",log:"Você decidiu não participar desta vez.",run:()=>{S.energy=clamp(S.energy+2)}}])}
+ else if(r<.66){openEvent("Notícia econômica","Uma oscilação no mercado afetou seus investimentos. Como você reage?",[{label:"Manter o plano",log:"Você manteve sua estratégia de longo prazo.",run:()=>{S.happy=clamp(S.happy+1)}},{label:"Reforçar a reserva",log:"Você reforçou a prudência financeira.",run:()=>{let n=Math.min(200,S.cash);S.cash-=n;S.savings+=n}}])}
+ else if(r<.84){openEvent("Um amigo precisa de ajuda","Uma pessoa próxima está passando por uma fase difícil e pediu um pouco do seu tempo.",[{label:"Ajudar (−$ 100, +vínculo)",log:"Você ajudou uma pessoa próxima e fortaleceu a relação.",run:()=>{let p=S.people[0];if(p){p.bond=clamp(p.bond+10);S.cash-=Math.min(S.cash,100)}S.rep=clamp(S.rep+2)}},{label:"Não se envolver",log:"Você explicou que não poderia ajudar neste momento.",run:()=>{S.happy=clamp(S.happy-1)}}])}}
+function exportSave(){let blob=new Blob([JSON.stringify(S,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="horizonte-save.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function resetGame(){if(!confirm("Apagar a vida atual e começar uma nova?"))return;S=fresh();render();toast("Uma nova história começou.")}
+
+// Avatar 3D com Three.js; se a biblioteca não carregar, mostra uma alternativa visual.
+let THREE=null,scene,camera,renderer,avatarGroup,dragging=false,lastX=0,avatarReady=false;
+let avatarView="body",cameraGoal={x:0,y:1.45,z:5.8},lookGoal={x:0,y:1.2,z:0};
+let GLTFLoader=null,loadedAvatarRoot=null,avatarMixer=null,avatarAnimations=[],avatarModelBounds=null;
+let humanForgeModule=null,humanSelfieModule=null,humanPackage=null,humanAvatar=null,humanSelfieFitter=null,humanForgeReady=false,humanForgeError=null,selectedSelfieFile=null;
+let humanCatalogAttrs={},humanCatalogByGender={male:{},female:{}},humanCatalogAll={},humanConfigQueue=Promise.resolve(),humanConfigRevision=0;
+let customBeardGroup=null,customBeardHead=null,customHairGroup=null,customHairHead=null,humanAvatarBaseScale=null;
+let customClothingMaterials=[];
+let humanAvatarBounds=null,humanAvatarCenter={x:0,y:1.25,z:0},humanAvatarHeight=2.5;
+const HUMAN_ASSETS="https://cdn.jsdelivr.net/gh/abdulrehman043/humanforge@v0.5.0/assets/human";
+function setAvatarModelStatus(message){const el=$("selfieStatus");if(el)el.textContent=message}
+async function initHumanForge(){
+ try{
+  setAvatarModelStatus("Preparando o avatar humano 3D…");
+  const mod=await import("https://esm.sh/humanforge@0.8.1/human?external=three");
+  humanForgeModule=mod;
+  humanPackage=await mod.loadHumanPackage(HUMAN_ASSETS);
+  if(typeof mod.getHumanCatalog==="function"){
+   const allAttrs=mod.getHumanCatalog(humanPackage,{gender:"any"})||[];
+   humanCatalogAll=Object.fromEntries(allAttrs.map(a=>[a.key,a]));
+   const maleAttrs=mod.getHumanCatalog(humanPackage,{gender:"male"})||[];
+   const femaleAttrs=mod.getHumanCatalog(humanPackage,{gender:"female"})||[];
+   humanCatalogByGender.male=Object.fromEntries(maleAttrs.map(a=>[a.key,a]));
+   humanCatalogByGender.female=Object.fromEntries(femaleAttrs.map(a=>[a.key,a]));
+   const attrs=mod.getHumanCatalog(humanPackage,{gender:"male"})||[];
+   humanCatalogAttrs=Object.fromEntries(attrs.map(a=>[a.key,a]));
+   console.info("HumanForge catalog carregado:",Object.keys(humanCatalogAttrs));
+   ["skin.tone","hair.style","hair.color","eyes.color","brows.style","brows.color","outfit.style"].forEach(key=>{
+    if(!humanCatalogAttrs[key])console.warn("Atributo não encontrado no catálogo HumanForge:",key);
+   });
+  }
+  humanAvatar=new mod.HumanAvatar(humanPackage);
+  humanAvatarBaseScale=null;
+  const baseConfig={...(S.avatarConfig||{gender:.9,age:22,muscle:.38,weight:.38,height:.5,proportions:.5}),gender:.9,age:23};
+  await humanAvatar.setConfig(baseConfig);
+  scene.add(humanAvatar.group);
+  if(avatarGroup){avatarGroup.visible=false;scene.remove(avatarGroup)}
+  humanAvatar.group.visible=true;
+  humanForgeReady=true;
+  fitHumanAvatar();
+  S.avatarConfig=JSON.parse(JSON.stringify(baseConfig));
+  if($("creatorHair"))syncCustomHair();
+  if($("creatorBeard"))syncCustomBeard();
+  applyBasicClothingColors();
+  refreshHumanCatalogControls();
+  if($("creatorBeard")){$("creatorBeard").disabled=false;$("creatorBeardColor").disabled=false;}
+  setAvatarModelStatus("Avatar humano carregado. Penteados aplicados pelo catálogo 3D original; barba aplicada separadamente.");
+  if($("creatorSkin")&&$("creatorHair"))syncHumanAvatarFromCreator().catch(()=>{});
+  return true;
+ }catch(err){
+  humanForgeError=err;
+  console.error("HumanForge não carregou:",err);
+  setAvatarModelStatus("Modelo humano detalhado indisponível nesta sessão; exibindo avatar local simplificado. Verifique a conexão e recarregue o jogo.");
+  return false;
+ }
+}
+async function ensureSelfieFitter(){
+ if(humanSelfieFitter)return humanSelfieFitter;
+ if(!humanPackage)throw new Error("O avatar humano ainda não terminou de carregar.");
+ setAvatarModelStatus("Carregando análise facial…");
+ const mod=await import("https://esm.sh/humanforge@0.8.1/human/selfie?external=three");
+ humanSelfieModule=mod;
+ humanSelfieFitter=await mod.createSelfieFitter();
+ return humanSelfieFitter;
+}
+async function applySelfieToAvatar(file){
+ if(!file)return;
+ if(!file.type.startsWith("image/")){toast("Escolha uma foto em formato de imagem.");return}
+ if(!humanForgeReady||!humanAvatar){toast("Aguarde o carregamento do avatar humano.");return}
+ const status=$("selfieStatus"),preview=$("selfiePreview");
+ if(preview){preview.src=URL.createObjectURL(file);preview.hidden=false}
+ const button=$("applySelfieButton");if(button)button.disabled=true;
+ try{
+  setAvatarModelStatus("Analisando os traços do rosto na foto…");
+  const fitter=await ensureSelfieFitter();
+  const gender=currentCreatorGender()==="male"?.9:.1;
+  const result=await fitter.fit(humanPackage,file,{hints:{gender,age:0}});
+  if(result.error)throw new Error(result.error);
+  if(!result.config)throw new Error("Não foi possível detectar um rosto de frente.");
+  S.avatarConfig=JSON.parse(JSON.stringify(result.config));
+  const fittedBase=buildHumanConfigFromCreator();
+  const selfieConfig={...fittedBase,...result.config,detail:{...(fittedBase.detail||{}),...(result.config.detail||{})}};
+  await humanAvatar.setConfig(selfieConfig);
+  fitHumanAvatar();
+  syncCustomHair();
+  syncCustomBeard();
+  S.avatarConfig=selfieConfig;
+  S.avatarSource="selfie";
+  setAvatarModelStatus("Traços faciais aplicados ao avatar. Agora você pode ajustar a aparência.");
+  toast("Seu avatar foi personalizado pela selfie.");
+  setAvatarView("face");
+ }catch(err){
+  console.error("Falha ao processar selfie:",err);
+  setAvatarModelStatus("Não consegui reconhecer o rosto. Use uma foto frontal, bem iluminada e sem óculos escuros.");
+  toast("Não foi possível analisar a selfie. Tente outra foto frontal.");
+ }finally{if(button)button.disabled=false}
+}
+async function createOriginalHumanAvatar(){
+ if(!humanForgeReady||!humanAvatar){toast("O avatar humano ainda está carregando.");return}
+ randomizeAppearance();
+ try{
+  const config=buildHumanConfigFromCreator();
+  await humanAvatar.setConfig(config);
+  S.avatarConfig=JSON.parse(JSON.stringify(config));S.avatarSource="original";
+  fitHumanAvatar();
+  syncCustomHair();
+  syncCustomBeard();
+  setAvatarModelStatus("Personagem original criado. Todas as opções disponíveis estão conectadas ao modelo humano.");
+  toast("Novo personagem original criado.");
+  setAvatarView("body");
+ }catch(err){console.error(err);toast("Não foi possível gerar o personagem. Tente novamente.")}
+}
+function applyAvatarMorphs(){
+ if(!loadedAvatarRoot)return;
+ const morphMap={
+  smile:["smile","mouthSmile"],jaw:["jaw","chin"],eyes:["eye","eyeSize"],nose:["nose"],mouth:["mouth","lip"],brow:["brow","eyebrow"]
+ };
+ loadedAvatarRoot.traverse(o=>{
+  if(!o.isMesh||!o.morphTargetDictionary||!o.morphTargetInfluences)return;
+  const dict=o.morphTargetDictionary;
+  Object.entries(dict).forEach(([name,index])=>{
+   const n=name.toLowerCase();
+   let value=0;
+   if(n.includes("blink"))value=0;
+   else if(n.includes("smile")&&S.look?.expression==="sorriso")value=.35;
+   o.morphTargetInfluences[index]=value;
+  });
+ });
+}
+
+
+function removeCustomBeard(){
+ if(customBeardGroup?.parent)customBeardGroup.parent.remove(customBeardGroup);
+ customBeardGroup=null;customBeardHead=null;
+}
+function removeCustomHair(){
+ if(customHairGroup?.parent)customHairGroup.parent.remove(customHairGroup);
+ customHairGroup=null;customHairHead=null;
+}
+
+function findHeadBone(){
+ const candidates=[];
+ if(Array.isArray(humanAvatar?.bones))candidates.push(...humanAvatar.bones);
+ humanAvatar?.group?.traverse(o=>{if(o.isBone)candidates.push(o)});
+ return candidates.find(b=>/(^|:)head$|head[_ .-]?(joint|bone)?$/i.test(b.name||""))
+  ||candidates.find(b=>/head/i.test(b.name||""))||null;
+}
+function getHeadLocalBounds(){
+ if(!THREE||!humanAvatar?.group)return null;
+ const bone=findHeadBone();
+ if(!bone)return null;
+ humanAvatar.group.updateWorldMatrix(true,true);
+ bone.updateWorldMatrix(true,false);
+ const bodyBox=new THREE.Box3().setFromObject(humanAvatar.group);
+ if(bodyBox.isEmpty())return null;
+ const bodySize=bodyBox.getSize(new THREE.Vector3());
+ const minY=bodyBox.min.y+bodySize.y*.775;
+ const min=new THREE.Vector3(Infinity,Infinity,Infinity),max=new THREE.Vector3(-Infinity,-Infinity,-Infinity);
+ const faceZ=[];
+ const v=new THREE.Vector3();
+ let count=0;
+ humanAvatar.group.traverse(mesh=>{
+  if(!mesh.isMesh||!mesh.geometry?.attributes?.position)return;
+  const pos=mesh.geometry.attributes.position;
+  const step=Math.max(1,Math.floor(pos.count/90000));
+  for(let i=0;i<pos.count;i+=step){
+   v.fromBufferAttribute(pos,i);
+   if(mesh.isSkinnedMesh&&typeof mesh.applyBoneTransform==="function")mesh.applyBoneTransform(i,v);
+   mesh.localToWorld(v);
+   if(v.y<minY)continue;
+   const world=v.clone();
+   const local=bone.worldToLocal(world);
+   min.min(local);max.max(local);count++;
+   const rel=(v.y-minY)/Math.max(bodySize.y*.225,.001);
+   if(rel>.12&&rel<.48)faceZ.push(local.z);
+  }
+ });
+ if(count<20)return null;
+ const size=max.clone().sub(min);
+ if(size.x<=0||size.y<=0||size.z<=0)return null;
+ faceZ.sort((a,b)=>a-b);
+ const front=faceZ.length?faceZ[Math.floor(faceZ.length*.92)]:max.z;
+ return {bone,min,max,size,front,count};
+}
+function syncCustomBeard(){
+ // Desativado na migração para Ara 3D: barba/cabelo agora pertencem à malha nativa do personagem.
+ if(customBeardGroup?.parent)customBeardGroup.parent.remove(customBeardGroup);
+ customBeardGroup=null;customBeardHead=null;
+}
+function syncCustomHair(){
+ // Desativado na migração para Ara 3D: nenhum volume procedural é colocado sobre o crânio.
+ if(customHairGroup?.parent)customHairGroup.parent.remove(customHairGroup);
+ customHairGroup=null;customHairHead=null;
+}
+function applyBasicClothingColors(){
+ // HumanForge clothing assets are proxy meshes with material slots, not reliably named "shirt/pants".
+ // The documented garmentColors property is the supported tint path; avoid recoloring body vertices.
+ if(!humanAvatar?.group)return;
+}
+
+function fitHumanAvatar(){
+ if(!THREE||!humanAvatar?.group)return;
+ if(avatarGroup){avatarGroup.visible=false;scene.remove(avatarGroup)}
+ humanAvatar.group.visible=true;
+ humanAvatar.group.position.set(0,0,0);
+ humanAvatar.group.scale.setScalar(1);
+ humanAvatar.group.updateWorldMatrix(true,true);
+ let box=new THREE.Box3().setFromObject(humanAvatar.group);
+ if(box.isEmpty())return;
+ if(!humanAvatarBaseScale){
+  const baseSize=box.getSize(new THREE.Vector3());
+  humanAvatarBaseScale=2.45/Math.max(baseSize.y,.01);
+ }
+ humanAvatar.group.scale.setScalar(humanAvatarBaseScale);
+ humanAvatar.group.updateWorldMatrix(true,true);
+ box=new THREE.Box3().setFromObject(humanAvatar.group);
+ const center=box.getCenter(new THREE.Vector3());
+ humanAvatar.group.position.x-=center.x;
+ humanAvatar.group.position.y-=box.min.y;
+ humanAvatar.group.position.z-=center.z;
+ humanAvatar.group.updateWorldMatrix(true,true);
+ box=new THREE.Box3().setFromObject(humanAvatar.group);
+ const fitted=box.getSize(new THREE.Vector3());
+ humanAvatarBounds=box.clone();humanAvatarHeight=fitted.y;
+ humanAvatarCenter={x:0,y:fitted.y*.5,z:0};
+ setAvatarView(avatarView||"body");
+}
+function setAvatarView(view){
+ avatarView=view;if(!camera||!THREE)return;
+ if(araAvatarGroup){
+  const h=araAvatarHeight||2.4,aspect=Math.max(.5,camera.aspect||1),fov=(camera.fov||34)*Math.PI/180;
+  const center=h*.5;
+  if(view==="face"){const y=h*.865,d=Math.max(.8,Math.min(1.35,h*.42));cameraGoal={x:0,y,z:d};lookGoal={x:0,y,z:0};}
+  else{
+   const width=araAvatarBounds?araAvatarBounds.getSize(new THREE.Vector3()).x:.8;
+   const vertical=h/(2*Math.tan(fov/2)*.82);
+   const horizontal=width/(2*Math.tan(fov/2)*aspect*.82);
+   const d=Math.max(3.1,vertical,horizontal);
+   cameraGoal={x:0,y:center,z:view==="back"?-d:d};lookGoal={x:0,y:center,z:0};
+  }
+  return;
+ }
+ if(humanAvatar?.group&&humanForgeReady){
+  const h=humanAvatarHeight||2.45,aspect=Math.max(.5,camera.aspect||1),fov=(camera.fov||34)*Math.PI/180;
+  const center=humanAvatarCenter.y||h*.5;
+  if(view==="face"){
+   const targetY=h*.865,distance=Math.max(.9,Math.min(1.7,h*.46));
+   cameraGoal={x:0,y:targetY,z:distance};lookGoal={x:0,y:targetY,z:0};
+  }else{
+   const width=humanAvatarBounds?humanAvatarBounds.getSize(new THREE.Vector3()).x:.8;
+   const distance=Math.max(4.0,h/(2*Math.tan(fov/2)*.78),width/(2*Math.tan(fov/2)*aspect*.78));
+   if(view==="back"){cameraGoal={x:0,y:center,z:-distance};lookGoal={x:0,y:center,z:0}}
+   else{cameraGoal={x:0,y:center,z:distance};lookGoal={x:0,y:center,z:0}}
+  }
+  return;
+ }
+ const sc=Number(S?.age||0)<2?.67:1;
+ if(view==="face"){cameraGoal={x:0,y:2.12*sc,z:2.25};lookGoal={x:0,y:2.12*sc,z:0}}
+ else if(view==="back"){cameraGoal={x:0,y:1.35*sc,z:-5.8};lookGoal={x:0,y:1.25*sc,z:0}}
+ else{cameraGoal={x:0,y:1.35*sc,z:5.8};lookGoal={x:0,y:1.25*sc,z:0}}
+}
+function buildAvatar(){
+ if(!THREE||!scene)return;
+ if(avatarGroup)scene.remove(avatarGroup);
+ avatarGroup=new THREE.Group();
+ const mat=(c,rough=.78,metal=0)=>new THREE.MeshStandardMaterial({color:c,roughness:rough,metalness:metal});
+ const skin=mat(S.look.skin||"#c98e69"),hair=mat(S.look.hair||"#30241f"),shirt=mat(S.look.shirt||"#416da9"),pants=mat(S.look.pants||"#26354b"),shoe=mat(S.look.shoe||"#101723");
+ const body=Number(S.look.body)||1,infant=Number(S.age||0)<2,scale=infant?.67:1;
+ const g=new THREE.Group();g.scale.setScalar(scale);avatarGroup.add(g);
+ function mesh(geo,m,x,y,z,sx=1,sy=1,sz=1,rz=0){const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.rotation.z=rz;o.castShadow=true;o.receiveShadow=true;g.add(o);return o}
+ function ell(x,y,z,sx,sy,sz,m){return mesh(new THREE.SphereGeometry(1,32,24),m,x,y,z,sx,sy,sz)}
+ function limb(a,b,r1,r2,m){const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),d=new THREE.Vector3().subVectors(B,A);const o=mesh(new THREE.CylinderGeometry(r2,r1,d.length(),20),m,...A.clone().add(B).multiplyScalar(.5).toArray());o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());return o}
+ // Pernas articuladas, joelhos, canelas e calçados.
+ ell(0,1.02,0,.27*body,.23,.17,pants);
+ for(const side of [-1,1]){
+  const hip=[side*.145*body,1.02,0],knee=[side*.16*body,.57,0],ankle=[side*.17*body,.19,0];
+  limb(hip,knee,.135*body,.095*body,pants);ell(...knee,.105*body,.11,.105,pants);
+  limb(knee,ankle,.09*body,.065*body,pants);
+  ell(side*.17*body,.105,.075,.105*body,.075,.19,shoe);
+ }
+ // Tronco, cintura, ombros e roupa.
+ ell(0,1.42,0,.34*body,.43,.205,shirt);ell(0,1.68,0,.38*body,.20,.205,shirt);ell(0,1.15,0,.27*body,.20,.17,shirt);
+ ell(0,1.78,.012,.12,.045,.12,skin);
+ if(S.look.outfit==="social"){
+  const seam=mat("#d7dfe8",.5);limb([0,1.72,.19],[0,1.25,.18],.012,.012,seam);
+  ell(0,1.61,.20,.025,.025,.012,seam);ell(0,1.45,.20,.025,.025,.012,seam);
+ }else if(S.look.outfit==="esportivo"){
+  mesh(new THREE.BoxGeometry(.13,.04,.012),mat("#e3e9f1"),0,1.47,.208);
+ }
+ // Braços completos, cotovelos, mãos e dedos.
+ for(const side of [-1,1]){
+  const shoulder=[side*.37*body,1.62,0],elbow=[side*.48*body,1.27,.005],wrist=[side*.49*body,.98,.025];
+  ell(...shoulder,.12*body,.13,.13,shirt);limb(shoulder,elbow,.095*body,.075*body,shirt);
+  ell(...elbow,.078*body,.08,.08,skin);limb(elbow,wrist,.073*body,.052*body,skin);
+  ell(side*.49*body,.91,.035,.065,.095,.055,skin);
+  for(let f=0;f<4;f++)limb([side*(.46+f*.022)*body,.89,.055],[side*(.455+f*.024)*body,.81,.06],.014,.011,skin);
+  limb([side*.49*body,.91,.07],[side*.55*body,.85,.09],.018,.014,skin);
+ }
+ // Pescoço, cabeça e orelhas.
+ limb([0,1.72,0],[0,1.91,0],.085,.075,skin);
+ const dims={oval:[.235,.285],redondo:[.255,.265],quadrado:[.25,.28],alongado:[.215,.315],coração:[.23,.29],diamante:[.225,.29],triangular:[.23,.285],invertido:[.25,.29],retangular:[.235,.31],pera:[.25,.28],angular:[.24,.295],suave:[.24,.29]};
+ const fd=dims[S.look.faceShape||"oval"]||dims.oval,jaw=S.look.jawShape||"suave",jw=jaw==="quadrado"?1.08:jaw==="definido"?1.01:.94;
+ ell(0,2.15,0,fd[0]*jw,fd[1],.225,skin);
+ for(const side of [-1,1]){ell(side*fd[0]*1.01,2.15,0,.052,.085,.045,skin);ell(side*fd[0]*1.04,2.15,.035,.018,.045,.012,mat("#a96859"))}
+ // Cabelo com volume na nuca e cobertura traseira real, além dos detalhes frontais.
+ const hs=Number(S.look.hairStyle||0),bald=hs===0;
+ if(!bald){
+  ell(0,2.15,-.075,fd[0]*1.10,.18,.205,hair);ell(0,2.27,-.005,fd[0]*1.02,.105,.205,hair);
+  const longHair=[30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60].includes(hs);
+  const midHair=[24,25,26,27,28,29].includes(hs);
+  if(longHair||midHair){
+   const len=longHair?.43:.23;
+   ell(0,2.00-len*.42,-.105,fd[0]*1.02,len,.15,hair);
+   ell(-fd[0]*.80,2.04-len*.22,-.055,.075,len*.72,.09,hair);ell(fd[0]*.80,2.04-len*.22,-.055,.075,len*.72,.09,hair);
+  }else ell(0,2.08,-.17,fd[0]*.97,.12,.085,hair);
+  if(![1,2,3,4,5,21,22,23].includes(hs)){ell(-fd[0]*.91,2.10,.015,.065,.14,.075,hair);ell(fd[0]*.91,2.10,.015,.065,.14,.075,hair)}
+  if([10,11,12,13,14,15,18,19,20,29,40,41,42,43,44,45,46,47,48,49,58,59,60].includes(hs))ell(0,2.32,.045,.16,.10,.13,hair);
+  if([50,51].includes(hs))ell(0,2.42,-.06,.11,.18,.12,hair);
+  if([52,53].includes(hs))limb([0,2.22,-.12],[0,2.52,-.18],.045,.035,hair);
+  if([44,45,46,47,48].includes(hs))for(const side of [-1,1])for(let j=0;j<3;j++)limb([side*.10,2.20-j*.015,-.12],[side*(.12+j*.025),1.92-j*.06,-.13],.025,.022,hair);
+  if([48,49].includes(hs))for(let k=0;k<4;k++)ell(-.13+k*.085,2.15,-.19,.026,.15,.028,hair);
+  if([24,25,26,27,28,29].includes(hs))for(let side of [-1,1])ell(side*.20,2.05,-.02,.06,.19,.07,hair);
+  if(![0,1,2,3,4,5,21,23].includes(hs)&&![50,51,52,53].includes(hs))ell((hs%3-1)*.045,2.34,.16,.16,.045,.055,hair);
+ }
+ // Olhos com branco, íris, pupila, brilho e sobrancelhas.
+ const eyes=mat(S.look.eyeColor||"#493326",.35),white=mat("#f4eee6",.4),brow=mat(S.look.hair||"#30241f"),lip=mat("#985f59");
+ const edims={amendoado:[.032,.018],arredondado:[.028,.027],estreito:[.034,.014],grande:[.036,.031]},ed=edims[S.look.eyeShape||"amendoado"]||edims.amendoado;
+ for(const side of [-1,1]){
+  ell(side*.083,2.17,.203,ed[0]*1.35,ed[1]*1.7,.018,white);ell(side*.083,2.17,.222,ed[0],ed[1],.012,eyes);
+  ell(side*.083,2.17,.233,.008,.009,.006,mat("#17191d"));ell(side*.083,2.18,.238,.004,.004,.003,white);
+  const bw=S.look.browStyle==="grossa"?.078:S.look.browStyle==="fina"?.05:.064;
+  ell(side*.083,2.225,.202,bw,.012,.02,brow,side*.06);
+ }
+ const ndims={pequeno:[.022,.04],reto:[.028,.055],alongado:[.029,.067],arredondado:[.035,.048],largo:[.038,.055]},nd=ndims[S.look.noseShape||"reto"]||ndims.reto;
+ ell(0,2.12,.223,nd[0]*.72,nd[1],.035,skin);ell(0,2.095,.248,nd[0],.018,.025,skin);
+ const lips=S.look.lipShape||"medios",lw=lips==="finos"?.038:lips==="volumosos"?.06:.048;
+ ell(0,2.045,.224,lw,lips==="volumosos"?.014:.009,.012,lip);
+ // Barba e bigode contornam queixo e maxilar, inclusive no perfil.
+ const beard=S.look.beardStyle||"nenhuma",bm=mat(S.look.beardColor||S.look.hair||"#30241f");
+ if(beard!=="nenhuma"){
+  if(["barba cheia","lenhador","barba curta","por fazer","cavanhaque"].includes(beard)){
+   ell(0,1.99,.14,beard==="lenhador"?.19:.145,beard==="barba cheia"?.11:.075,.10,bm);
+   for(const side of [-1,1])ell(side*.12,2.03,.13,.055,.09,.07,bm);
+  }
+  if(["bigode","barba cheia","lenhador","barba curta","por fazer"].includes(beard)){ell(-.05,2.055,.235,.06,.023,.022,bm);ell(.05,2.055,.235,.06,.023,.022,bm)}
+  if(beard==="cavanhaque")ell(0,2.00,.225,.045,.065,.035,bm);
+ }
+ // Recém-nascido: proporção infantil, cabeça maior e corpo compacto.
+ if(infant){ell(0,1.22,0,.29,.30,.22,shirt);for(const side of [-1,1]){ell(side*.32,1.35,.01,.09,.10,.10,skin);ell(side*.13,.87,.03,.11,.12,.11,skin)}}
+ avatarGroup.position.y=-.04;
+ if(loadedAvatarRoot||humanAvatar)avatarGroup.visible=false;
+ else scene.add(avatarGroup);
+}
+
+
+
+// HORIZONTE native Ara integration: build the character directly into the existing Three.js scene.
+let araModule=null,araAvatarResult=null,araAvatarGroup=null,araAvatarBounds=null,araAvatarHeight=2.4;
+let araBuildRevision=0,araBuildTimer=null,araEditorActive=false,araLastParams=null,araLastError="";
+const ARA_HAIR=[
+ ["Sem cabelo","none"],["Afro","afro01"],["Bob clássico","bob01"],["Bob curto","bob02"],
+ ["Trança","braid01"],["Tranças longas","culturalibre_hair_01"],["Tranças laterais","culturalibre_hair_02"],
+ ["Tranças volumosas","culturalibre_hair_05"],["Trança dupla","elvs_double_mh_braid"],
+ ["Trança francesa","elvs_french_braid_variation"],["Coque trançado","elvs_reverse_french_braid_bun"],
+ ["Cabelo longo","long01"],["Rabo de cavalo","ponytail01"],["Coque","rehmanpolanski_hair_bun_brown"],
+ ["Curto clássico 1","short01"],["Curto clássico 2","short02"],["Curto clássico 3","short03"],["Curto clássico 4","short04"],
+ ["Bob reto","toigo_blunt_bob"],["Bob com franja","toigo_blunt_bob_with_bangs"],
+ ["Bob ondulado","toigo_curled_under_bob"],["Bob ondulado com franja","toigo_curled_under_bob_with_bangs"],
+ ["Bob invertido","toigo_inverted_bob"],["Bob invertido com franja","toigo_inverted_bob_with_bangs"],
+ ["Buzz cut","buzz"],["Moicano","mohawk"],["Cornrows","cornrows"],["Box braids","box_braids"]
+];
+const ARA_BEARDS=[["Sem barba","none"],["Barba por fazer","stubble"],["Bigode","mustache"],["Bigode + barba por fazer","mustache_stubble"],["Cavanhaque","goatee"],["Barba curta","short_beard"],["Barba cheia","full_beard"],["Barba longa","long_beard"]];
+const ARA_EYES={ "#493326":"darkbrown","#302018":"blackbrown","#70513b":"brown","#8b6547":"brownlight","#315b87":"deepblue","#4776a8":"blue","#6a9e9b":"bluegreen","#4d8a58":"green","#777b80":"grey","#a9c5dc":"ice","#7da9d4":"lightblue" };
+function setAraNativeStatus(message,error=false){
+ const el=$("araNativeStatus");if(el){el.textContent=message;el.classList.toggle("error",!!error)}
+}
+async function ensureAraModule(){
+ if(!araModule)araModule=await import("ara3d");
+ return araModule;
+}
+function nearestAraEye(hex){
+ const h=String(hex||"").toLowerCase();
+ if(ARA_EYES[h])return ARA_EYES[h];
+ const rgb=h.match(/^#([0-9a-f]{6})$/i);
+ if(!rgb)return "darkbrown";
+ const n=parseInt(rgb[1],16),r=n>>16,g=(n>>8)&255,b=n&255;
+ if(b>r*1.22&&b>g*1.08)return "blue";
+ if(g>r*1.12&&g>b*1.05)return "green";
+ if(r>160&&g>130&&b>90)return "brownlight";
+ if(r<55&&g<45&&b<40)return "blackbrown";
+ return "darkbrown";
+}
+function nearestAraSkin(hex,gender){
+ const value=String(hex||"").toLowerCase();
+ const names=Object.keys(SKIN_TONES||{});
+ let best="young_caucasian_"+gender,score=Infinity;
+ const targets=[
+  ["young_caucasian_"+gender,[245,210,185]],["young_asian_"+gender,[210,160,120]],
+  ["young_african_"+gender,[115,75,55]]
+ ];
+ const m=value.match(/^#([0-9a-f]{6})$/i);if(!m)return best;
+ const n=parseInt(m[1],16),rgb=[n>>16,(n>>8)&255,n&255];
+ for(const [id,t] of targets){const s=rgb.reduce((a,x,i)=>a+(x-t[i])**2,0);if(s<score){score=s;best=id}}
+ return best;
+}
+function araFaceModifiers(){
+ const face=$("creatorFace")?.value||"oval",jaw=$("creatorJaw")?.value||"suave";
+ const modifiers={};
+ const faceKeys={"oval":"head/head-oval","redondo":"head/head-round","quadrado":"head/head-square","alongado":"head/head-rectangular","coração":"head/head-invertedtriangular","diamante":"head/head-diamond","triangular":"head/head-triangular","invertido":"head/head-invertedtriangular","retangular":"head/head-rectangular","pera":"head/head-triangular","angular":"head/head-square","suave":"head/head-oval"};
+ const key=faceKeys[face];if(key)modifiers[key]=.72;
+ if(jaw==="quadrado")modifiers["head/head-square"]=.82;
+ else if(jaw==="definido")modifiers["head/head-rectangular"]=.46;
+ const eye=$("creatorEyeShape")?.value||"amendoado";
+ if(eye==="estreito")modifiers["eyes/eye-height1"]=-.28;
+ if(eye==="arredondado")modifiers["eyes/eye-height2"]=.24;
+ if(eye==="grande")modifiers["eyes/eye-scale"]=.28;
+ const nose=$("creatorNose")?.value||"reto";
+ if(nose==="largo")modifiers["nose/nose-width1"]=.45;
+ if(nose==="pequeno")modifiers["nose/nose-scale-horiz"]=-.25;
+ if(nose==="alongado")modifiers["nose/nose-scale-vert"]=.3;
+ if(nose==="arredondado")modifiers["nose/nose-point-width"]=.28;
+ const lips=$("creatorLips")?.value||"medios";
+ if(lips==="finos")modifiers["mouth/mouth-scale-vert"]=-.25;
+ if(lips==="volumosos")modifiers["mouth/mouth-scale-vert"]=.32;
+ const brows=$("creatorBrows")?.value||"natural";
+ if(brows==="fina")modifiers["eyebrows/eyebrows-trans"]=-.18;
+ if(brows==="grossa")modifiers["eyebrows/eyebrows-trans"]=.24;
+ return modifiers;
+}
+function buildAraParamsFromCreator(){
+ const gender=currentCreatorGender()==="female"?0:1;
+ const skin=$("creatorSkin")?.value||"#c98e69";
+ const hair=$("creatorHair")?.value||"short01";
+ const beard=$("creatorBeard")?.value||"none";
+ const bodyProfiles={
+  "0.82":[.22,.22],"0.9":[.30,.30],"1":[.50,.50],"1.07":[.68,.43],
+  "1.1":[.78,.40],"1.23":[.96,.56],"1.17":[.55,.73],"1.32":[.18,.92],"1.2":[.42,.72]
+ };
+ const profile=bodyProfiles[String($("creatorBody")?.value||"1")]||[.5,.5];
+ const muscle=Number($("araMuscle")?.value??Math.round(profile[0]*100))/100;
+ const weight=Number($("araWeight")?.value??Math.round(profile[1]*100))/100;
+ const height=Number($("araHeight")?.value??50)/100;
+ const hairColor=$("creatorHairColor")?.value||"#30241f";
+ const beardColor=$("creatorBeardColor")?.value||hairColor;
+ const ageYears=22; // aparência-base adulta; a idade simulada continua em S.age.
+ const params={
+  name:$("creatorName")?.value?.trim()||"Personagem",
+  gender,ageYears,muscle,weight,height,proportions:.5,
+  skin:nearestAraSkin(skin,gender===1?"male":"female"),skinTint:"#ffffff",
+  eyes:nearestAraEye($("creatorEyes")?.value),
+  eyebrows:({natural:"eyebrow005",fina:"eyebrow002",grossa:"eyebrow010"})[$("creatorBrows")?.value||"natural"]||"eyebrow005",
+  hair,hairColor,facialHair:gender===1?beard:"none",beardColor,
+  outfit:"none",top:"oversized_tee",bottom:"trousers",shoes:"sneakers",
+  faceBones:true,rig:"full",restPose:"A",detail:"low",expression:"neutral",
+  modifiers:araFaceModifiers()
+ };
+ return params;
+}
+function getAraParamsForCurrentAge(){
+ const p=JSON.parse(JSON.stringify(S.araParams||{}));
+ const age=Math.max(12,Math.min(90,Number(S.age)||12));
+ delete p.age;
+ p.ageYears=age;
+ p.name=S.name||p.name||"Personagem";
+ if(age<18)p.facialHair="none";
+ return p;
+}
+function scheduleAraCharacterBuild(delay=140){
+ if(!araEditorActive)return;
+ if(araBuildTimer)clearTimeout(araBuildTimer);
+ araBuildTimer=setTimeout(()=>buildAraCharacterFromCreator().catch(err=>console.error(err)),delay);
+}
+async function waitForAraScene(timeout=20000){
+ const started=Date.now();
+ while((!THREE||!scene||!renderer)&&Date.now()-started<timeout){
+  await new Promise(resolve=>setTimeout(resolve,100));
+ }
+ if(!THREE||!scene||!renderer)throw new Error("A cena 3D não ficou pronta dentro do tempo esperado.");
+}
+async function buildAraCharacterFromCreator(){
+ if(!araEditorActive)return;
+ await waitForAraScene();
+ const revision=++araBuildRevision,params=buildAraParamsFromCreator();
+ araLastParams=JSON.parse(JSON.stringify(params));
+ setAraNativeStatus("Construindo personagem 3D…");
+ try{
+  const mod=await ensureAraModule();
+  const result=await mod.createCharacter({preset:"The Soldier",params},{animations:["idle"],detail:"low",colors:{top:"#f4f4f1",bottom:"#15191f",shoes:"#f4f4f1"}});
+  if(revision!==araBuildRevision){result.dispose?.();return}
+  if(araAvatarResult?.dispose)araAvatarResult.dispose();
+  if(araAvatarGroup?.parent)araAvatarGroup.parent.remove(araAvatarGroup);
+  araAvatarResult=result;araAvatarGroup=result.scene;
+  araAvatarGroup.position.set(0,0,0);araAvatarGroup.rotation.y=0;
+  scene.add(araAvatarGroup);
+  const box=new THREE.Box3().setFromObject(araAvatarGroup);
+  araAvatarBounds=box.clone();araAvatarHeight=Math.max(1,box.max.y-box.min.y);
+  araAvatarGroup.position.y-=box.min.y;
+  avatarGroup&&avatarGroup!==araAvatarGroup?avatarGroup.visible=false:null;
+  loadedAvatarRoot=null;
+  if(humanAvatar?.group?.parent)humanAvatar.group.parent.remove(humanAvatar.group);
+  humanAvatar=null;
+  avatarMixer=new THREE.AnimationMixer(araAvatarGroup);
+  const idle=result.clip?.("idle");
+  if(idle)avatarMixer.clipAction(idle).play();
+  setAraNativeStatus("Personagem pronto. Cabelo, barba, rosto e roupa estão aplicados no próprio modelo.");
+  setAvatarView("body");
+ }catch(err){
+  araLastError=err?.message||String(err);
+  const localHint=(location.protocol==="file:"||location.protocol==="content:")?" Abra o HORIZONTE por um endereço HTTPS ou servidor local para permitir o worker 3D.":"";
+  setAraNativeStatus("Falha ao construir o avatar: "+araLastError+localHint,true);
+  console.error("Ara 3D:",err);
+ }
+}
+async function syncAraAvatarForAge(){
+ if(!S?.araParams||Number(S.age)<12){
+  if(araAvatarResult?.dispose)araAvatarResult.dispose();
+  if(araAvatarGroup?.parent)araAvatarGroup.parent.remove(araAvatarGroup);
+  araAvatarResult=null;araAvatarGroup=null;avatarMixer=null;
+  if(THREE&&scene)buildAvatar();
+  return;
+ }
+ const revision=++araBuildRevision;
+ try{
+  const mod=await ensureAraModule();
+  const params=getAraParamsForCurrentAge();
+  const result=await mod.createCharacter({preset:"The Soldier",params},{animations:["idle"],detail:"low",colors:{top:"#f4f4f1",bottom:"#15191f",shoes:"#f4f4f1"}});
+  if(revision!==araBuildRevision){result.dispose?.();return}
+  if(araAvatarResult?.dispose)araAvatarResult.dispose();
+  if(araAvatarGroup?.parent)araAvatarGroup.parent.remove(araAvatarGroup);
+  araAvatarResult=result;araAvatarGroup=result.scene;
+  const box=new THREE.Box3().setFromObject(araAvatarGroup);araAvatarHeight=Math.max(1,box.max.y-box.min.y);araAvatarGroup.position.y-=box.min.y;
+  scene.add(araAvatarGroup);if(avatarGroup)avatarGroup.visible=false;avatarMixer=new THREE.AnimationMixer(araAvatarGroup);
+  const idle=result.clip?.("idle");if(idle)avatarMixer.clipAction(idle).play();
+  setAvatarView("body");
+ }catch(err){console.error("Falha ao atualizar idade visual Ara:",err)}
+}
+function saveAraCreatorParams(){
+ S.araParams=JSON.parse(JSON.stringify(araLastParams||buildAraParamsFromCreator()));
+ S.avatarSource="ara-native";
+}
+
+function init3D(){
+ const canvas=$("avatar3d");if(!canvas)return;
+ import("https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js").then(async mod=>{
+  THREE=mod;
+  scene=new THREE.Scene();scene.background=new THREE.Color("#172b48");
+  camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.position.set(0,1.25,5.8);camera.lookAt(0,1.25,0);
+  renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  scene.add(new THREE.HemisphereLight(0xdceaff,0x25344c,2));
+  let key=new THREE.DirectionalLight(0xffe2c5,3);key.position.set(3,5,4);key.castShadow=true;scene.add(key);
+  let fill=new THREE.DirectionalLight(0x7eacff,1.2);fill.position.set(-4,2,-3);scene.add(fill);
+  let floor=new THREE.Mesh(new THREE.CircleGeometry(1.3,48),new THREE.MeshStandardMaterial({color:"#29466c",roughness:1}));floor.rotation.x=-Math.PI/2;floor.position.y=.02;floor.scale.set(1.1,1.1,1);floor.receiveShadow=true;scene.add(floor);
+  buildAvatar();resize3D();window.addEventListener("resize",resize3D);
+  // O avatar Ara é gerado nativamente na mesma cena quando o editor é aberto.
+  canvas.addEventListener("pointerdown",e=>{dragging=true;lastX=e.clientX;canvas.setPointerCapture(e.pointerId)});
+  canvas.addEventListener("pointermove",e=>{
+   if(!dragging)return;
+   const delta=(e.clientX-lastX)*.012;lastX=e.clientX;
+   if(araAvatarGroup)araAvatarGroup.rotation.y+=delta;
+   else if(loadedAvatarRoot)loadedAvatarRoot.rotation.y+=delta;
+   else if(humanAvatar?.group)humanAvatar.group.rotation.y+=delta;
+   else if(avatarGroup)avatarGroup.rotation.y+=delta;
+  });
+  canvas.addEventListener("pointerup",()=>dragging=false);canvas.addEventListener("pointercancel",()=>dragging=false);
+  avatarReady=true;animate3D();
+  // Importador é carregado sob demanda; a prévia original não depende dele.
+  import("https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js")
+   .then(mod=>{GLTFLoader=mod.GLTFLoader;setAvatarModelStatus("Avatar original pronto. Você também pode importar um modelo humano GLB.");})
+   .catch(err=>{console.warn("GLTFLoader indisponível; avatar original continua ativo.",err);setAvatarModelStatus("Avatar original pronto. Importação GLB indisponível neste navegador.");});
+
+ }).catch(()=>{canvas.style.background="radial-gradient(ellipse at 50% 90%,#42628c,transparent 60%),linear-gradient(135deg,#1d3558,#101a2b)";canvas.insertAdjacentHTML("afterend",'<div class="avatarhint">Prévia 3D indisponível sem conexão</div>')});
+}
+function resize3D(){
+ if(!renderer||!camera)return;
+ const canvas=$("avatar3d"),w=Math.max(1,canvas.clientWidth),h=Math.max(1,canvas.clientHeight);
+ renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
+ if(humanForgeReady&&humanAvatar?.group)setAvatarView(avatarView||"body");
+}
+if(window.ResizeObserver){window.addEventListener("load",()=>{const c=$("avatar3d");if(c)new ResizeObserver(()=>resize3D()).observe(c)})}
+window.addEventListener("orientationchange",()=>setTimeout(resize3D,250),{passive:true});
+function animate3D(){
+ if(!renderer)return;requestAnimationFrame(animate3D);
+ if(camera&&THREE){camera.position.x+=(cameraGoal.x-camera.position.x)*.14;camera.position.y+=(cameraGoal.y-camera.position.y)*.14;camera.position.z+=(cameraGoal.z-camera.position.z)*.14;camera.lookAt(lookGoal.x,lookGoal.y,lookGoal.z)}
+ if(avatarMixer)avatarMixer.update(.016);
+ if(araAvatarResult?.update)araAvatarResult.update(.016);
+ if(araAvatarGroup&&!dragging)araAvatarGroup.rotation.y+=.0011;
+ if(avatarGroup&&!araAvatarGroup&&!loadedAvatarRoot&&!humanAvatar&&!dragging)avatarGroup.rotation.y+=.0015;
+ if(loadedAvatarRoot&&!dragging)loadedAvatarRoot.rotation.y+=.0012;
+ if(humanAvatar?.group&&!dragging)humanAvatar.group.rotation.y+=.001;
+ renderer.render(scene,camera);
+}
+["araMuscle","araWeight","araHeight"].forEach(id=>$(id)?.addEventListener("input",e=>{
+ const out=$(id+"Value");if(out)out.textContent=e.target.value+"%";
+ if(araEditorActive)scheduleAraCharacterBuild(500);
+}));
+setGameTheme(localStorage.getItem("horizonte_theme")==="light"?"light":"dark");
+$("selfieFile")?.addEventListener("change",e=>{
+ selectedSelfieFile=e.target.files?.[0]||null;
+ const preview=$("selfiePreview");
+ if(selectedSelfieFile&&preview){preview.src=URL.createObjectURL(selectedSelfieFile);preview.hidden=false;setAvatarModelStatus("Foto selecionada. Toque em “Analisar selfie e aplicar” para criar seu avatar.");}
+ e.target.value="";
+});
+$("applySelfieButton")?.addEventListener("click",()=>applySelfieToAvatar(selectedSelfieFile));
+$("createOriginalHuman")?.addEventListener("click",createOriginalHumanAvatar);
+document.addEventListener("input",e=>{if(["creatorName","creatorCity"].includes(e.target.id))updateCreatorPreview()});
+document.addEventListener("change",e=>{
+ if(e.target.id==="creatorBirthMonth")updateCreatorBirthDays();
+ if(e.target.id==="creatorBody"){const profiles={"0.82":[22,22],"0.9":[30,30],"1":[50,50],"1.07":[68,43],"1.1":[78,40],"1.23":[96,56],"1.17":[55,73],"1.32":[18,92],"1.2":[42,72]};const p=profiles[e.target.value]||[50,50];$("araMuscle").value=p[0];$("araWeight").value=p[1];$("araMuscleValue").textContent=p[0]+"%";$("araWeightValue").textContent=p[1]+"%";if(araEditorActive)scheduleAraCharacterBuild(80);}
+ if(["creatorTalentA","creatorTalentB"].includes(e.target.id))updateTalentDescription();
+});
+setReducedMotion(reducedMotion || window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+refreshMenuState();
+init3D();render();syncCharacter();
+</script>
+</body></html>

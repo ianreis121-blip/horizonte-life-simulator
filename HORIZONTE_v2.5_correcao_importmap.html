@@ -733,7 +733,7 @@ ara-character.horizonte-ara-preview{display:block;width:100%;height:100%;min-hei
 <section class="screen active" id="home">
  <div class="hero">
   <div class="panel intro"><div><div class="eyebrow">Uma vida. Infinitas possibilidades.</div><div class="hello" id="hello">Olá, Alex.</div><div class="sub" id="bioLine">18 anos · São Paulo, Brasil</div><div class="pills"><span class="pill" id="stagePill">JOVEM ADULTO</span><span class="pill" id="jobPill">Em busca de oportunidades</span><span class="pill" id="eduPill">Ensino médio</span></div></div><div class="sub" style="font-size:12px;margin-top:17px" id="lifeQuote">O mundo não vai decidir quem você será. Suas escolhas vão.</div></div>
-  <div class="panel avatarPanel"><canvas id="avatar3d"></canvas><div class="avatarhint">ARRASTE PARA GIRAR · 3D</div></div>
+  <div class="panel avatarPanel"><canvas id="avatar3d"></canvas><div class="avatarhint">PERSONAGEM 2D · VISUALIZAÇÃO DINÂMICA</div></div>
  </div>
  <div class="stats">
   <div class="stat"><label>DINHEIRO DISPONÍVEL</label><strong id="cash">$ 2.500</strong><small id="cashHint">Reserva separada: $ 0</small></div>
@@ -1332,7 +1332,7 @@ function openCharacterCreation(){
  document.body.classList.add("creator-open");
  const avatarCanvas=$("avatar3d");
  if(avatarCanvas){creatorCanvasHome=avatarCanvas.parentElement;creatorOriginalLook={...S.look};creatorOriginalAge=S.age;creatorOriginalAvatarConfig=S.avatarConfig?JSON.parse(JSON.stringify(S.avatarConfig)):null;S.age=0;$("creatorAvatarSlot").appendChild(avatarCanvas);resize3D();if(humanForgeReady)fitHumanAvatar();setAvatarView("body")}
- araEditorActive=true;araLastParams=null;
+ araEditorActive=false;araLastParams=null;
  if(araAvatarResult?.dispose)araAvatarResult.dispose();
  if(araAvatarGroup?.parent)araAvatarGroup.parent.remove(araAvatarGroup);
  araAvatarResult=null;araAvatarGroup=null;avatarMixer=null;
@@ -2141,6 +2141,79 @@ document.addEventListener("change",e=>{
 });
 setReducedMotion(reducedMotion || window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 refreshMenuState();
-init3D();render();syncCharacter();
+
+// HORIZONTE 2D — sistema oficial de personagem (sem WebGL/Three.js)
+function avatar2dColor(hex,fallback="#c98e69"){return /^#[0-9a-f]{6}$/i.test(hex||"")?hex:fallback}
+function avatar2dRound(ctx,x,y,w,h,r,fill){ctx.beginPath();ctx.roundRect(x,y,w,h,r);if(fill){ctx.fillStyle=fill;ctx.fill()}}
+function draw2DAvatar(canvas){
+ if(!canvas)return;const ctx=canvas.getContext("2d");if(!ctx)return;
+ const box=canvas.getBoundingClientRect(),w=Math.max(220,box.width||320),h=Math.max(180,box.height||225),dpr=Math.min(window.devicePixelRatio||1,2);
+ if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)}
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+ const creating=document.body.classList.contains("creator-open"),age=creating?22:Number(S?.age||0),infant=age<2,child=age>=2&&age<13,teen=age>=13&&age<18;
+ const look=S?.look||{},skin=avatar2dColor(look.skin),hair=avatar2dColor(look.hair,"#30241f"),shirt=avatar2dColor(look.shirt,"#f4f4f1"),pants=avatar2dColor(look.pants,"#202b3b"),shoe=avatar2dColor(look.shoe,"#f4f4f1");
+ const body=Math.max(.72,Math.min(1.32,Number(look.body)||1)),gender=look.gender||"male",cx=w*.5,scale=Math.min(w/340,h/220),ground=h-13;
+ ctx.save();ctx.translate(cx,0);ctx.scale(scale,scale);ctx.translate(-170,0);
+ const halo=ctx.createRadialGradient(170,110,8,170,110,132);halo.addColorStop(0,"rgba(151,190,238,.28)");halo.addColorStop(1,"rgba(69,111,164,0)");ctx.fillStyle=halo;ctx.fillRect(25,0,290,220);
+ ctx.save();ctx.globalAlpha=.35;ctx.filter="blur(8px)";ctx.fillStyle="#050b16";ctx.beginPath();ctx.ellipse(170,ground-1,49,7,0,0,Math.PI*2);ctx.fill();ctx.restore();
+ const limb=(x1,y1,x2,y2,width,color)=>{ctx.lineCap="round";ctx.lineWidth=width;ctx.strokeStyle=color;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()};
+ if(infant){
+  const wrap=ctx.createLinearGradient(132,118,208,190);wrap.addColorStop(0,"#fffdf8");wrap.addColorStop(1,"#d9e3ef");ctx.fillStyle=wrap;ctx.beginPath();ctx.moveTo(142,119);ctx.quadraticCurveTo(122,145,136,181);ctx.quadraticCurveTo(170,198,204,181);ctx.quadraticCurveTo(218,145,198,119);ctx.quadraticCurveTo(170,105,142,119);ctx.fill();
+  limb(143,137,127,166,13,skin);limb(197,137,213,166,13,skin);limb(158,179,154,198,13,skin);limb(182,179,186,198,13,skin);
+ }else{
+  const shoulder=38*body*(child?.76:teen?.9:1),waist=25*body*(child?.75:1),hip=29*body*(child?.78:1),top=child?99:teen?91:82,hipY=child?163:teen?169:174,legBottom=ground-18;
+  const pantGrad=ctx.createLinearGradient(125,0,215,0);pantGrad.addColorStop(0,"#111b2a");pantGrad.addColorStop(.5,pants);pantGrad.addColorStop(1,"#34445a");
+  ctx.fillStyle=pantGrad;ctx.beginPath();ctx.moveTo(170-hip,hipY-14);ctx.quadraticCurveTo(170,hipY-3,170+hip,hipY-14);ctx.lineTo(170+18*body,legBottom);ctx.quadraticCurveTo(170+8,legBottom+5,170,legBottom-1);ctx.quadraticCurveTo(170-8,legBottom+5,170-18*body,legBottom);ctx.closePath();ctx.fill();
+  limb(170-10*body,hipY-4,170-12*body,legBottom,17*body,pantGrad);limb(170+10*body,hipY-4,170+12*body,legBottom,17*body,pantGrad);
+  avatar2dRound(ctx,141,ground-21,27,12,5,shoe);avatar2dRound(ctx,172,ground-21,27,12,5,shoe);
+  limb(170-shoulder*.78,top+13,170-shoulder-7,hipY-20,18*body,skin);limb(170+shoulder*.78,top+13,170+shoulder+7,hipY-20,18*body,skin);
+  const torso=ctx.createLinearGradient(125,top,215,hipY);torso.addColorStop(0,"#ffffff");torso.addColorStop(.12,shirt);torso.addColorStop(1,shirt);ctx.fillStyle=torso;
+  ctx.beginPath();ctx.moveTo(170-shoulder,top+5);ctx.quadraticCurveTo(170-shoulder*.8,top-3,153,top);ctx.lineTo(157,top+17);ctx.quadraticCurveTo(170-waist,top+45,170-waist,hipY-8);ctx.quadraticCurveTo(170,hipY+3,170+waist,hipY-8);ctx.quadraticCurveTo(170+waist,top+45,183,top+17);ctx.lineTo(187,top);ctx.quadraticCurveTo(170+shoulder*.8,top-3,170+shoulder,top+5);ctx.quadraticCurveTo(170+shoulder+8,top+38,170+waist,top+53);ctx.lineTo(170-waist,top+53);ctx.quadraticCurveTo(170-shoulder-8,top+38,170-shoulder,top+5);ctx.fill();
+  ctx.strokeStyle="rgba(20,35,55,.18)";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(170,top+25);ctx.lineTo(170,hipY-12);ctx.stroke();
+  ctx.fillStyle="#d8dce2";ctx.beginPath();ctx.moveTo(157,top+1);ctx.quadraticCurveTo(170,top+17,183,top+1);ctx.lineTo(177,top+22);ctx.lineTo(163,top+22);ctx.closePath();ctx.fill();
+  limb(170-shoulder-7,hipY-20,170-shoulder-5,ground-34,13,skin);limb(170+shoulder+7,hipY-20,170+shoulder+5,ground-34,13,skin);
+ }
+ const headY=infant?93:child?68:teen?59:53,headW=infant?37:child?29:gender==="female"?30:31,headH=infant?39:child?34:37;
+ if(!infant){ctx.fillStyle=skin;ctx.fillRect(160,headY+headH-5,20,23)}
+ const faceGrad=ctx.createLinearGradient(140,headY-20,202,headY+55);faceGrad.addColorStop(0,"#f2c9a7");faceGrad.addColorStop(.35,skin);faceGrad.addColorStop(1,"#8f5946");ctx.fillStyle=faceGrad;ctx.beginPath();
+ if(["quadrado","retangular"].includes(look.faceShape)){ctx.moveTo(170-headW,headY-12);ctx.quadraticCurveTo(170-headW-2,headY+headH*.55,170,headY+headH);ctx.quadraticCurveTo(170+headW+2,headY+headH*.55,170+headW,headY-12);ctx.quadraticCurveTo(170,headY-26,170-headW,headY-12)}else ctx.ellipse(170,headY+headH*.35,headW,headH,0,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle=skin;ctx.beginPath();ctx.ellipse(170-headW-2,headY+headH*.38,5,9,0,0,Math.PI*2);ctx.ellipse(170+headW+2,headY+headH*.38,5,9,0,0,Math.PI*2);ctx.fill();
+ const hairId=String(look.hairAssetId||"").toLowerCase();ctx.fillStyle=hair;ctx.beginPath();
+ if(hairId.includes("afro")){ctx.ellipse(170,headY-3,headW+9,headH*.62,0,Math.PI,Math.PI*2);ctx.ellipse(170-headW*.72,headY+2,12,17,0,0,Math.PI*2);ctx.ellipse(170+headW*.72,headY+2,12,17,0,0,Math.PI*2)}
+ else if(["long","braid","ponytail","bob"].some(x=>hairId.includes(x))){ctx.moveTo(170-headW,headY+4);ctx.quadraticCurveTo(170-headW-12,headY-25,170,headY-25);ctx.quadraticCurveTo(170+headW+12,headY-22,170+headW,headY+4);ctx.lineTo(170+headW+5,headY+headH+24);ctx.quadraticCurveTo(170+headW-7,headY+headH+30,170+headW-10,headY+headH+8);ctx.lineTo(170-headW+10,headY+headH+8);ctx.quadraticCurveTo(170-headW-8,headY+headH+30,170-headW-5,headY+headH+24);ctx.closePath()}
+ else{ctx.moveTo(170-headW-2,headY+8);ctx.quadraticCurveTo(170-headW-8,headY-25,170,headY-25);ctx.quadraticCurveTo(170+headW+9,headY-22,170+headW+2,headY+8);ctx.quadraticCurveTo(170+12,headY-1,170,headY+5);ctx.quadraticCurveTo(170-15,headY-3,170-headW-2,headY+8)}ctx.fill();
+ const eyeY=headY+headH*.37,eyeGap=11,eyeH=look.eyeShape==="grande"?4.8:look.eyeShape==="estreito"?2.4:3.6;
+ for(const side of [-1,1]){ctx.fillStyle=hair;ctx.beginPath();ctx.ellipse(170+side*eyeGap,eyeY-7,6,1.8,side*.08,0,Math.PI*2);ctx.fill();ctx.fillStyle="#fff";ctx.beginPath();ctx.ellipse(170+side*eyeGap,eyeY,4.6,eyeH,0,0,Math.PI*2);ctx.fill();ctx.fillStyle=avatar2dColor(look.eyeColor,"#49352b");ctx.beginPath();ctx.arc(170+side*eyeGap,eyeY,2.1,0,Math.PI*2);ctx.fill();ctx.fillStyle="#171b23";ctx.beginPath();ctx.arc(170+side*eyeGap,eyeY,1,0,Math.PI*2);ctx.fill()}
+ ctx.strokeStyle="rgba(91,54,42,.65)";ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(170,eyeY+2);ctx.quadraticCurveTo(166,eyeY+12,170,eyeY+13);ctx.stroke();ctx.strokeStyle="#985d58";ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(164,headY+headH*.76);ctx.quadraticCurveTo(170,headY+headH*.79,176,headY+headH*.76);ctx.stroke();
+ const beard=String(look.beardStyle||"none").toLowerCase();if(!infant&&!["none","sem barba",""].includes(beard)){ctx.fillStyle=avatar2dColor(look.beardColor,hair);ctx.beginPath();if(beard.includes("bigode")||beard.includes("mustache"))ctx.ellipse(170,headY+headH*.69,12,3.5,0,0,Math.PI*2);else{ctx.moveTo(170-headW*.72,headY+headH*.58);ctx.quadraticCurveTo(170-headW*.7,headY+headH+12,170,headY+headH+13);ctx.quadraticCurveTo(170+headW*.7,headY+headH+12,170+headW*.72,headY+headH*.58);ctx.quadraticCurveTo(170,headY+headH*.82,170-headW*.72,headY+headH*.58)}ctx.fill()}
+ ctx.restore();
+}
+function drawCreatorPortrait(){draw2DAvatar($("avatar3d"))}
+function updateCreatorPreview(){
+ const name=$("creatorName")?.value.trim()||"SEU PERSONAGEM";$("creatorPreviewName").textContent=name.toLocaleUpperCase("pt-BR");
+ const country=COUNTRY_NAMES.of($("creatorCountry").value)||"Brasil";$("creatorPreviewOrigin").textContent=country.toLocaleUpperCase("pt-BR")+" · RECÉM-NASCIDO";
+ const type=BODY_TYPES.find(x=>String(x[1])===$("creatorBody").value);$("previewBodyType").textContent="BIÓTIPO "+(type?type[0].toUpperCase():"NORMAL");
+ $("previewHairType").textContent=($("creatorHair").selectedOptions[0]?.textContent||"CLÁSSICO").toUpperCase();drawCreatorPortrait();
+}
+function updateCreatorLook(){
+ creatorLook={skin:$("creatorSkin").value,hair:$("creatorHairColor").value,shirt:"#f4f4f1",body:Number($("creatorBody").value),faceShape:$("creatorFace").value,hairStyle:Math.max(0,HAIR_STYLES.findIndex(x=>x[1]===$("creatorHair").value)),hairAssetId:$("creatorHair").value,eyeColor:$("creatorEyes").value,eyeShape:$("creatorEyeShape").value,noseShape:$("creatorNose").value,lipShape:$("creatorLips").value,jawShape:$("creatorJaw").value,browStyle:$("creatorBrows").value,browColor:$("creatorHairColor").value,beardStyle:$("creatorBeard").value,beardColor:$("creatorBeardColor").value,outfit:"basico",gender:currentCreatorGender()};
+ if(creatorOriginalLook&&S)S.look={...creatorOriginalLook,...creatorLook};updateCreatorPreview();
+}
+function updateAvatar(){S.look={skin:$("skinField").value,hair:$("hairField").value,shirt:$("shirtField").value,body:Number($("bodyField").value)};draw2DAvatar($("avatar3d"));save()}
+function buildAvatar(){draw2DAvatar($("avatar3d"))}
+function resize3D(){draw2DAvatar($("avatar3d"))}
+function setAvatarView(){draw2DAvatar($("avatar3d"))}
+function init3D(){const c=$("avatar3d");if(!c)return;c.style.cursor="default";c.style.touchAction="pan-y";draw2DAvatar(c);if(window.ResizeObserver&&!c.__avatar2dObserver){c.__avatar2dObserver=new ResizeObserver(()=>draw2DAvatar(c));c.__avatar2dObserver.observe(c)}window.addEventListener("resize",()=>draw2DAvatar(c),{passive:true})}
+function initHumanForge(){humanForgeReady=false;humanAvatar=null;setAvatarModelStatus("Editor 2D ativo — aparência vetorial editável.");return Promise.resolve(false)}
+function scheduleAraCharacterBuild(){draw2DAvatar($("avatar3d"))}
+async function buildAraCharacterFromCreator(){draw2DAvatar($("avatar3d"));return true}
+function saveAraCreatorParams(){S.avatarSource="2d-native";S.araParams=null}
+function fitHumanAvatar(){draw2DAvatar($("avatar3d"))}
+function syncHumanAvatarFromCreator(){draw2DAvatar($("avatar3d"));return Promise.resolve()}
+function syncCustomHair(){draw2DAvatar($("avatar3d"))}
+function syncCustomBeard(){draw2DAvatar($("avatar3d"))}
+function applyBasicClothingColors(){draw2DAvatar($("avatar3d"))}
+
+init3D();render();syncCharacter();draw2DAvatar($("avatar3d"));
 </script>
 </body></html>

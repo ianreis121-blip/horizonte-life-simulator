@@ -1336,7 +1336,7 @@ function openCharacterCreation(){
  if(araAvatarResult?.dispose)araAvatarResult.dispose();
  if(araAvatarGroup?.parent)araAvatarGroup.parent.remove(araAvatarGroup);
  araAvatarResult=null;araAvatarGroup=null;avatarMixer=null;
- if(THREE&&scene)scheduleAraCharacterBuild(50);
+ draw2DAvatar(avatarCanvas);
  // A new character starts from a clean young-adult base, never from the previous save/selfie.
  S.avatarConfig={gender:currentCreatorGender()==="female"?.1:.9,age:22,muscle:.38,weight:.38,height:.5,proportions:.5};
  S.avatarSource="original";
@@ -1355,7 +1355,7 @@ function cancelCharacterCreation(){
  if(creatorOriginalLook){S.look={...creatorOriginalLook};if(humanAvatar&&creatorOriginalAvatarConfig){S.avatarConfig=JSON.parse(JSON.stringify(creatorOriginalAvatarConfig));humanAvatar.setConfig(S.avatarConfig).catch(()=>{});}}
  if(creatorOriginalAge!==null)S.age=creatorOriginalAge;
  if(araAvatarGroup)araAvatarGroup.visible=false;araEditorActive=false;araLastParams=S.araParams?JSON.parse(JSON.stringify(S.araParams)):null;
- if(S.araParams&&S.age>=12)syncAraAvatarForAge();else if(!humanAvatar)buildAvatar();
+ if(S.araParams&&S.age>=12)syncAraAvatarForAge();else buildAvatar();
  restoreCreatorAvatar();creatorOriginalLook=null;creatorOriginalAge=null;creatorOriginalAvatarConfig=null;
  $("creationPanel").hidden=true;document.body.classList.remove("creator-open");$("menuSaveCard").hidden=false;
  refreshMenuState();
@@ -1367,11 +1367,7 @@ async function finishCharacterCreation(){
  const city=$("creatorCity").value.trim()||COUNTRY_CAPITALS[countryCode]||country;
  const familyKey=document.querySelector('input[name="family"]:checked')?.value||"media";
  const profile=FAMILY_PROFILES[familyKey];
- if(araEditorActive){
-  await buildAraCharacterFromCreator();
-  if(!araAvatarResult){toast("O avatar 3D ainda não foi gerado. Verifique a conexão e tente novamente.");return}
-  saveAraCreatorParams();
- }
+ S.avatarSource="2d-native";S.araParams=null;
  const chosenAraParams=araLastParams?JSON.parse(JSON.stringify(araLastParams)):null;
  const today=new Date(),age=0;
  const day=Number($("creatorBirthDay").value),birthMonth=Number($("creatorBirthMonth").value);
